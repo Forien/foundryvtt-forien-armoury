@@ -4,15 +4,14 @@ _id: u4wfmPOh5HeiB3H2
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.KzJkoB12jpidtngo
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Bugman’s XXXXXX Ale, pint
-    documentId: KzJkoB12jpidtngo
+    name: Bugman’s XXXXXX Ale, pint
     img: >-
       modules/wfrp4e-core/icons/equipment/food_drink_and_lodging/bugmans-xxxxxx-ale-pint.png
     _id: ui3zRgTStgyBVkuW

@@ -4,42 +4,39 @@ _id: xAmckoe72h6Oz6dM
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.aUQDbW33bWqVeY9V
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Digestive Tonic
-    documentId: aUQDbW33bWqVeY9V
+    name: Digestive Tonic
     img: modules/wfrp4e-core/icons/equipment/herbs_and_draughts/digestive-tonic.png
     _id: lRBSTUmfa0maLFFG
     flags: {}
     _key: '!tables.results!xAmckoe72h6Oz6dM.lRBSTUmfa0maLFFG'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.s2lBWQFQt6M5Pngb
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Healing Poultice
-    documentId: s2lBWQFQt6M5Pngb
+    name: Healing Poultice
     img: >-
       modules/wfrp4e-core/icons/equipment/herbs_and_draughts/healing-poultice.png
     _id: 1YWRiuQd9fQhZeQ3
     flags: {}
     _key: '!tables.results!xAmckoe72h6Oz6dM.1YWRiuQd9fQhZeQ3'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.mUTrC5DA6bF8DDWz
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Salwort
-    documentId: mUTrC5DA6bF8DDWz
+    name: Salwort
     img: modules/wfrp4e-core/icons/equipment/herbs_and_draughts/salwort.png
     _id: w9Z44jBGlXTXObro
     flags: {}

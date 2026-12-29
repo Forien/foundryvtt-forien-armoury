@@ -4,54 +4,50 @@ _id: wH3MvT7J3UlRR00y
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.AWx6rqwOlN68pN6I
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Book, Apothecary
-    documentId: AWx6rqwOlN68pN6I
+    name: Book, Apothecary
     img: modules/wfrp4e-core/icons/equipment/book_documents/book-apothecary.png
     _id: JpPAkCywJw7gKkx0
     flags: {}
     _key: '!tables.results!wH3MvT7J3UlRR00y.JpPAkCywJw7gKkx0'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.H5CqkYPVVUslaORH
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Book, Art
-    documentId: H5CqkYPVVUslaORH
+    name: Book, Art
     img: modules/wfrp4e-core/icons/equipment/book_documents/book-art.png
     _id: yg1WsiJyZJuFIRcH
     flags: {}
     _key: '!tables.results!wH3MvT7J3UlRR00y.yg1WsiJyZJuFIRcH'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.25Ek5A1EmQqzOcSK
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Book, Engineer
-    documentId: 25Ek5A1EmQqzOcSK
+    name: Book, Engineer
     img: modules/wfrp4e-core/icons/equipment/book_documents/book-engineer.png
     _id: bkYi2fDEW4RFwCIR
     flags: {}
     _key: '!tables.results!wH3MvT7J3UlRR00y.bkYi2fDEW4RFwCIR'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.5PWRfQbGcYm4OnKP
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Map
-    documentId: 5PWRfQbGcYm4OnKP
+    name: Map
     img: modules/wfrp4e-core/icons/equipment/book_documents/map.png
     _id: Nm3vc3XQC70zacCP
     flags: {}

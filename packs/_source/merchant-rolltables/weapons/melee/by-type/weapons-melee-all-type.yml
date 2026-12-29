@@ -4,106 +4,98 @@ _id: hvqbuVn1qgidw5Nh
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.NbQj13peakFFZ7y7
     weight: 5
     range:
       - 1
       - 5
     drawn: false
-    text: Weapons Melee Basic
-    documentId: NbQj13peakFFZ7y7
+    name: Weapons Melee Basic
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: 2wO8MFvpa8Zm7nls
     flags: {}
     _key: '!tables.results!hvqbuVn1qgidw5Nh.2wO8MFvpa8Zm7nls'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.i4RnSWGAnDizNxSU
     weight: 4
     range:
       - 6
       - 9
     drawn: false
-    text: Weapons Melee Brawling
-    documentId: i4RnSWGAnDizNxSU
+    name: Weapons Melee Brawling
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: xwSUcj98mIjfIdVm
     flags: {}
     _key: '!tables.results!hvqbuVn1qgidw5Nh.xwSUcj98mIjfIdVm'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.yIcvwk4epdz6Rmg1
     weight: 2
     range:
       - 10
       - 11
     drawn: false
-    text: Weapons Melee Cavalry
-    documentId: yIcvwk4epdz6Rmg1
+    name: Weapons Melee Cavalry
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: IpZV0QjBH3FRqVqh
     flags: {}
     _key: '!tables.results!hvqbuVn1qgidw5Nh.IpZV0QjBH3FRqVqh'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.4CBORA68YhnqaTC1
     weight: 2
     range:
       - 12
       - 13
     drawn: false
-    text: Weapons Melee Fencing
-    documentId: 4CBORA68YhnqaTC1
+    name: Weapons Melee Fencing
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: WshxAnNualKJoAgf
     flags: {}
     _key: '!tables.results!hvqbuVn1qgidw5Nh.WshxAnNualKJoAgf'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.JWGDM8xppMY1G2Wk
     weight: 3
     range:
       - 14
       - 16
     drawn: false
-    text: Weapons Melee Flail
-    documentId: JWGDM8xppMY1G2Wk
+    name: Weapons Melee Flail
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: oIEQo1yDTaHCPOQo
     flags: {}
     _key: '!tables.results!hvqbuVn1qgidw5Nh.oIEQo1yDTaHCPOQo'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.8HxsHxZgPSeKvt6o
     weight: 4
     range:
       - 17
       - 20
     drawn: false
-    text: Weapons Melee Parry
-    documentId: 8HxsHxZgPSeKvt6o
+    name: Weapons Melee Parry
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: igPWuSgpbN4yBnRJ
     flags: {}
     _key: '!tables.results!hvqbuVn1qgidw5Nh.igPWuSgpbN4yBnRJ'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.b2Gc1oLA2NSrhR20
     weight: 4
     range:
       - 21
       - 24
     drawn: false
-    text: Weapons Melee Polearm
-    documentId: b2Gc1oLA2NSrhR20
+    name: Weapons Melee Polearm
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: X1uGyCOdYZ1BTTbJ
     flags: {}
     _key: '!tables.results!hvqbuVn1qgidw5Nh.X1uGyCOdYZ1BTTbJ'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.x9yE8Z7dhxO16OR9
     weight: 3
     range:
       - 25
       - 27
     drawn: false
-    text: Weapons Melee Two-Handed
-    documentId: x9yE8Z7dhxO16OR9
+    name: Weapons Melee Two-Handed
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: kVLdxIGvxeBRRNqN
     flags: {}

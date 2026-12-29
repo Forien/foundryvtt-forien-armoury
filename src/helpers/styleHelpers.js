@@ -77,7 +77,12 @@ async function replaceWithMastery(args, self) {
   const style = styleTalent?.name.split("(")[1]?.replace(")", "");
 
   const masteryTalents = await getCompendiumTalentsByFlag(flags.talents.fightingMaster);
-  const id = masteryTalents.find(t => t.name.includes(style))._id;
+  const id = style ? masteryTalents.find(t => t.name.includes(style))?._id : null;
+
+  if (!id) {
+    Utility.notify(game.i18n.localize("Forien.Armoury.Effects.NoFightingStyle"), {type: "warning"});
+    return true;
+  }
 
   const talent = await addTalentToActorAndCareer(id, self);
 
@@ -126,16 +131,13 @@ async function getCompendiumTalentsByFlag(flag) {
 async function addTalentToActorAndCareer(id, self) {
   const talent = await fromUuid(`Compendium.${getCompendiumPath()}.Item.${id}`);
 
-  const career = self.actor.currentCareer;
-  let careerTalents = career.system.talents.map(t => {
-    if (t === self.effect.name)
-      return talent.name;
-
-    return t;
-  });
-
   await self.actor.createEmbeddedDocuments("Item", [talent]);
-  await career.update({"system.talents": careerTalents});
+
+  const career = self.actor.currentCareer;
+  if (career) {
+    const careerTalents = career.system.talents.map(t => (t === self.effect.name ? talent.name : t));
+    await career.update({"system.talents": careerTalents});
+  }
 
   return talent;
 }
@@ -220,7 +222,7 @@ function canUseSteelstormAssault(advances, requiredAdvances, advantage, advantag
 function steelstormHandling(args, self) {
   const weapon = args.item;
 
-  if (weapon.type === "weapon" && weapon.equipped && weapon.isMelee) {
+  if (weapon.type === "weapon" && weapon.isEquipped && weapon.isMelee) {
     const advances = checkAdvances(weapon);
     const required = 5;
 
@@ -340,7 +342,7 @@ function goingAllIn(args, self) {
 function goingAllInMastery(args, self) {
   const weapon = args.item;
 
-  if (weapon.type === "weapon" && weapon.equipped && weapon.isMelee) {
+  if (weapon.type === "weapon" && weapon.isEquipped && weapon.isMelee) {
     const advances = checkAdvances(weapon);
     const required = 10;
 
@@ -416,19 +418,17 @@ async function addMeleeParryCurrent(args, self) {
 
 /**
  *
- * @param {{item: ItemWFRP4e, context: string}} args
+ * @param {{document: ItemWFRP4e, type: string}} args
  * @param {{actor: ActorWFRP4e, effect: EffectWfrp4e, item: ItemWFRP4e}} self
  */
 async function addMeleeParryFuture(args, self) {
-  if (args.context !== "update") return;
-  if (args.item.type !== "career") return;
-  if (args.item.current?.value !== true) return;
+  const career = args.document;
 
-  debug(
-    "[styleHelpers] Checking current career for Ironshield.",
-    {career: args.item, effectArgs: args, effectThis: self},
-  );
-  await addMeleeParryToCareer(args.item);
+  if (args.type !== "item" || career.type !== "career") return;
+  if (career.system.current.value !== true || !self.actor.items.has(career.id)) return;
+
+  debug("[styleHelpers] Checking current career for Ironshield.", {career, effectArgs: args, effectThis: self});
+  await addMeleeParryToCareer(career);
 }
 
 /**
@@ -529,7 +529,7 @@ function brace(args, self) {
 function ironshieldWard(args, self) {
   const weapon = args.item;
 
-  if (weapon.type === "weapon" && weapon.equipped && weapon.isMelee) {
+  if (weapon.type === "weapon" && weapon.isEquipped && weapon.isMelee) {
     const advances = checkAdvances(weapon);
     const required = 5;
 
@@ -741,8 +741,8 @@ function canShrewdEvadecraft(args, self) {
 function getShrewdEvadecraftData(args, self) {
   const advances = checkAdvances(args.item);
   const required = 5;
-  const isRangedAttack = self.actor.attacker?.test.weapon.isRanged || false;
-  const shieldRating = args.item?.qualities.value.find(q => q.name === "shield")?.value || 0;
+  const isRangedAttack = self.actor.attacker?.test.weapon?.isRanged || false;
+  const shieldRating = args.item?.qualities?.value.find(q => q.name === "shield")?.value || 0;
 
   return {advances, required, isRangedAttack, shieldRating};
 }
@@ -952,7 +952,7 @@ function checkAdvances(weapon) {
  * @return {ItemWFRP4e|null}
  */
 function findActorsMainWeapon(actor) {
-  return actor.itemTypes.weapon.find(w => w.equipped && w.offhand.value === false) || null;
+  return actor.itemTypes.weapon.find(w => w.isEquipped && w.offhand.value === false) || null;
 }
 
 /**

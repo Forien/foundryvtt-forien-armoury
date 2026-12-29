@@ -20,7 +20,7 @@ export default class Macros extends ForienBaseModule {
     if (!game.settings.get("wfrp4e", "useWoMChannelling"))
       return Utility.notify(game.i18n.localize("Forien.Armoury.Macros.Cant.UseWomChannelling"), {type: "warning"});
 
-    const loreSpell = actor.itemTypes.spell.find(s => s.system.lore?.value === lore);
+    const loreSpell = actor.itemTypes.spell.find(s => s.system.hasLore(lore));
     const SL = loreSpell?.system.cn.SL || 0;
 
     if (SL < requiredSL)
@@ -33,7 +33,7 @@ export default class Macros extends ForienBaseModule {
       }), {type: "warning"});
 
     const updates = actor.itemTypes.spell.reduce((acc, s) => {
-      if (s.system.lore.value === lore)
+      if (s.system.hasLore(lore))
         acc.push({_id: s._id, "system.cn.SL": s.system.cn.SL - requiredSL});
 
       return acc;
@@ -41,7 +41,10 @@ export default class Macros extends ForienBaseModule {
 
     let header = game.i18n.format("Forien.Armoury.Macros.Cant.LoreOf", {lore: lore.capitalize()});
     let SLCost = game.i18n.localize("Forien.Armoury.Macros.Cant.SLCost");
-    let channelledChanged = game.i18n.format("Forien.Armoury.Macros.Cant.ChannelledSlChanged", {old: SL, new: SL - 1});
+    let channelledChanged = game.i18n.format("Forien.Armoury.Macros.Cant.ChannelledSlChanged", {
+      old: SL,
+      new: SL - requiredSL,
+    });
 
     await actor.updateEmbeddedDocuments("Item", updates);
     await ChatMessage.create({
@@ -359,13 +362,6 @@ export default class Macros extends ForienBaseModule {
     const characters = characterFolder?.contents.filter(c => c instanceof ActorWFRP4e && c.type === "character") ?? [];
     const companions = companionFolder?.contents.filter(c => c instanceof ActorWFRP4e && c.type === "character") ?? [];
 
-    console.log({
-      characterFolder,
-      companionFolder,
-      characters,
-      companions,
-    });
-
     function prepareActorUpdate(actor, amount, reason) {
       const experience = foundry.utils.duplicate(actor.details.experience);
       experience.total += amount;
@@ -559,16 +555,18 @@ grid-template-areas: 'headerCharacters headerCompanions'
       witchcraft: "relq8BaanmuOaPEP",
     };
 
-    if (!actor)
-      return ui.notifications.notify(game.i18n.localize("Forien.Armoury.Macros.MustControlActor"), "warning");
+    const spells = actor.itemTypes.spell.filter(spell => spell.system.hasLore(allowedLores));
 
-    const spells = actor.itemTypes.spell;
+    if (!spells.length)
+      return Utility.notify(
+        game.i18n.format("Forien.Armoury.Macros.NoSpellsForIngredient", {actor: actor.name}),
+        {type: "warning"},
+      );
+
     let options = "";
 
     spells.forEach(spell => {
-      if (allowedLores.includes(spell.lore.value)) {
-        options += `<option value="${spell.uuid}">${spell.name} (CN: ${spell.cn.value})</option>`;
-      }
+      options += `<option value="${spell.uuid}">${spell.name} (CN: ${spell.system.cn.value})</option>`;
     });
 
     /**
@@ -576,22 +574,22 @@ grid-template-areas: 'headerCharacters headerCompanions'
      * @returns {Promise<{}>}
      */
     async function createIngredient(spell) {
-      const lore = spell.lore.value;
+      const lore = spell.system.lore.value.find(l => allowedLores.includes(l));
       const baseIngredient = await compendium.getDocument(loreIngredients[lore]);
 
       const ingredientData = baseIngredient.toObject();
       const ingredientFor = game.i18n.localize("Forien.Armoury.Macros.IngredientFor");
       ingredientData.name = `${ingredientFor} ${spell.name}`;
 
-      switch (lore.toLowerCase()) {
+      switch (lore) {
         case "hedgecraft":
           ingredientData.system.price.bp = 5;
           break;
         case "witchcraft":
-          ingredientData.system.price.bp = spell.cn.value;
+          ingredientData.system.price.bp = spell.system.cn.value;
           break;
         default:
-          ingredientData.system.price.ss = spell.cn.value;
+          ingredientData.system.price.ss = spell.system.cn.value;
       }
       ingredientData.system.spellIngredient.value = spell._id;
 
@@ -604,13 +602,16 @@ grid-template-areas: 'headerCharacters headerCompanions'
       const bp = ingredientData.system.price.bp * quantity;
 
       if (autoPay) {
-        const moneyPaid = game.wfrp4e.market.payCommand(`${ss}ss${bp}bp`, actor);
+        const ssLabel = game.i18n.localize("MARKET.Abbrev.SS");
+        const bpLabel = game.i18n.localize("MARKET.Abbrev.BP");
+        const moneyPaid = game.wfrp4e.market.payCommand(`${ss}${ssLabel} ${bp}${bpLabel}`, actor);
 
-        if (moneyPaid) {
-          await actor.updateEmbeddedDocuments("Item", moneyPaid);
-          await actor.createEmbeddedDocuments("Item", [ingredientData]);
-        }
+        if (!moneyPaid) return;
+
+        await actor.updateEmbeddedDocuments("Item", moneyPaid);
       }
+
+      return actor.createEmbeddedDocuments("Item", [ingredientData]);
     }
 
     new Dialog({

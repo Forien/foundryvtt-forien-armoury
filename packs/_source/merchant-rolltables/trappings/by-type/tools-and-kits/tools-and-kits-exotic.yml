@@ -4,15 +4,14 @@ _id: tYMTor2r7jYPonVN
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.H4nKliXRB93HKH4r
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Hand Mirror
-    documentId: H4nKliXRB93HKH4r
+    name: Hand Mirror
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/hand-mirror.png
     _id: xKPcXR0wZGynNNeX
     flags: {}

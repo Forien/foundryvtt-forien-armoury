@@ -211,7 +211,7 @@ effects:
           script: args.fields.successBonus++;
           trigger: dialog
           options:
-            hideScript: return !args.options.dodge
+            hideScript: return !args.context.dodge
             activateScript: ''
             submissionScript: ''
             targeter: false

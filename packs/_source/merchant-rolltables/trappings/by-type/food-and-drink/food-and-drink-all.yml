@@ -4,28 +4,26 @@ _id: Lyg86KOLxhKBYyjT
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.Sc7kQchdhpXuxdWG
     weight: 30
     range:
       - 1
       - 30
     drawn: false
-    text: Food and Drink Common
-    documentId: Sc7kQchdhpXuxdWG
+    name: Food and Drink Common
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: DyQLeOgqSOyau2iB
     flags: {}
     _key: '!tables.results!Lyg86KOLxhKBYyjT.DyQLeOgqSOyau2iB'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.u4wfmPOh5HeiB3H2
     weight: 1
     range:
       - 31
       - 31
     drawn: false
-    text: Food and Drink Exotic
-    documentId: u4wfmPOh5HeiB3H2
+    name: Food and Drink Exotic
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: cRdsimaTy8f0s5bF
     flags: {}

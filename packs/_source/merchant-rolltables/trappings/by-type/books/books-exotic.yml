@@ -4,28 +4,26 @@ _id: 74MBojPftMSOBFiu
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.z8X2CMJdAZKoE3lk
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Book, Cryptography
-    documentId: z8X2CMJdAZKoE3lk
+    name: Book, Cryptography
     img: modules/wfrp4e-core/icons/equipment/book_documents/book-cryptography.png
     _id: YGhHclrkL5CVMOEt
     flags: {}
     _key: '!tables.results!74MBojPftMSOBFiu.YGhHclrkL5CVMOEt'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.qQQ6rRUqcRIaU7kr
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Book, Magic
-    documentId: qQQ6rRUqcRIaU7kr
+    name: Book, Magic
     img: modules/wfrp4e-core/icons/equipment/book_documents/book-magic.png
     _id: SSzf6XyNucDLqD3t
     flags: {}

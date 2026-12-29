@@ -29,7 +29,7 @@ export default class CombatFatigue extends ForienBaseModule {
     if (Utility.getSetting(settings.combatFatigue.enable) === false) return;
 
     if (game.combat) {
-      const combatants = game.combat.combatants.filter(combatant => combatant.actor.isOwner);
+      const combatants = game.combat.combatants.filter(combatant => combatant.actor?.isOwner);
 
       for (let combatant of combatants) {
         const controls = html.querySelector(`.combatant[data-combatant-id="${combatant.id}"] .combatant-controls`);
@@ -46,7 +46,6 @@ export default class CombatFatigue extends ForienBaseModule {
         controls.insertBefore(combatFatigueControl, tokenEffects);
         combatFatigueControl.addEventListener("change", event => {
           event.stopPropagation();
-          console.log("change", event, combatant, combatant.id);
           const target = game.combat.combatants.find(x => x.id === combatant.id);
           target.setFlag(constants.moduleId, flags.combatFatigue.roundsBeforeTest, event.target.value);
         });
@@ -143,7 +142,18 @@ export default class CombatFatigue extends ForienBaseModule {
       );
 
     await this.#processCombatFatigue(previousCombatant);
-    await this.#processCombatPassOut(previousCombatant);
+
+    if (this.#isInCombat(previousCombatant))
+      await this.#processCombatPassOut(previousCombatant);
+  }
+
+  /**
+   * @param {Combatant} combatant
+   *
+   * @return {boolean}
+   */
+  #isInCombat(combatant) {
+    return game.combats.get(combatant.parent.id)?.combatants.has(combatant.id) ?? false;
   }
 
   /**
@@ -163,8 +173,10 @@ export default class CombatFatigue extends ForienBaseModule {
 
     if (roundsBeforeTest <= 0) {
       await previousCombatant.setFlag(constants.moduleId, flags.combatFatigue.roundsBeforeTest, 0);
-      const {outcome, SL} = await this.#performTest(actor);
+      const result = await this.#performTest(actor);
+      if (!result) return;
 
+      const {outcome, SL} = result;
       roundsBeforeTest = actor.characteristics.t.bonus;
 
       if (outcome === "failure") {
@@ -174,6 +186,9 @@ export default class CombatFatigue extends ForienBaseModule {
       }
 
       debug("[CombatFatigue] Combat Fatigue Test result", {outcome, SL, roundsBeforeTest});
+
+      // Combat could have ended while the Test was being rolled
+      if (!this.#isInCombat(previousCombatant)) return;
     }
 
     await previousCombatant.setFlag(constants.moduleId, flags.combatFatigue.roundsBeforeTest, roundsBeforeTest);
@@ -212,7 +227,7 @@ export default class CombatFatigue extends ForienBaseModule {
    *
    * @param {ActorWFRP4e} actor
    *
-   * @return {Promise<{SL: *, outcome: *}>}
+   * @return {Promise<{SL: *, outcome: *}|null>} null if the Test was not rolled
    */
   async #performTest(actor) {
     const appendTitle = game.i18n.localize("Forien.Armoury.CombatFatigue.CombatFatigueTest");
@@ -233,6 +248,8 @@ export default class CombatFatigue extends ForienBaseModule {
       test = await actor.setupSkill(skill, options);
     else
       test = await actor.setupCharacteristic("t", options);
+
+    if (!test) return null;
 
     await test.roll();
 

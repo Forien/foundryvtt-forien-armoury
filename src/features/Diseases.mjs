@@ -38,35 +38,27 @@ export default class Diseases extends ForienBaseModule {
     config.symptomTreatment["vertigo"] = game.i18n.localize("Forien.Armoury.Symptoms.Vertigo.Treatment");
     config.symptomEffects["vertigo"] = {
       name: game.i18n.localize("Forien.Armoury.Symptoms.Vertigo.Name"),
-      icon: "modules/wfrp4e-core/icons/diseases/disease.png",
-      transfer: true,
-      flags: {
-        wfrp4e: {
-          symptom: true,
-          applicationData: {
-            type: "document",
-            documentType: "Actor",
-          },
-          scriptData: [
-            {
-              label: "Vertigo",
-              trigger: "dialog",
-              script: "args.fields.slBonus -= 2;",
-              options: {
-                dialog: {
-                  activateScript: "return true;",
-                  hideScript: `
-                      const applicableCharacteristics = ["ag", "int", "dex"];
-                      
-                      return args.type !== "weapon" && !applicableCharacteristics.includes(args.data.characteristic);
-                    `,
-                  submissionScript: "",
-                  targeter: false,
-                },
-              },
+      img: "modules/wfrp4e-core/icons/diseases/disease.png",
+      flags: {wfrp4e: {symptom: true}},
+      system: {
+        transferData: {type: "document"},
+        scriptData: [
+          {
+            label: "Vertigo",
+            trigger: "dialog",
+            script: "args.fields.slBonus -= 2;",
+            options: {
+              activateScript: "return true;",
+              hideScript: `
+                  const applicableCharacteristics = ["ag", "int", "dex"];
+
+                  return args.type !== "weapon" && !applicableCharacteristics.includes(args.characteristic);
+                `,
+              submissionScript: "",
+              targeter: false,
             },
-          ],
-        },
+          },
+        ],
       },
     };
     // #endregion
@@ -77,23 +69,17 @@ export default class Diseases extends ForienBaseModule {
     config.symptomTreatment["scarring"] = game.i18n.localize("Forien.Armoury.Symptoms.Scarring.Treatment");
     config.symptomEffects["scarring"] = {
       name: game.i18n.localize("Forien.Armoury.Symptoms.Scarring.Name"),
-      icon: "modules/wfrp4e-core/icons/diseases/disease.png",
-      transfer: true,
-      flags: {
-        wfrp4e: {
-          symptom: true,
-          applicationData: {
-            type: "document",
-            documentType: "Actor",
+      img: "modules/wfrp4e-core/icons/diseases/disease.png",
+      flags: {wfrp4e: {symptom: true}},
+      system: {
+        transferData: {type: "document"},
+        scriptData: [
+          {
+            label: "Scarring",
+            trigger: "prePrepareData",
+            script: "args.actor.system.characteristics.fel.modifier -= 10",
           },
-          scriptData: [
-            {
-              label: "Scarring",
-              trigger: "prePrepareData",
-              script: "args.actor.system.characteristics.fel.modifier -= 10",
-            },
-          ],
-        },
+        ],
       },
     };
     // #endregion
@@ -104,26 +90,20 @@ export default class Diseases extends ForienBaseModule {
     config.symptomTreatment["rashes"] = game.i18n.localize("Forien.Armoury.Symptoms.Rashes.Treatment");
     config.symptomEffects["rashes"] = {
       name: game.i18n.localize("Forien.Armoury.Symptoms.Rashes.Name"),
-      icon: "modules/wfrp4e-core/icons/diseases/disease.png",
-      transfer: true,
-      flags: {
-        wfrp4e: {
-          symptom: true,
-          applicationData: {
-            type: "document",
-            documentType: "Actor",
+      img: "modules/wfrp4e-core/icons/diseases/disease.png",
+      flags: {wfrp4e: {symptom: true}},
+      system: {
+        transferData: {type: "document"},
+        scriptData: [
+          {
+            label: "Rashes",
+            trigger: "prePrepareData",
+            script: `
+              args.actor.system.characteristics.fel.modifier -= 5;
+              args.actor.system.characteristics.dex.modifier -= 5;
+            `,
           },
-          scriptData: [
-            {
-              label: "Scarring",
-              trigger: "prePrepareData",
-              script: `
-                args.actor.system.characteristics.fel.modifier -= 5;
-                args.actor.system.characteristics.dex.modifier -= 5;
-              `,
-            },
-          ],
-        },
+        ],
       },
     };
     // #endregion
@@ -134,38 +114,32 @@ export default class Diseases extends ForienBaseModule {
     config.symptomTreatment["taint"] = game.i18n.localize("Forien.Armoury.Symptoms.Taint.Treatment");
     config.symptomEffects["taint"] = {
       name: game.i18n.localize("Forien.Armoury.Symptoms.Taint.Name"),
-      icon: "modules/wfrp4e-core/icons/diseases/disease.png",
-      transfer: true,
-      flags: {
-        wfrp4e: {
-          symptom: true,
-          applicationData: {
-            type: "document",
-            documentType: "Actor",
+      img: "modules/wfrp4e-core/icons/diseases/disease.png",
+      flags: {wfrp4e: {symptom: true}},
+      system: {
+        transferData: {type: "document"},
+        scriptData: [
+          {
+            label: "Taint",
+            trigger: "manual",
+            script: `
+              const difficulty = "challenging";
+
+              const setupData = await args.actor.setupSkill(game.i18n.localize("NAME.Endurance"), {
+                context: {failure: game.i18n.format("Forien.Armoury.Symptoms.Taint.Failure", {character: args.actor.name})},
+                fields: {difficulty},
+                appendTitle: " – " + game.i18n.localize("Forien.Armoury.Symptoms.Taint.Name"),
+              })
+
+              const test = await args.actor.basicTest(setupData);
+
+              if (test.result.outcome === "failure") {
+                const newCorruption = args.actor.system.status.corruption.value + 1;
+                await args.actor.update({"system.status.corruption.value": newCorruption});
+              }
+            `,
           },
-          scriptData: [
-            {
-              label: "Taint",
-              trigger: "manual",
-              script: `
-                const difficulty = "challenging";
-                
-                const setupData = await args.actor.setupSkill(game.i18n.localize("NAME.Endurance"), {
-                  context: {failure: game.i18n.format("Forien.Armoury.Symptoms.Taint.Failure", {character: args.actor.name})},
-                  absolute: {difficulty},
-                  appendTitle: " – " + game.i18n.localize("Forien.Armoury.Symptoms.Taint.Name"),
-                })
-                
-                const test = await args.actor.basicTest(setupData);
-                
-                if (test.result.outcome === "failure") {
-                  const newCorruption = args.actor.system.status.corruption.value + 1;
-                  await args.actor.update({"system.status.corruption.value": newCorruption});
-                }
-              `,
-            },
-          ],
-        },
+        ],
       },
     };
     // #endregion
@@ -176,48 +150,40 @@ export default class Diseases extends ForienBaseModule {
     config.symptomTreatment["purblind"] = game.i18n.localize("Forien.Armoury.Symptoms.Purblind.Treatment");
     config.symptomEffects["purblind"] = {
       name: game.i18n.localize("Forien.Armoury.Symptoms.Purblind.Name"),
-      icon: "modules/wfrp4e-core/icons/diseases/disease.png",
-      transfer: false,
-      flags: {
-        wfrp4e: {
-          symptom: true,
-          applicationData: {
-            type: "document",
-            documentType: "Actor",
-          },
-          scriptData: [
-            {
-              label: "Sight-based Tests from Purblind",
-              trigger: "dialog",
-              script: `
-                let modifier = -10;
-                if (this.effect.name.includes("Moderate"))
-                  modifier = -20;
-                else if (this.effect.name.includes("Severe"))
-                  modifier = -30;
-                
-                args.fields.modifier += modifier;
+      img: "modules/wfrp4e-core/icons/diseases/disease.png",
+      flags: {wfrp4e: {symptom: true}},
+      system: {
+        transferData: {type: "document"},
+        scriptData: [
+          {
+            label: "Sight-based Tests from Purblind",
+            trigger: "dialog",
+            script: `
+              let modifier = -10;
+              if (this.effect.name.includes("Moderate"))
+                modifier = -20;
+              else if (this.effect.name.includes("Severe"))
+                modifier = -30;
+
+              args.fields.modifier += modifier;
+            `,
+            options: {
+              activateScript: "return true;",
+              hideScript: `
+                let applicableSkills = ["NAME.Art",  "NAME.Dodge",  "NAME.Drive",  "NAME.Evaluate",  "NAME.Melee",  "NAME.Navigation",  "NAME.Perception",  "NAME.PickLock",  "NAME.Ranged",  "NAME.Research",  "NAME.Ride",  "NAME.Row",  "NAME.Sail",  "NAME.SecretSigns",  "NAME.SetTrap",  "NAME.Stealth",  "NAME.Track"];
+                applicableSkills = applicableSkills.map(s => game.i18n.localize(s));
+                let applicableCharacteristics = ["ws", "bs", "ag", "dex"];
+
+                return !(
+                  (args.type === "weapon") ||
+                  (args.type === "characteristic" && applicableCharacteristics.includes(args.characteristic)) ||
+                  (args.type === "skill" && applicableSkills.some(s => args.skill.name.startsWith(s)))
+                )
               `,
-              options: {
-                dialog: {
-                  activateScript: "return true;",
-                  hideScript: `
-                    let applicableSkills = ["NAME.Art",  "NAME.Dodge",  "NAME.Drive",  "NAME.Evaluate",  "NAME.Melee",  "NAME.Navigation",  "NAME.Perception",  "NAME.PickLock",  "NAME.Ranged",  "NAME.Research",  "NAME.Ride",  "NAME.Row",  "NAME.Sail",  "NAME.SecretSigns",  "NAME.SetTrap",  "NAME.Stealth",  "NAME.Track"];
-                    applicableSkills = applicableSkills.map(s => game.i18n.localize(s));
-                    let applicableCharacteristics = ["ws", "bs", "ag", "dex"];
-                    
-                    return !(
-                      (args.type === "weapon") ||
-                      (args.type === "characteristic" && applicableCharacteristics.includes(args.item)) ||
-                      (args.type === "skill" && applicableSkills.includes(args.item.name))
-                    )
-                  `,
-                  submissionScript: "",
-                },
-              },
+              submissionScript: "",
             },
-          ],
-        },
+          },
+        ],
       },
     };
     // #endregion
@@ -228,42 +194,34 @@ export default class Diseases extends ForienBaseModule {
     config.symptomTreatment["wasting"] = game.i18n.localize("Forien.Armoury.Symptoms.Wasting.Treatment");
     config.symptomEffects["wasting"] = {
       name: game.i18n.localize("Forien.Armoury.Symptoms.Wasting.Name"),
-      icon: "modules/wfrp4e-core/icons/diseases/disease.png",
-      transfer: true,
-      flags: {
-        wfrp4e: {
-          symptom: true,
-          applicationData: {
-            type: "document",
-            documentType: "Actor",
-          },
-          scriptData: [
-            {
-              label: "Wasting",
-              trigger: "dialog",
-              script: `
-                  let modifier = -10;
-                  if (this.effect.name.includes("Moderate"))
-                    modifier = -20;
-                  else if (this.effect.name.includes("Severe"))
-                    modifier = -30;
-                  
-                  args.fields.modifier += modifier;
-                `,
-              options: {
-                dialog: {
-                  activateScript: "return true;",
-                  hideScript: `
-                    const applicableCharacteristics = ["ws", "bs", "s", "t", "ag", "dex"];
+      img: "modules/wfrp4e-core/icons/diseases/disease.png",
+      flags: {wfrp4e: {symptom: true}},
+      system: {
+        transferData: {type: "document"},
+        scriptData: [
+          {
+            label: "Wasting",
+            trigger: "dialog",
+            script: `
+                let modifier = -10;
+                if (this.effect.name.includes("Moderate"))
+                  modifier = -20;
+                else if (this.effect.name.includes("Severe"))
+                  modifier = -30;
 
-                    return args.type !== "weapon" && !applicableCharacteristics.includes(args.data.characteristic);
-                  `,
-                  submissionScript: "",
-                },
-              },
+                args.fields.modifier += modifier;
+              `,
+            options: {
+              activateScript: "return true;",
+              hideScript: `
+                const applicableCharacteristics = ["ws", "bs", "s", "t", "ag", "dex"];
+
+                return args.type !== "weapon" && !applicableCharacteristics.includes(args.characteristic);
+              `,
+              submissionScript: "",
             },
-          ],
-        },
+          },
+        ],
       },
     };
     // #endregion
@@ -274,26 +232,20 @@ export default class Diseases extends ForienBaseModule {
     config.symptomTreatment["dementia"] = game.i18n.localize("Forien.Armoury.Symptoms.Dementia.Treatment");
     config.symptomEffects["dementia"] = {
       name: game.i18n.localize("Forien.Armoury.Symptoms.Dementia.Name"),
-      icon: "modules/wfrp4e-core/icons/diseases/disease.png",
-      transfer: true,
-      flags: {
-        wfrp4e: {
-          symptom: true,
-          applicationData: {
-            type: "document",
-            documentType: "Actor",
+      img: "modules/wfrp4e-core/icons/diseases/disease.png",
+      flags: {wfrp4e: {symptom: true}},
+      system: {
+        transferData: {type: "document"},
+        scriptData: [
+          {
+            label: "Dementia",
+            trigger: "prePrepareData",
+            script: `
+              args.actor.system.characteristics.i.modifier -= 15;
+              args.actor.system.characteristics.int.modifier -= 20;
+            `,
           },
-          scriptData: [
-            {
-              label: "Dementia",
-              trigger: "prePrepareData",
-              script: `
-                args.actor.system.characteristics.i.modifier -= 15;
-                args.actor.system.characteristics.int.modifier -= 20;
-              `,
-            },
-          ],
-        },
+        ],
       },
     };
     // #endregion
@@ -346,7 +298,7 @@ export default class Diseases extends ForienBaseModule {
 
     if (!(actor instanceof ActorWFRP4e)) return;
 
-    await this.#registerDiseaseListener(actor, disease);
+    await this.#registerDiseaseListener(actor, disease, {created: true});
     debug("[Diseases] Registered a listener for newly created disease", {actor, disease, listeners: this.#listeners});
   }
 
@@ -355,16 +307,17 @@ export default class Diseases extends ForienBaseModule {
    *
    * @param {ActorWFRP4e} actor
    * @param {ItemWFRP4e} disease
+   * @param {boolean} created was the disease just created? System rolls incubation of such diseases by itself
    *
    * @return {Promise<void>}
    */
-  async #registerDiseaseListener(actor, disease) {
+  async #registerDiseaseListener(actor, disease, {created = false} = {}) {
     let type = disease.system.duration.active ? "duration" : "incubation";
     let unit = disease.system[type].unit;
     let unitSeconds = this.#getUnitSeconds(unit);
     if (unitSeconds === false) return;
 
-    if (isNaN(disease.system[type].value))
+    if (isNaN(disease.system[type].value) && !(created && type === "incubation"))
       await this.#rollDisease(actor, disease, type);
 
     let {lastProgress, saved} = this.#getLastProgress(disease);
@@ -430,7 +383,7 @@ export default class Diseases extends ForienBaseModule {
    */
   #getLastProgress(disease) {
     let lastProgress = disease.getFlag(constants.moduleId, flags.diseases.lastProgress);
-    if (lastProgress)
+    if (Number.isInteger(lastProgress))
       return {lastProgress, saved: true};
 
     return {lastProgress: game.time.worldTime, saved: false};
@@ -488,13 +441,15 @@ export default class Diseases extends ForienBaseModule {
 
     await this.#saveLastProgress(disease, time);
 
-    let newDisease = await disease.system.decrement();
-    let newType = newDisease?.system.duration.active ? "duration" : "incubation";
+    await disease.system.decrement();
+
+    if (!actor.items.has(diseaseId))
+      return this.#removeListener(uuid);
+
+    let newType = disease.system.duration.active ? "duration" : "incubation";
 
     if (newType !== type) {
       this.#removeListener(uuid);
-
-      if (newType === null) return;
 
       let unit = disease.system[newType].unit;
       let unitSeconds = this.#getUnitSeconds(unit);
@@ -519,50 +474,5 @@ export default class Diseases extends ForienBaseModule {
     this.#observer.unsubscribe(listenerId);
 
     return this.#listeners.delete(uuid);
-  }
-
-  /**
-   * Just a better and properly working version of `ActorWFRP4e.decrementDisease()`.
-   * @todo Remove this after fixing the methods in WFRP4e.
-   *
-   * @param {ActorWFRP4e} actor
-   * @param {ItemWFRP4e} disease
-   * @param {string} type
-   *
-   * @return {Promise<string>}
-   */
-  async #decrementDisease(actor, disease, type) {
-    disease = disease.toObject();
-    let newType = type;
-
-    if (Number.isNumeric(disease.system[type].value)) {
-      disease.system[type].value--;
-
-      if (disease.system[type].value <= 0) {
-        disease.system[type].value = 0;
-
-        if (type === "incubation") {
-          await actor.activateDisease(disease);
-          newType = "duration";
-        }
-
-        if (type === "duration") {
-          await actor.finishDisease(disease);
-          newType = null;
-        }
-      }
-    } else {
-      let chatData = game.wfrp4e.utility.chatDataSetup(
-        `Attempted to decrement ${disease.name} ${type} but value is non-numeric`,
-        "gmroll",
-        false,
-      );
-      chatData.speaker = {alias: actor.name};
-      ChatMessage.create(chatData);
-    }
-
-    await actor.updateEmbeddedDocuments("Item", [disease]);
-
-    return newType;
   }
 }

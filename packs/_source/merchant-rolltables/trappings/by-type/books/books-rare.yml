@@ -4,28 +4,26 @@ _id: 6K91R8eci6zxdHAQ
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.o4FSm7YgmfNV4Qgq
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Book, Law
-    documentId: o4FSm7YgmfNV4Qgq
+    name: Book, Law
     img: modules/wfrp4e-core/icons/equipment/book_documents/book-law.png
     _id: hXBkugLbHyuv64PV
     flags: {}
     _key: '!tables.results!6K91R8eci6zxdHAQ.hXBkugLbHyuv64PV'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.aQIxzS4uOcIe9oxd
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Book, Medicine
-    documentId: aQIxzS4uOcIe9oxd
+    name: Book, Medicine
     img: modules/wfrp4e-core/icons/equipment/book_documents/book-medicine.png
     _id: rlw6EVfrqQQgu9zG
     flags: {}

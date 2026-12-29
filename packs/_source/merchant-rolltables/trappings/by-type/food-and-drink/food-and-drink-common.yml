@@ -4,56 +4,52 @@ _id: Sc7kQchdhpXuxdWG
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.jyphOMwPqNU9KgmS
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Ale, Keg
-    documentId: jyphOMwPqNU9KgmS
+    name: Ale, Keg
     img: modules/wfrp4e-core/icons/equipment/food_drink_and_lodging/ale-keg.png
     _id: qoAPSeLgrMTO6w07
     flags: {}
     _key: '!tables.results!Sc7kQchdhpXuxdWG.qoAPSeLgrMTO6w07'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.jA5TSMX64RR5paKk
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Food, groceries/day
-    documentId: jA5TSMX64RR5paKk
+    name: Food, groceries/day
     img: >-
       modules/wfrp4e-core/icons/equipment/food_drink_and_lodging/food-groceries-day.png
     _id: y9rBbWpD7UqDoik7
     flags: {}
     _key: '!tables.results!Sc7kQchdhpXuxdWG.y9rBbWpD7UqDoik7'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.EVERNFcYxY7WY8ur
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Rations, 1 day
-    documentId: EVERNFcYxY7WY8ur
+    name: Rations, 1 day
     img: >-
       modules/wfrp4e-core/icons/equipment/food_drink_and_lodging/rations-1-day.png
     _id: hD6QS4GrT1x76aYw
     flags: {}
     _key: '!tables.results!Sc7kQchdhpXuxdWG.hD6QS4GrT1x76aYw'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.7CJfiEV10299s7c1
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Wine, bottle
-    documentId: 7CJfiEV10299s7c1
+    name: Wine, bottle
     img: modules/wfrp4e-core/icons/equipment/food_drink_and_lodging/wine-bottle.png
     _id: is9YmwvRByG68blc
     flags: {}

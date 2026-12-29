@@ -4,41 +4,38 @@ _id: yhRuXuNa9QmVZaIF
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.U9l2QD8tOLvPTf9B
     weight: 15
     range:
       - 1
       - 15
     drawn: false
-    text: Barbed Bolt
-    documentId: U9l2QD8tOLvPTf9B
+    name: Barbed Bolt
     img: icons/weapons/ammunition/arrow-broadhead.webp
     _id: sqd5eLgw186qKaha
     flags: {}
     _key: '!tables.results!yhRuXuNa9QmVZaIF.sqd5eLgw186qKaha'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.jCZpu8nn4FrKhMD0
     weight: 15
     range:
       - 16
       - 30
     drawn: false
-    text: Bodkin Bolt
-    documentId: jCZpu8nn4FrKhMD0
+    name: Bodkin Bolt
     img: icons/weapons/ammunition/arrow-broadhead-green.webp
     _id: JOhWWWkSwA97U297
     flags: {}
     _key: '!tables.results!yhRuXuNa9QmVZaIF.JOhWWWkSwA97U297'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.kFROfGFdExfyJTg9
     weight: 30
     range:
       - 31
       - 60
     drawn: false
-    text: Bolt
-    documentId: kFROfGFdExfyJTg9
+    name: Bolt
     img: modules/wfrp4e-core/icons/equipment/ammunition/bolt.png
     _id: CQpwl7ukohc9p8aw
     flags: {}

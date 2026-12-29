@@ -4,41 +4,38 @@ _id: I3TRBS3X7yjSRD45
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.fMXHQvh485Pd62Q2
     weight: 8
     range:
       - 1
       - 8
     drawn: false
-    text: Survival
-    documentId: fMXHQvh485Pd62Q2
+    name: Survival
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: DdQtAsrwyEFPLGgf
     flags: {}
     _key: '!tables.results!I3TRBS3X7yjSRD45.DdQtAsrwyEFPLGgf'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.ffYe4byROeFcNsvl
     weight: 2
     range:
       - 9
       - 10
     drawn: false
-    text: Containers Misc
-    documentId: ffYe4byROeFcNsvl
+    name: Containers Misc
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: AjFSHqo7dtPMm3C3
     flags: {}
     _key: '!tables.results!I3TRBS3X7yjSRD45.AjFSHqo7dtPMm3C3'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.9akb7ZJ2HPYaNzuU
     weight: 3
     range:
       - 11
       - 13
     drawn: false
-    text: Containers Bags
-    documentId: 9akb7ZJ2HPYaNzuU
+    name: Containers Bags
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: 539R9A7fp2lht2HF
     flags: {}

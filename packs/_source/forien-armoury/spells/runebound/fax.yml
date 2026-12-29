@@ -131,7 +131,7 @@ effects:
         - label: Fax
           trigger: applyDamage
           script: |-
-            if (args.opposedTest.attackerTest.result.critical)
+            if (args.opposedTest?.attackerTest.result.critical)
                args.actor.addCondition("ablaze")
           options:
             targeter: false

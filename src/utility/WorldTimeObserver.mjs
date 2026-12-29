@@ -39,14 +39,13 @@ export default class WorldTimeObserver extends ForienBaseModule {
    * @return {Promise<void|false>}
    */
   async #checkSubscriberTime(time, subscriber, subscriberId) {
-    const passedTime = time - subscriber.last;
-    if (passedTime < subscriber.every) return;
+    // `last` is the last time the event should have happened, not necessarily current time.
+    // e.g.: `last`:100, `time`:115, `every`:10. New `last` is 110, to trigger at 120, not 125.
+    // Callback can unsubscribe the listener, which ends the loop.
+    while (this.#subscribers.get(subscriberId) === subscriber && time - subscriber.last >= subscriber.every) {
+      const eventTime = subscriber.last + subscriber.every;
+      subscriber.last = eventTime;
 
-    // how many times the event should've happened by now?
-    const passedUnits = Math.floor(passedTime / subscriber.every);
-
-    for (let i = 0; i < passedUnits; i++) {
-      let eventTime = subscriber.last + (passedUnits * subscriber.every);
       try {
         await subscriber.callback.call(this, subscriber.args, eventTime);
       } catch (error) {
@@ -57,16 +56,9 @@ export default class WorldTimeObserver extends ForienBaseModule {
           {error, data: {subscriber, eventTime, error}},
         );
       }
-    }
 
-    // set `last` to last time the event should happen, not necessarily current time.
-    // e.g.: `last`:100, `time`:115, `every`:10. New `last` should be set to 110 to trigger at 120, not 125.
-    const newLast = time - (passedTime % subscriber.every);
-    debug(
-      "[WorldTimeObserver] Handled events for a subscriber",
-      {time, subscriber, passedTime, passedUnits, last: subscriber.last, newLast},
-    );
-    subscriber.last = time;
+      debug("[WorldTimeObserver] Handled event for a subscriber", {time, eventTime, subscriber});
+    }
   }
 
   /**
@@ -89,7 +81,7 @@ export default class WorldTimeObserver extends ForienBaseModule {
         {type: "error"},
       );
 
-    if (!Number.isInteger(last) || last < 0)
+    if (!Number.isInteger(last))
       return Utility.notify(
         game.i18n.format("Forien.Armoury.WorldTimeObserver.NotAnInteger", {arg: "last"}),
         {type: "error"},

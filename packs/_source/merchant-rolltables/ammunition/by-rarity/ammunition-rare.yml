@@ -4,28 +4,26 @@ _id: OTB4IeQNtPfhT2Qb
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.A9QGISjhQq3w9uhK
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Bomb
-    documentId: A9QGISjhQq3w9uhK
+    name: Bomb
     img: modules/wfrp4e-core/icons/equipment/weapons/bomb.png
     _id: Sk8pmTludip7f4wZ
     flags: {}
     _key: '!tables.results!OTB4IeQNtPfhT2Qb.Sk8pmTludip7f4wZ'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.gxiMS94QBeyURKfJ
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Drakefire Shot
-    documentId: gxiMS94QBeyURKfJ
+    name: Drakefire Shot
     img: modules/wfrp4e-archives1/assets/icons/drakefire-shot.png
     _id: OPVCKlg4VYp7DON6
     flags: {}

@@ -152,8 +152,8 @@ export default class CastingFatigue extends ForienBaseModule {
     const magicalEndurance = this.getMagicalEnduranceData(actor);
     magicalEndurance.value -= endurance;
 
-    await this.#processMagicalFatigue(actor, magicalEndurance);
     await this.saveMagicalEnduranceData(actor, magicalEndurance);
+    await this.#processMagicalFatigue(actor, magicalEndurance);
   }
 
   /**
@@ -171,7 +171,7 @@ export default class CastingFatigue extends ForienBaseModule {
    * @param {ActorWFRP4e} actor
    * @param {MagicEnduranceDataModel} magicalEndurance
    *
-   * @return {TestWFRP|false}
+   * @return {Promise<TestWFRP|false>}
    */
   async #processMagicalFatigue(actor, magicalEndurance) {
     const steps = this.checkMagicalEnduranceThreshold(magicalEndurance);
@@ -180,6 +180,8 @@ export default class CastingFatigue extends ForienBaseModule {
 
     const difficulty = this.getDifficultyFromSteps(steps);
     const test = await this.#performEnduranceTest(actor, difficulty);
+    if (!test) return false;
+
     const outcome = test.outcome;
 
     if (outcome === "failure")
@@ -195,7 +197,7 @@ export default class CastingFatigue extends ForienBaseModule {
    * @param {ActorWFRP4e} actor
    * @param {string} difficulty
    *
-   * @return {Promise<TestWFRP>}
+   * @return {Promise<TestWFRP|undefined>}
    */
   async #performEnduranceTest(actor, difficulty) {
     const enduranceSkill = game.i18n.localize("NAME.Endurance");
@@ -206,11 +208,11 @@ export default class CastingFatigue extends ForienBaseModule {
     const test = await actor.setupSkill(enduranceSkill, {
       skipTargets: true,
       context: {failure, success},
-      absolute: {difficulty},
+      fields: {difficulty},
       appendTitle: appendTitle,
     });
 
-    await test.roll();
+    await test?.roll();
 
     return test;
   }

@@ -4,106 +4,98 @@ _id: XbvjGkVsSKJN6VUB
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.u7KC15yrzT8FQgbA
     weight: 7
     range:
       - 1
       - 7
     drawn: false
-    text: Weapons Ranged Bow
-    documentId: u7KC15yrzT8FQgbA
+    name: Weapons Ranged Bow
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: 4yu1HapAAfS8sfxE
     flags: {}
     _key: '!tables.results!XbvjGkVsSKJN6VUB.4yu1HapAAfS8sfxE'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.VyiaKI5Bu355FN85
     weight: 7
     range:
       - 8
       - 14
     drawn: false
-    text: Weapons Ranged Crossbow
-    documentId: VyiaKI5Bu355FN85
+    name: Weapons Ranged Crossbow
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: meb6UrSIPGyiaYqQ
     flags: {}
     _key: '!tables.results!XbvjGkVsSKJN6VUB.meb6UrSIPGyiaYqQ'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.Wxwpo7lb3JXXmn8V
     weight: 1
     range:
       - 15
       - 15
     drawn: false
-    text: Weapons Ranged Engineering
-    documentId: Wxwpo7lb3JXXmn8V
+    name: Weapons Ranged Engineering
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: vbs88gSJQVgcWFOA
     flags: {}
     _key: '!tables.results!XbvjGkVsSKJN6VUB.vbs88gSJQVgcWFOA'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.d6aAZua7r7FBa2WW
     weight: 4
     range:
       - 16
       - 19
     drawn: false
-    text: Weapons Ranged Entangling
-    documentId: d6aAZua7r7FBa2WW
+    name: Weapons Ranged Entangling
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: Zi7AcArBDtIMLjj0
     flags: {}
     _key: '!tables.results!XbvjGkVsSKJN6VUB.Zi7AcArBDtIMLjj0'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.0uz6Av9prMPCWCAQ
     weight: 3
     range:
       - 20
       - 22
     drawn: false
-    text: Weapons Ranged Explosives
-    documentId: 0uz6Av9prMPCWCAQ
+    name: Weapons Ranged Explosives
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: OyjMHRIZzSO0yvHn
     flags: {}
     _key: '!tables.results!XbvjGkVsSKJN6VUB.OyjMHRIZzSO0yvHn'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.sVeSgf9FFQlvkf86
     weight: 8
     range:
       - 23
       - 30
     drawn: false
-    text: Weapons Ranged Sling
-    documentId: sVeSgf9FFQlvkf86
+    name: Weapons Ranged Sling
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: P0CmIRrNvbfDFHC6
     flags: {}
     _key: '!tables.results!XbvjGkVsSKJN6VUB.P0CmIRrNvbfDFHC6'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.6doUzn9m0jBvUuA3
     weight: 5
     range:
       - 31
       - 35
     drawn: false
-    text: Weapons Ranged Throwing
-    documentId: 6doUzn9m0jBvUuA3
+    name: Weapons Ranged Throwing
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: 24EimrXl8AOJGskA
     flags: {}
     _key: '!tables.results!XbvjGkVsSKJN6VUB.24EimrXl8AOJGskA'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.ktmExxHw7gpyGtEK
     weight: 4
     range:
       - 36
       - 39
     drawn: false
-    text: Weapons Ranged Blackpowder
-    documentId: ktmExxHw7gpyGtEK
+    name: Weapons Ranged Blackpowder
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: vrnj2BJTXVvwku7U
     flags: {}

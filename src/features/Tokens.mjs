@@ -44,7 +44,8 @@ export default class Tokens extends ForienBaseModule {
 
     if (Utility.getSetting(settings.actor.rollMoney)) {
       formula = await this.#askRollMoney(token, moneyMode);
-      money = await this.#rollMoney(token, formula);
+      if (formula)
+        money = await this.#rollMoney(token, formula);
     }
 
     debug("[Tokens] Performed rolls on Token Creation.", {token, formula, money, rollMode, moneyMode});
@@ -85,7 +86,7 @@ export default class Tokens extends ForienBaseModule {
    * @param {TokenDocument} token
    * @param {string} mode
    *
-   * @returns {Promise<string>}
+   * @returns {Promise<string|undefined>}
    */
   async #askRollMoney(token, mode) {
     let formula = Utility.getSetting(settings.actor.defaultMoney);
@@ -96,7 +97,7 @@ export default class Tokens extends ForienBaseModule {
     ) {
       formula = await ValueDialog.create({
         title: token.name,
-        content: game.i18n.localize("Forien.Armoury.Actors.InputMoneyFormula"),
+        text: game.i18n.localize("Forien.Armoury.Actors.InputMoneyFormula"),
       }, formula);
     }
 

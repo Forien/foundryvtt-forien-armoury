@@ -257,38 +257,26 @@ export default class ItemPiles {
   }
 
   async #importRollTables() {
-    const coreModule = game.modules.get("wfrp4e-core");
-    const coreModuleActive = coreModule?.active || false;
-    if (!coreModuleActive) return;
+    if (!game.modules.get("wfrp4e-core")?.active) return;
 
-    const coreCollectionName = isNewerVersion(coreModule.version, "3.999")
-      ? "wfrp4e-core.items"
-      : "wfrp4e-core.trappings";
-    const coreCollection = coreModuleActive ? game.packs.get(coreCollectionName) : null;
     const folder = await this.#createFolder();
+    let rollTables = [];
 
     try {
       const rolltableCompendium = await game.packs.get("forien-armoury.merchant-rolltables");
-      const rollTables = await rolltableCompendium.importAll({folderId: folder._id, keepId: true});
+      rollTables = await rolltableCompendium.importAll({folderId: folder._id, keepId: true});
 
       for (let rollTable of rollTables) {
-        let entriesToRemove = [];
-
-        for (let entry of rollTable.results) {
-          let entryKey = entry._id;
-          let pack = game.packs.get(entry.documentCollection);
-          if (pack) continue;
-
-          entriesToRemove.push(entryKey);
-        }
+        const entriesToRemove = rollTable.results
+          .filter(entry => entry.type === CONST.TABLE_RESULT_TYPES.DOCUMENT
+                           && !fromUuidSync(entry.documentUuid, {strict: false}))
+          .map(entry => entry.id);
 
         if (entriesToRemove.length === 0) continue;
 
         debug("Entries have been removed due to lacking official content module", {rollTable, entriesToRemove});
-        entriesToRemove.forEach(key => rollTable.results.delete(key));
+        await rollTable.deleteEmbeddedDocuments("TableResult", entriesToRemove);
       }
-      await RollTable.updateDocuments(rollTables);
-
     } catch (error) {
       Utility.error(error, {error});
     }

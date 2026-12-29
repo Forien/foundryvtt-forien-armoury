@@ -4,7 +4,7 @@ scope: global
 _id: 1WqROT91wAnInAph
 author: aDepqlKkeOa13DWo
 img: icons/containers/boxes/crates-wooden-stacked.webp
-command: new BrowserWfrp4e().render(true);
+command: new warhammer.apps.CompendiumBrowser().render(true);
 folder: zpJMEpyBPqZm5EbR
 sort: 100000
 ownership:

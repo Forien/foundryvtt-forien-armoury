@@ -253,13 +253,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -361,7 +362,7 @@ effects:
         - label: Rune of Fire (Permanent)
           trigger: ''
           script: |-
-            if (args.opposedTest.attackerTest.result.critical) {
+            if (args.opposedTest?.attackerTest.result.critical) {
                 args.actor.addCondition("ablaze");
                 let rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfFire.name');
                 let effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfFire.effect');
@@ -386,10 +387,10 @@ effects:
             const torch = {
               "key": "ATL.preset",
               "value": "torch",
-              "mode": 2
+              "type": "add"
             }
 
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[0].trigger = "applyDamage";
 
@@ -397,8 +398,8 @@ effects:
 
             scriptData[2].trigger = "manual";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, changes:
-            [torch]});
+            this.effect.update({"system.scriptData": scriptData,
+            "system.changes": [torch]});
           async: false
         - label: Extinguish Flames
           trigger: ''
@@ -409,7 +410,7 @@ effects:
             targeter: false
             deleteEffect: false
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[0].trigger = "";
 
@@ -417,8 +418,8 @@ effects:
 
             scriptData[2].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, changes:
-            []});
+            this.effect.update({"system.scriptData": scriptData,
+            "system.changes": []});
           async: false
       zone:
         type: zone
@@ -524,7 +525,7 @@ effects:
         - label: Rune of Fire (Permanent)
           trigger: ''
           script: |-
-            if (args.opposedTest.attackerTest.result.critical) {
+            if (args.opposedTest?.attackerTest.result.critical) {
                 args.actor.addCondition("ablaze");
                 let rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfFire.name');
                 let effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfFire.effect');
@@ -545,21 +546,23 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
             const torch = {
               "key": "ATL.preset",
               "value": "torch",
-              "mode": 2
+              "type": "add"
             }
 
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[0].trigger = "applyDamage";
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, changes:
-            [torch], disabled: false});
+            this.effect.update({"system.scriptData": scriptData,
+            "system.changes": [torch], start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -779,13 +782,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -872,7 +876,7 @@ effects:
       scriptData:
         - label: Rune of Grudges (Permanent)
           trigger: getInitiativeFormula
-          script: "let rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfGrudges.name');\nlet effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfGrudges.effect');\nChatMessage.create({\n  user: game.user._id,\n  speaker: ChatMessage.getSpeaker({token: args.actor}),\n  content: `\n\t\t<h3>${rune}</h3>\n\t\t<p>${effect}</p>\n\t`\n});"
+          script: "let rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfGrudges.name');\nlet effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfGrudges.effect');\nChatMessage.create({\n  user: game.user._id,\n  speaker: ChatMessage.getSpeaker({actor: this.actor}),\n  content: `\n\t\t<h3>${rune}</h3>\n\t\t<p>${effect}</p>\n\t`\n});"
           options:
             hideScript: ''
             activateScript: ''
@@ -983,7 +987,8 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
-          script: "let rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfGrudges.name');\nlet effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfGrudges.effect');\nChatMessage.create({\n  user: game.user._id,\n  speaker: ChatMessage.getSpeaker({token: args.actor}),\n  content: `\n\t\t<h3>${rune}</h3>\n\t\t<p>${effect}</p>\n\t`\n});\n\nconst scriptData = this.effect.flags.wfrp4e.scriptData;\nscriptData[1].trigger = \"\";\nthis.effect.update({\"flags.wfrp4e.scriptData\": scriptData, disabled: false});"
+            runIfDisabled: true
+          script: "let rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfGrudges.name');\nlet effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfGrudges.effect');\nChatMessage.create({\n  user: game.user._id,\n  speaker: ChatMessage.getSpeaker({actor: this.actor}),\n  content: `\n\t\t<h3>${rune}</h3>\n\t\t<p>${effect}</p>\n\t`\n});\n\nconst scriptData = this.effect.toObject().system.scriptData;\nscriptData[1].trigger = \"\";\nthis.effect.update({\"system.scriptData\": scriptData, disabled: false});"
           async: false
       zone:
         type: zone
@@ -1207,13 +1212,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -1298,7 +1304,7 @@ effects:
       scriptData:
         - label: Rune of Speed (Permanent)
           trigger: getInitiativeFormula
-          script: "args.initiative += ` + 1d10`;\nlet rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfSpeed.name');\nlet effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfSpeed.effect');\n\nChatMessage.create({\n  user: game.user._id,\n  speaker: ChatMessage.getSpeaker({token: actor}),\n  content: `\n\t\t<h3>${rune}</h3>\n\t\t<p>${effect}</p>\n\t`\n});"
+          script: "args.initiative += ` + 1d10`;\nlet rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfSpeed.name');\nlet effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfSpeed.effect');\n\nChatMessage.create({\n  user: game.user._id,\n  speaker: ChatMessage.getSpeaker({actor: this.actor}),\n  content: `\n\t\t<h3>${rune}</h3>\n\t\t<p>${effect}</p>\n\t`\n});"
           options:
             targeter: false
             deleteEffect: false
@@ -1414,7 +1420,7 @@ effects:
       scriptData:
         - label: Rune of Speed (Temporary)
           trigger: ''
-          script: "args.initiative += ` + 1d10`;\nlet rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfSpeed.name');\nlet effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfSpeed.effect');\n\nChatMessage.create({\n  user: game.user._id,\n  speaker: ChatMessage.getSpeaker({token: args.actor}),\n  content: `\n\t\t<h3>${rune}</h3>\n\t\t<p>${effect}</p>\n\t`\n});\n\nthis.effect.update({disabled: true});"
+          script: "args.initiative += ` + 1d10`;\nlet rune = game.i18n.localize('Forien.Armoury.Runes.RuneOfSpeed.name');\nlet effect = game.i18n.localize('Forien.Armoury.Runes.RuneOfSpeed.effect');\n\nChatMessage.create({\n  user: game.user._id,\n  speaker: ChatMessage.getSpeaker({actor: this.actor}),\n  content: `\n\t\t<h3>${rune}</h3>\n\t\t<p>${effect}</p>\n\t`\n});\n\nthis.effect.update({disabled: true});"
           options:
             hideScript: ''
             activateScript: ''
@@ -1430,14 +1436,15 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[0].trigger = "getInitiativeFormula";
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
+            this.effect.update({"system.scriptData": scriptData, disabled:
             false});
           async: false
       zone:
@@ -1618,13 +1625,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[0].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -1826,13 +1834,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -1951,12 +1960,12 @@ effects:
             targeter: false
             deleteEffect: false
           script: |-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
             scriptData[0].trigger = "prepareData";
             scriptData[1].trigger = "";
             scriptData[2].trigger = "manual";
             scriptData[3].trigger = "rollWeaponTest";
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData});
+            this.effect.update({"system.scriptData": scriptData});
           async: false
         - label: Dissipate power
           trigger: ''
@@ -1967,20 +1976,18 @@ effects:
             targeter: false
             deleteEffect: false
           script: |-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
             scriptData[0].trigger = "";
             scriptData[1].trigger = "manual";
             scriptData[2].trigger = "";
             scriptData[3].trigger = "";
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData});
+            this.effect.update({"system.scriptData": scriptData});
           async: false
         - label: Fracture
           script: |-
             if (args.test.data.context.reroll) return;
 
             this.item.system.damageItem(2)
-
-            console.log("FRACTURE", args)
           trigger: ''
           options:
             hideScript: ''

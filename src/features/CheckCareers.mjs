@@ -20,8 +20,14 @@ export default class CheckCareers extends ForienBaseModule {
       if (onlyOnline) {
         users = users.filter(u => u.active === true);
       }
-      characters = users.map(u => u.character);
+      characters = [...new Set(users.map(u => u.character).filter(c => c))];
       debug("[CheckCareers] Checking player characters' careers as GM", {onlyOnline, characters});
+
+      if (!characters.length)
+        return Utility.notify(
+          game.i18n.localize("Forien.Armoury.CheckCareer.NoPlayerCharacters"),
+          {type: "warning"},
+        );
 
       this.checkCareers(characters);
     } else {
@@ -35,8 +41,10 @@ export default class CheckCareers extends ForienBaseModule {
   checkMyCareer() {
     debug("[CheckCareers] Checking my character's career", {character: game.user.character});
 
-    if (game.user.character instanceof ActorWFRP4e)
-      this.checkCareer(game.user.character);
+    if (!game.user.character)
+      return Utility.notify(game.i18n.localize("Forien.Armoury.CheckCareer.NoCharacter"), {type: "warning"});
+
+    this.checkCareer(game.user.character);
   }
 
   /**
@@ -54,14 +62,27 @@ export default class CheckCareers extends ForienBaseModule {
    * @param {ActorWFRP4e} character Character to perform a Career Check for
    */
   checkCareer(character) {
-    if (!(character instanceof ActorWFRP4e) || character.type !== "character") return;
+    if (!(character instanceof ActorWFRP4e) || character.type !== "character")
+      return Utility.notify(
+        game.i18n.format("Forien.Armoury.CheckCareer.NotACharacter", {character: character?.name}),
+        {type: "warning"},
+      );
+
     let currentCareer = character.currentCareer;
-    if (!currentCareer) return;
+    if (!currentCareer)
+      return Utility.notify(
+        game.i18n.format("Forien.Armoury.CheckCareer.NoCurrentCareer", {character: character.name}),
+        {type: "warning"},
+      );
+
     let careerLevel = currentCareer.level.value;
     let requiredAdvances = careerLevel * 5;
 
     if (currentCareer.complete.value === true)
-      return debug("[CheckCareers] Current Career is marked as finished, skipping", {character, currentCareer});
+      return Utility.notify(game.i18n.format("Forien.Armoury.CheckCareer.CareerCompleted", {
+        character: character.name,
+        career: currentCareer.name,
+      }));
 
     const characteristics = this.#checkCharacteristics(character, currentCareer, requiredAdvances);
     const talents = this.#checkTalents(character, currentCareer);
@@ -110,24 +131,18 @@ export default class CheckCareers extends ForienBaseModule {
   }
 
   /**
-   * Returns an array containing id of every owner of a character (if GM) or every GM (if Player)
+   * Returns an array containing id of every player that owns a character (if GM) or every GM (if Player).
+   * If there are none, returns id of the current user, as an empty array would make the message public.
    *
    * @param {ActorWFRP4e} character
-   * @return {*[]}
+   * @return {string[]}
    */
   #getOwners(character) {
-    let owners = [];
-    if (game.user.isGM) {
-      for (let id in character.ownership) {
-        if (id === "default") continue;
-        if (character.ownership[id] === 3 && id !== game.user.id)
-          owners.push(id);
-      }
-    } else {
-      owners = game.users.filter(u => u.isGM === true).map(u => u.id);
-    }
+    const owners = game.user.isGM
+      ? game.users.filter(u => !u.isGM && character.testUserPermission(u, "OWNER"))
+      : game.users.filter(u => u.isGM);
 
-    return owners;
+    return owners.length ? owners.map(u => u.id) : [game.user.id];
   }
 
   /**
@@ -196,24 +211,13 @@ export default class CheckCareers extends ForienBaseModule {
     let done = 0;
     let total = 0;
 
-    // wfrp4e 8.3.0 changed Data Model for Career and characteristics are now object of all characteristics as boolean
-    // flags instead of array of only selected characteristics
-    if (foundry.utils.isNewerVersion(game.system.version, "8.2.999")) {
-      for (const characteristic in currentCareer.characteristics) {
-        if (!currentCareer.characteristics[characteristic]) continue;
+    for (const characteristic in currentCareer.characteristics) {
+      if (!currentCareer.characteristics[characteristic]) continue;
 
-        const advances = character.characteristics[characteristic].advances;
-        if (advances >= requiredAdvances)
-          done++;
-        total++;
-      }
-    } else {
-      currentCareer.characteristics.forEach(ch => {
-        const advances = character.characteristics[ch].advances;
-        if (advances >= requiredAdvances)
-          done++;
-        total++;
-      });
+      const advances = character.characteristics[characteristic].advances;
+      if (advances >= requiredAdvances)
+        done++;
+      total++;
     }
 
     return {done, total};

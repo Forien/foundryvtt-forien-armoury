@@ -4,55 +4,51 @@ _id: i4RnSWGAnDizNxSU
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.erQvZYGF2HQB2QEB
     weight: 30
     range:
       - 1
       - 30
     drawn: false
-    text: Boat Hook
-    documentId: erQvZYGF2HQB2QEB
+    name: Boat Hook
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/boat-hook.png
     _id: sGuAJvsSXXZXikft
     flags: {}
     _key: '!tables.results!i4RnSWGAnDizNxSU.sGuAJvsSXXZXikft'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.y5J2E2PKlgJVqzV0
     weight: 5
     range:
       - 31
       - 35
     drawn: false
-    text: Garrote
-    documentId: y5J2E2PKlgJVqzV0
+    name: Garrote
     img: >-
       modules/wfrp4e-core/icons/equipment/miscellaneous_trappings/rope-10-yards.png
     _id: VjZF4D8RYQbc70KS
     flags: {}
     _key: '!tables.results!i4RnSWGAnDizNxSU.VjZF4D8RYQbc70KS'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.HYJSv2QxaS3c3Jvb
     weight: 30
     range:
       - 36
       - 65
     drawn: false
-    text: Knuckledusters
-    documentId: HYJSv2QxaS3c3Jvb
+    name: Knuckledusters
     img: modules/wfrp4e-core/icons/equipment/weapons/knuckledusters.png
     _id: LO5J78t8a9j9awS0
     flags: {}
     _key: '!tables.results!i4RnSWGAnDizNxSU.LO5J78t8a9j9awS0'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.juO2goU5t5n0i7Xb
     weight: 15
     range:
       - 66
       - 80
     drawn: false
-    text: Spiked Gauntlet
-    documentId: juO2goU5t5n0i7Xb
+    name: Spiked Gauntlet
     img: systems/wfrp4e/icons/blank.png
     _id: 7cGnSxF3nKUF8toG
     flags: {}

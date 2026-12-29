@@ -446,7 +446,7 @@ effects:
                             
                             const setupData = await args.actor.setupSkill(game.i18n.localize("NAME.Endurance"), {
                               context: {failure: game.i18n.format("Forien.Armoury.Symptoms.Taint.Failure", {character: args.actor.name})},
-                              absolute: {difficulty},
+                              fields: {difficulty},
                               appendTitle: " – " + game.i18n.localize("Forien.Armoury.Symptoms.Taint.Name"),
                             })
                             

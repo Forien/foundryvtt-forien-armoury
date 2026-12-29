@@ -115,9 +115,9 @@ export default class ScrollModel extends PropertiesMixin(PhysicalItemModel) {
    * @param user
    */
   _onUpdate(data, options, user) {
-    super._onUpdate(data);
+    super._onUpdate(data, options, user);
 
-    if (data.system?.spellUuid) {
+    if (user === game.user.id && data.system?.spellUuid) {
       this.#promptForScrollNameChange(options);
     }
   }
@@ -147,7 +147,7 @@ export default class ScrollModel extends PropertiesMixin(PhysicalItemModel) {
 
     if (!options.skipAsk && setting === settings.scrolls.ask) {
       agreed = await Dialog.confirm({
-        title: "Forien.Armoury.Scrolls.ChangeScrollNameTitle",
+        title: game.i18n.localize("Forien.Armoury.Scrolls.ChangeScrollNameTitle"),
         content,
       });
     }
@@ -167,17 +167,13 @@ export default class ScrollModel extends PropertiesMixin(PhysicalItemModel) {
 
     data.properties.push(this.language);
 
-    if (this.spell) {
-      /**
-       * @type {ItemWFRP4e}
-       */
-      let spell = await fromUuid(this.spell.uuid);
+    const spell = await this.loadSpell();
+
+    if (spell) {
       data.properties.push(`<a class="scroll-spell-link" data-uuid="${spell.uuid}">${spell.name}</a>`);
 
-      const lore = game.wfrp4e.config.magicLores[spell.system?.lore?.value] ?? null;
-      const loreLabel = game.i18n.format("Forien.Armoury.Scrolls.LoreOf", {lore});
-      if (lore)
-        data.properties.push(loreLabel);
+      for (const lore of Utility.getSpellLores(spell))
+        data.properties.push(game.i18n.format("Forien.Armoury.Scrolls.LoreOf", {lore}));
 
       data.properties.push(spell.system.ritual?.value ? game.i18n.localize("ITEM.Ritual") : false);
       data.properties.push(spell.system.magicMissile?.value ? game.i18n.localize("Magic Missile") : false);
@@ -185,7 +181,7 @@ export default class ScrollModel extends PropertiesMixin(PhysicalItemModel) {
       data.properties.push(spell.system.range?.vortex ? game.i18n.localize("ITEM.RandomVortex") : false);
 
       const buttonLabel = game.i18n.format("Forien.Armoury.Scrolls.CastFromScroll", {spell: spell.name});
-      data.other.push(`<a class="scroll-spell-cast">${buttonLabel}</a>`);
+      data.properties.push(`<a class="scroll-spell-cast">${buttonLabel}</a>`);
     }
 
     let itemProperties = this.OriginalQualities.concat(this.OriginalFlaws);
@@ -224,6 +220,13 @@ export default class ScrollModel extends PropertiesMixin(PhysicalItemModel) {
     }
 
     const compendiumSpell = await this.loadSpell();
+
+    if (!compendiumSpell) {
+      Utility.notify(game.i18n.localize("Forien.Armoury.Scrolls.SpellNotFound"), {type: "warning"});
+
+      return null;
+    }
+
     const spellData = compendiumSpell.toObject();
     const skill = this.languageSkill;
 
@@ -251,8 +254,16 @@ export default class ScrollModel extends PropertiesMixin(PhysicalItemModel) {
       options: options || {},
     };
 
-    const test = await actor._setupTest(ScrollDialog, ScrollTest, {spell, scroll: this.parent}, dialogData, false);
+    const test = await actor._setupTest(
+      ScrollDialog,
+      ScrollTest,
+      {spell, scroll: this.parent},
+      dialogData,
+      {},
+      false,
+    );
+    await test?.roll();
 
-    return await test.roll();
+    return test ?? null;
   }
 }

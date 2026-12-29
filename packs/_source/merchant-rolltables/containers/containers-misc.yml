@@ -4,80 +4,74 @@ _id: ffYe4byROeFcNsvl
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.hG90GkelSekqH7i8
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Waterskin
-    documentId: hG90GkelSekqH7i8
+    name: Waterskin
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/waterskin.png
     _id: BopKUZXi9FX4qQiw
     flags: {}
     _key: '!tables.results!ffYe4byROeFcNsvl.BopKUZXi9FX4qQiw'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.sgJL9NtVEZZvgkys
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Scroll Case
-    documentId: sgJL9NtVEZZvgkys
+    name: Scroll Case
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/scroll-case.png
     _id: kCeL9Yr9iTQLTVa4
     flags: {}
     _key: '!tables.results!ffYe4byROeFcNsvl.kCeL9Yr9iTQLTVa4'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.LKGrjbTZgEh3GUMF
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Saddlebags
-    documentId: LKGrjbTZgEh3GUMF
+    name: Saddlebags
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/saddlebags.png
     _id: ReTbvbuiMm0zlTpt
     flags: {}
     _key: '!tables.results!ffYe4byROeFcNsvl.ReTbvbuiMm0zlTpt'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.mCvZAj5F6hfUZhzR
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Pouch
-    documentId: mCvZAj5F6hfUZhzR
+    name: Pouch
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/pouch.png
     _id: lLVKFRur0e9qTnRU
     flags: {}
     _key: '!tables.results!ffYe4byROeFcNsvl.lLVKFRur0e9qTnRU'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.vbNHaU50jr9T2dCQ
     weight: 1
     range:
       - 5
       - 5
     drawn: false
-    text: Jug
-    documentId: vbNHaU50jr9T2dCQ
+    name: Jug
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/jug.png
     _id: C4kRse8gvHaiq8GK
     flags: {}
     _key: '!tables.results!ffYe4byROeFcNsvl.C4kRse8gvHaiq8GK'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.Hrs3p9z8NqyYEtRz
     weight: 1
     range:
       - 6
       - 6
     drawn: false
-    text: Flask
-    documentId: Hrs3p9z8NqyYEtRz
+    name: Flask
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/flask.png
     _id: o2gupvSn9aoX04wD
     flags: {}

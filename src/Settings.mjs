@@ -34,7 +34,7 @@ function registerSettings() {
     default: defaults.properties.enabled,
     type: Boolean,
     onChange: () => {
-      SettingsConfig.reloadConfirm({world: true});
+      foundry.applications.settings.SettingsConfig.reloadConfirm({world: true});
     },
   });
 
@@ -57,7 +57,7 @@ function registerSettings() {
         );
         game.settings.set(constants.moduleId, settings.diseases.autoProgress, false);
       } else if (game.time.worldTime !== 0) {
-        SettingsConfig.reloadConfirm({world: true});
+        foundry.applications.settings.SettingsConfig.reloadConfirm({world: true});
       }
     },
   });
@@ -78,7 +78,7 @@ function registerSettings() {
         );
         game.settings.set(constants.moduleId, settings.injuries.autoProgress, false);
       } else if (game.time.worldTime !== 0) {
-        SettingsConfig.reloadConfirm({world: true});
+        foundry.applications.settings.SettingsConfig.reloadConfirm({world: true});
       }
     },
   });
@@ -218,7 +218,7 @@ function registerSettings() {
         );
         game.settings.set(constants.moduleId, settings.magicalEndurance.autoRegen, false);
       } else if (game.time.worldTime !== 0) {
-        SettingsConfig.reloadConfirm({world: true});
+        foundry.applications.settings.SettingsConfig.reloadConfirm({world: true});
       }
     },
   });

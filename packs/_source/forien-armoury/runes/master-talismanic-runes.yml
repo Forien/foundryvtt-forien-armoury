@@ -38,7 +38,7 @@ effects:
     changes: []
     disabled: false
     duration:
-      startTime: 1705551667
+      startTime: null
       seconds: null
       combat: null
       rounds: null
@@ -557,12 +557,8 @@ effects:
             if (!targetActor)
               return ui.notifications.notify(game.i18n.format('Forien.Armoury.Runes.MustSelectATarget', {rune: this.effect.name}), 'warning')
 
-            let distance = canvas.grid.measureDistances([{
-              ray: new Ray({x: token.x, y: token.y}, {
-                x: target.x,
-                y: target.y
-              })
-            }], {gridSpaces: true})[0]
+            let distance = canvas.grid.measurePath([token.object.center,
+            target.object.center]).distance
 
 
             if (distance > 48)
@@ -577,24 +573,22 @@ effects:
             Number(this.actor.system.characteristics.wp.bonus) * 6;
 
 
-            let effectCopy = this.effect.toObject();
-
-            effectCopy._id = undefined;
+            let effectCopy = this.effect.convertToApplied();
 
             effectCopy.origin = this.actor.uuid;
 
             effectCopy.name = `${effectOf} ${effectCopy.name}`
 
-            effectCopy.flags.wfrp4e.scriptData[0].trigger = "";
+            effectCopy.system.scriptData[0].trigger = "";
 
-            effectCopy.flags.wfrp4e.scriptData[1].trigger = "dialog";
+            effectCopy.system.scriptData[1].trigger = "dialog";
 
-            effectCopy.duration.seconds = effectDuration;
+            effectCopy.duration = {value: effectDuration, units: "seconds"};
 
 
-            targetActor.createEmbeddedDocuments("ActiveEffect", [effectCopy])
+            await targetActor.applyEffect({effectData: effectCopy});
 
-            game.user.updateTokenTargets([]);
+            canvas.tokens.setTargets([]);
           options:
             hideScript: ''
             activateScript: ''
@@ -771,12 +765,8 @@ effects:
             if (!targetActor)
               return ui.notifications.notify(game.i18n.format('Forien.Armoury.Runes.MustSelectATarget', {rune: this.effect.name}), 'warning')
 
-            let distance = canvas.grid.measureDistances([{
-              ray: new Ray({x: token.x, y: token.y}, {
-                x: target.x,
-                y: target.y
-              })
-            }], {gridSpaces: true})[0]
+            let distance = canvas.grid.measurePath([token.object.center,
+            target.object.center]).distance
 
 
             if (distance > 48)
@@ -791,25 +781,22 @@ effects:
             Number(this.actor.system.characteristics.wp.bonus) * 6;
 
 
-            let effectCopy = this.effect.toObject();
-
-            effectCopy._id = undefined;
+            let effectCopy = this.effect.convertToApplied();
 
             effectCopy.origin = this.actor.uuid;
 
             effectCopy.name = `${effectOf} ${effectCopy.name}`
 
-            effectCopy.flags.wfrp4e.scriptData[0].trigger = "";
+            effectCopy.system.scriptData[0].trigger = "";
 
-            effectCopy.flags.wfrp4e.scriptData[1].trigger = "dialog";
+            effectCopy.system.scriptData[1].trigger = "dialog";
 
-            effectCopy.duration.seconds = effectDuration;
+            effectCopy.duration = {value: effectDuration, units: "seconds"};
 
 
-            await targetActor.createEmbeddedDocuments("ActiveEffect",
-            [effectCopy])
+            await targetActor.applyEffect({effectData: effectCopy});
 
-            await game.user.updateTokenTargets([]);
+            canvas.tokens.setTargets([]);
 
             this.effect.update({disabled: true});
           options:
@@ -1046,12 +1033,12 @@ effects:
           async: false
         - label: Activate Master Rune of Spite
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           trigger: manual
           options:
             hideScript: ''
@@ -1059,6 +1046,7 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           async: false
       zone:
         type: zone

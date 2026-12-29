@@ -4,54 +4,50 @@ _id: UpPcwYRZPIoPnZiN
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.SPHK7kTHbQfB0AOE
     weight: 8
     range:
       - 1
       - 8
     drawn: false
-    text: Ammunition Bow
-    documentId: SPHK7kTHbQfB0AOE
+    name: Ammunition Bow
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: q7DRYF7fHq5zPuTg
     flags: {}
     _key: '!tables.results!UpPcwYRZPIoPnZiN.q7DRYF7fHq5zPuTg'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.u7KC15yrzT8FQgbA
     weight: 4
     range:
       - 9
       - 12
     drawn: false
-    text: Weapons Ranged Bow
-    documentId: u7KC15yrzT8FQgbA
+    name: Weapons Ranged Bow
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: yoCDIFrzFRtKTJU3
     flags: {}
     _key: '!tables.results!UpPcwYRZPIoPnZiN.yoCDIFrzFRtKTJU3'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.RKjHcjn71lPT06Rj
     weight: 2
     range:
       - 13
       - 14
     drawn: false
-    text: Bow String
-    documentId: RKjHcjn71lPT06Rj
+    name: Bow String
     img: systems/wfrp4e/icons/blank.png
     _id: mhLr3Dy18L8ypP1r
     flags: {}
     _key: '!tables.results!UpPcwYRZPIoPnZiN.mhLr3Dy18L8ypP1r'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.xH15xfRhQlyZRXjY
     weight: 2
     range:
       - 15
       - 16
     drawn: false
-    text: Containers Arrows and Bolts
-    documentId: xH15xfRhQlyZRXjY
+    name: Containers Arrows and Bolts
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: BIDw2aXZdaASifTU
     flags: {}

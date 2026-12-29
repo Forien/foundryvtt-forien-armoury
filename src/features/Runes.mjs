@@ -9,26 +9,53 @@ export default class TemporaryRunes extends ForienBaseModule {
    */
   bindHooks() {
     Hooks.on("updateActiveEffect", this.#onEffectUpdate.bind(this));
+    Hooks.on("deleteActiveEffect", this.#onEffectDelete.bind(this));
   }
 
   /**
-   * Whenever an Active Effect is updated, check if it's a Temporary Rune embedded in an Actor Document.
+   * Whenever an Active Effect gets disabled, check if it's a Temporary Rune on an owned Item.
    * If yes, proceed to remove it.
    *
    * @param {ActiveEffect} effect
    * @param {{}} update
-   * @param {{}} _data
+   * @param {{}} _options
+   * @param {string} userId
    */
-  #onEffectUpdate(effect, update, _data) {
-    if (this.#isRuneTemporary(effect) && (effect.parent instanceof Actor || effect.parent?.parent instanceof Actor)) {
-      debug("[TemporaryRunes] Effect Updated is a rune", {effect, update, _data});
+  #onEffectUpdate(effect, update, _options, userId) {
+    if (userId !== game.user.id || update.disabled !== true) return;
+    if (!this.#isRuneOnOwnedItem(effect)) return;
 
-      if (update.disabled === true) {
-        this.processRemovingRune(effect).then(msg => {
-          Utility.notify(msg, {permanent: true});
-        });
-      }
-    }
+    debug("[TemporaryRunes] Temporary Rune has been disabled", {effect, update});
+    this.processRemovingRune(effect).then(msg => {
+      Utility.notify(msg, {permanent: true});
+    });
+  }
+
+  /**
+   * Active Effects are deleted when their duration ends. If it was a Temporary Rune on an owned Item, damage the Item.
+   *
+   * @param {ActiveEffect} effect
+   * @param {{expired: boolean}} options
+   * @param {string} userId
+   */
+  #onEffectDelete(effect, options, userId) {
+    if (userId !== game.user.id || options.expired !== true) return;
+    if (!this.#isRuneOnOwnedItem(effect)) return;
+
+    debug("[TemporaryRunes] Temporary Rune has expired", {effect});
+    this.processRemovedRune(effect).then(msg => {
+      Utility.notify(msg, {permanent: true});
+    });
+  }
+
+  /**
+   * Returns true if provided Effect is a "Temporary Rune" embedded in an Item that belongs to an Actor
+   *
+   * @param {ActiveEffect} effect
+   * @return {boolean}
+   */
+  #isRuneOnOwnedItem(effect) {
+    return effect.parent instanceof Item && effect.parent.actor instanceof Actor && this.#isRuneTemporary(effect);
   }
 
   /**
@@ -50,28 +77,27 @@ export default class TemporaryRunes extends ForienBaseModule {
   }
 
   /**
-   * Removes the Rune from Actor and the Item and returns the notification string
+   * Removes the Rune from the Item and returns the notification string
    *
    * @param {ActiveEffect} effect
    * @return {Promise<string>}
    */
   async processRemovingRune(effect) {
-    let actor = effect.parent;
-    let itemUuid = effect.origin;
-    /**
-     * @type {ActorWFRP4e|null}
-     */
-    await actor.deleteEmbeddedDocuments("ActiveEffect", [effect._id]);
-    debug("[TemporaryRunes] Deleted ActiveEffect from Actor", {actor, effect});
+    await effect.delete();
+    debug("[TemporaryRunes] Deleted ActiveEffect from Item", {item: effect.parent, effect});
 
-    /**
-     * @type {ItemWFRP4e|null}
-     */
-    let item = await fromUuid(itemUuid);
-    let itemEffect = item.effects.find(e => e.name === effect.name);
+    return await this.processRemovedRune(effect);
+  }
 
-    await item.deleteEmbeddedDocuments("ActiveEffect", [itemEffect._id]);
-    debug("[TemporaryRunes] Deleted ActiveEffect from Item", {item, itemEffect});
+  /**
+   * Damages the Item from which the Rune has been removed and returns the notification string
+   *
+   * @param {ActiveEffect} effect
+   * @return {Promise<string>}
+   */
+  async processRemovedRune(effect) {
+    const item = effect.parent;
+    const actor = item.actor;
 
     let itemDamaged = "";
     if (game.settings.get(constants.moduleId, settings.runes.enableDamage)) {
@@ -120,24 +146,24 @@ export default class TemporaryRunes extends ForienBaseModule {
   async damageWeapon(item, actor) {
     let itemDamaged = "";
 
-    let itemData = item.toObject();
     let regex = /\d{1,3}/gm;
-    let maxDamage = Number(regex.exec(item.damage.value)[0] || 0) + Number(item.properties.qualities.durable?.value
+    let maxDamage = Number(regex.exec(item.damage.value)?.[0] || 0) + Number(item.properties.qualities.durable?.value
                     || 0) || 999;
-    itemData.system.damageToItem.value = Math.min(maxDamage, itemData.system.damageToItem.value + 1);
+    let damage = Math.min(maxDamage, item.damageToItem.value + 1);
+    let update = {_id: item.id, "system.damageToItem.value": damage};
 
     itemDamaged += game.i18n.localize("Forien.Armoury.Runes.Weapon");
     itemDamaged += ` ${game.i18n.localize("Forien.Armoury.Runes.Received1Damage")}`;
 
-    if (maxDamage === itemData.system.damageToItem.value) {
-      itemData.system.equipped = false;
-      itemData.name += ` (${game.i18n.localize("Forien.Armoury.Runes.ItemDamagedInName")})`;
+    if (maxDamage === damage) {
+      update["system.equipped.value"] = false;
+      update.name = this.#getDamagedName(item);
       itemDamaged += ` ${game.i18n.localize("Forien.Armoury.Runes.AndGotUnequipped")}`;
       itemDamaged += ` (${game.i18n.localize("Forien.Armoury.Runes.ItsNowImprovisedWeapon")})`;
     }
 
     itemDamaged += ".";
-    await actor.updateEmbeddedDocuments("Item", [itemData]);
+    await actor.updateEmbeddedDocuments("Item", [update]);
 
     return itemDamaged;
   }
@@ -154,37 +180,21 @@ export default class TemporaryRunes extends ForienBaseModule {
     let itemDamaged = "";
 
     let durable = item.properties.qualities.durable;
-    let armourToDamage = item.toObject();
-
-    let locationKeys = Object.keys(armourToDamage.system.AP);
-    let locations = [];
-
-    for (let key in locationKeys) {
-      let location = locationKeys[key];
-      let AP = armourToDamage.system.AP[location];
-      let damage = armourToDamage.system.APdamage[location];
-
-      if (AP > 0 && AP > damage) {
-        locations.push(locationKeys[key]);
-      }
-    }
+    let armour = item.toObject().system;
+    let locations = Object.keys(armour.AP).filter(key => armour.AP[key] > 0 && armour.AP[key] > armour.APdamage[key]);
 
     if (locations.length === 0) {
       return `${game.i18n.localize("Forien.Armoury.Runes.ArmourCouldNotBeDamagedMore")}.`;
     }
 
     let location = locations[Math.floor(Math.random() * locations.length)];
-    armourToDamage.system.APdamage[location] =
-      Math.min(
-        armourToDamage.system.AP[location] + (Number(durable?.value) || 0),
-        armourToDamage.system.APdamage[location] + 1,
-      );
+    let damage = Math.min(armour.AP[location] + (Number(durable?.value) || 0), armour.APdamage[location] + 1);
 
     let locationName = game.i18n.localize(`WFRP4E.Locations.${location}`);
     itemDamaged =
       `${game.i18n.format("Forien.Armoury.Runes.ArmourReceived1DamageOnLocation", {locationName: locationName})}.`;
 
-    await actor.updateEmbeddedDocuments("Item", [armourToDamage]);
+    await actor.updateEmbeddedDocuments("Item", [{_id: item.id, [`system.APdamage.${location}`]: damage}]);
 
     return itemDamaged;
   }
@@ -201,15 +211,13 @@ export default class TemporaryRunes extends ForienBaseModule {
   async damageTrapping(item, actor) {
     let itemDamaged = "";
 
-    let itemData = item.toObject();
-    let maxDamage = Number(item.properties.qualities.durable?.value || 0);
+    let update = {_id: item.id};
+    let maxDamage = Number(item.properties?.qualities.durable?.value || 0);
+    let damage = item.damageToItem?.value ?? 0;
 
-    if (itemData.system.damageToItem === undefined) {
-      itemData.system.damageToItem = {type: "Number", value: 0, shield: 0};
-    }
-
-    if (maxDamage > 0 && maxDamage > itemData.system.damageToItem.value) {
-      itemData.system.damageToItem.value = Math.min(maxDamage, itemData.system.damageToItem.value + 1);
+    if (maxDamage > damage) {
+      damage += 1;
+      update["system.damageToItem.value"] = damage;
 
       itemDamaged += game.i18n.localize("Forien.Armoury.Runes.Item");
       itemDamaged += ` ${game.i18n.localize("Forien.Armoury.Runes.Received1Damage")}`;
@@ -217,18 +225,31 @@ export default class TemporaryRunes extends ForienBaseModule {
       itemDamaged += game.i18n.localize("Forien.Armoury.Runes.ItemGotDamaged");
     }
 
-    if (itemData.system.damageToItem.value >= maxDamage) {
-      itemData.name += ` (${game.i18n.localize("Forien.Armoury.Runes.ItemDamagedInName")})`;
+    if (damage >= maxDamage) {
+      update.name = this.#getDamagedName(item);
 
-      if (itemData.system.worn) {
-        itemData.system.worn = false;
+      if (item.isEquipped) {
+        update["system.equipped.value"] = false;
         itemDamaged += ` ${game.i18n.localize("Forien.Armoury.Runes.AndGotUnequipped")}`;
       }
     }
 
     itemDamaged += ".";
-    await actor.updateEmbeddedDocuments("Item", [itemData]);
+    await actor.updateEmbeddedDocuments("Item", [update]);
 
     return itemDamaged;
+  }
+
+  /**
+   * Returns name of the Item with a "(damaged)" suffix
+   *
+   * @param {ItemWFRP4e} item
+   *
+   * @returns {string}
+   */
+  #getDamagedName(item) {
+    const suffix = ` (${game.i18n.localize("Forien.Armoury.Runes.ItemDamagedInName")})`;
+
+    return item.name.endsWith(suffix) ? item.name : item.name + suffix;
   }
 }

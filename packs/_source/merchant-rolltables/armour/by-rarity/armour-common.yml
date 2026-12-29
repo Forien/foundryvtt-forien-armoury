@@ -3,119 +3,110 @@ name: Armour Common
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.LNdVWroLmPIXu5Dj
     weight: 20
     range:
       - 1
       - 20
     drawn: false
-    text: Gambeson
-    documentId: LNdVWroLmPIXu5Dj
+    name: Gambeson
     img: modules/forien-armoury/icons/gambeson.png
     _id: P6udhLRbXubh6KW2
     flags: {}
     _key: '!tables.results!R7GDdlzGIyNxLVv3.P6udhLRbXubh6KW2'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.BPcUiIKFMXSobKqC
     weight: 20
     range:
       - 21
       - 40
     drawn: false
-    text: Gambeson Coat
-    documentId: BPcUiIKFMXSobKqC
+    name: Gambeson Coat
     img: modules/forien-armoury/icons/long-gambeson.png
     _id: ZSsGP7BNxzeI6rYG
     flags: {}
     _key: '!tables.results!R7GDdlzGIyNxLVv3.ZSsGP7BNxzeI6rYG'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.iiYBwR0TRnrBefgp
     weight: 20
     range:
       - 41
       - 60
     drawn: false
-    text: Gambeson Coif
-    documentId: iiYBwR0TRnrBefgp
+    name: Gambeson Coif
     img: modules/forien-armoury/icons/gambeson-coif.png
     _id: rrsvAVJumE5kP2Yk
     flags: {}
     _key: '!tables.results!R7GDdlzGIyNxLVv3.rrsvAVJumE5kP2Yk'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.wkTgfXYKNDDUmL1m
     weight: 20
     range:
       - 61
       - 80
     drawn: false
-    text: Gambeson Shirt
-    documentId: wkTgfXYKNDDUmL1m
+    name: Gambeson Shirt
     img: modules/forien-armoury/icons/gambeson-shirt.png
     _id: eDuaH8AduHdU7cMB
     flags: {}
     _key: '!tables.results!R7GDdlzGIyNxLVv3.eDuaH8AduHdU7cMB'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.OjcHE0VOGr1aRdy9
     weight: 20
     range:
       - 81
       - 100
     drawn: false
-    text: Leather Jack
-    documentId: OjcHE0VOGr1aRdy9
+    name: Leather Jack
     img: modules/wfrp4e-core/icons/equipment/armour/leather-jack.png
     _id: Hk5q6Xc1j82AjPYX
     flags: {}
     _key: '!tables.results!R7GDdlzGIyNxLVv3.Hk5q6Xc1j82AjPYX'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.ipaDvYY3qS66o593
     weight: 20
     range:
       - 101
       - 120
     drawn: false
-    text: Leather Jerkin
-    documentId: ipaDvYY3qS66o593
+    name: Leather Jerkin
     img: modules/wfrp4e-core/icons/equipment/armour/leather-jerkin.png
     _id: AcNggZPYRLwPa8AB
     flags: {}
     _key: '!tables.results!R7GDdlzGIyNxLVv3.AcNggZPYRLwPa8AB'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.MzppW5E5c3by9iBU
     weight: 20
     range:
       - 121
       - 140
     drawn: false
-    text: Leather Leggings
-    documentId: MzppW5E5c3by9iBU
+    name: Leather Leggings
     img: modules/wfrp4e-core/icons/equipment/armour/leather-leggings.png
     _id: YICuwKoAyNasH210
     flags: {}
     _key: '!tables.results!R7GDdlzGIyNxLVv3.YICuwKoAyNasH210'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.0W0kEpa2kNEcRGK0
     weight: 20
     range:
       - 141
       - 160
     drawn: false
-    text: Leather Skullcap
-    documentId: 0W0kEpa2kNEcRGK0
+    name: Leather Skullcap
     img: modules/wfrp4e-core/icons/equipment/armour/leather-skullcap.png
     _id: jwEZGrYZLYayz0wm
     flags: {}
     _key: '!tables.results!R7GDdlzGIyNxLVv3.jwEZGrYZLYayz0wm'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.i76oPVM2eFEs5IBh
     weight: 20
     range:
       - 161
       - 180
     drawn: false
-    text: Mail Coat
-    documentId: i76oPVM2eFEs5IBh
+    name: Mail Coat
     img: modules/wfrp4e-core/icons/equipment/armour/mail-coat.png
     _id: D5hpHhD69CtE3Q16
     flags: {}

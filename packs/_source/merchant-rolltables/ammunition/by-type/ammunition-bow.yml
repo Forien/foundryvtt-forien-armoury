@@ -4,93 +4,86 @@ _id: SPHK7kTHbQfB0AOE
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.6GNNpWIGxO9CkTCR
     weight: 30
     range:
       - 1
       - 30
     drawn: false
-    text: Arrow
-    documentId: 6GNNpWIGxO9CkTCR
+    name: Arrow
     img: modules/wfrp4e-core/icons/equipment/ammunition/arrow.png
     _id: Y9omBi7uDEBWGPnk
     flags: {}
     _key: '!tables.results!SPHK7kTHbQfB0AOE.Y9omBi7uDEBWGPnk'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.aR4Yg3dEL5FdEW0q
     weight: 15
     range:
       - 31
       - 45
     drawn: false
-    text: Barbed Arrow
-    documentId: aR4Yg3dEL5FdEW0q
+    name: Barbed Arrow
     img: modules/wfrp4e-core/icons/equipment/ammunition/arrow.png
     _id: zlTSy8r0aRsnsrti
     flags: {}
     _key: '!tables.results!SPHK7kTHbQfB0AOE.zlTSy8r0aRsnsrti'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.T2V8bJAbtwYlvOPT
     weight: 15
     range:
       - 46
       - 60
     drawn: false
-    text: Bodkin Arrow
-    documentId: T2V8bJAbtwYlvOPT
+    name: Bodkin Arrow
     img: modules/wfrp4e-core/icons/equipment/ammunition/arrow.png
     _id: JoMKcRzLWd0O6U1f
     flags: {}
     _key: '!tables.results!SPHK7kTHbQfB0AOE.JoMKcRzLWd0O6U1f'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.NQ4OVp1ZfinJ7lQH
     weight: 1
     range:
       - 61
       - 61
     drawn: false
-    text: Elf Arrow
-    documentId: NQ4OVp1ZfinJ7lQH
+    name: Elf Arrow
     img: modules/wfrp4e-core/icons/equipment/ammunition/elf-arrow.png
     _id: qwpOqBPE2PPJVWX0
     flags: {}
     _key: '!tables.results!SPHK7kTHbQfB0AOE.qwpOqBPE2PPJVWX0'
-  - type: pack
-    documentCollection: wfrp4e-zoo.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-zoo.items.Item.mHcRvoRkzkgUYTyO
     weight: 5
     range:
       - 62
       - 66
     drawn: false
-    text: Shard Tips
-    documentId: mHcRvoRkzkgUYTyO
+    name: Shard Tips
     img: modules/wfrp4e-core/icons/equipment/ammunition/arrow.png
     _id: IvCLGFs6I4Xz7xXx
     flags: {}
     _key: '!tables.results!SPHK7kTHbQfB0AOE.IvCLGFs6I4Xz7xXx'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.ws96ig1WPFRecmCn
     weight: 1
     range:
       - 67
       - 67
     drawn: false
-    text: Starfire Shafts
-    documentId: ws96ig1WPFRecmCn
+    name: Starfire Shafts
     img: modules/wfrp4e-archives1/assets/icons/starfire-shafts.png
     _id: mmfvve37s5O2DREX
     flags: {}
     _key: '!tables.results!SPHK7kTHbQfB0AOE.mmfvve37s5O2DREX'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.RXRsdPqnIRQVQ3be
     weight: 30
     range:
       - 68
       - 97
     drawn: false
-    text: Swiftshiver Shafts
-    documentId: RXRsdPqnIRQVQ3be
+    name: Swiftshiver Shafts
     img: modules/wfrp4e-archives1/assets/icons/swiftshiver-shafts.png
     _id: Lfp7rYxeheTW0g3f
     flags: {}

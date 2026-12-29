@@ -4,133 +4,123 @@ _id: f86wQdMwQC3Fhq4S
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.HRowgW9PxG7ap7JP
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Ball and Powder
-    documentId: HRowgW9PxG7ap7JP
+    name: Ball and Powder
     img: modules/wfrp4e-core/icons/equipment/ammunition/bullet-and-powder.png
     _id: w6Gj1XFownTRr400
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.w6Gj1XFownTRr400'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.aR4Yg3dEL5FdEW0q
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Barbed Arrow
-    documentId: aR4Yg3dEL5FdEW0q
+    name: Barbed Arrow
     img: modules/wfrp4e-core/icons/equipment/ammunition/arrow.png
     _id: 30JC6xPT53J3IpPA
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.30JC6xPT53J3IpPA'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.U9l2QD8tOLvPTf9B
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Barbed Bolt
-    documentId: U9l2QD8tOLvPTf9B
+    name: Barbed Bolt
     img: icons/weapons/ammunition/arrow-broadhead.webp
     _id: DFxweGg6K721Rj76
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.DFxweGg6K721Rj76'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.T2V8bJAbtwYlvOPT
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Bodkin Arrow
-    documentId: T2V8bJAbtwYlvOPT
+    name: Bodkin Arrow
     img: modules/wfrp4e-core/icons/equipment/ammunition/arrow.png
     _id: QKJAvqZDpUx5IG0C
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.QKJAvqZDpUx5IG0C'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.jCZpu8nn4FrKhMD0
     weight: 1
     range:
       - 5
       - 5
     drawn: false
-    text: Bodkin Bolt
-    documentId: jCZpu8nn4FrKhMD0
+    name: Bodkin Bolt
     img: icons/weapons/ammunition/arrow-broadhead-green.webp
     _id: ZxPvym5eqZO4D9Nh
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.ZxPvym5eqZO4D9Nh'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.0Qfj9Swv75b9bCUH
     weight: 1
     range:
       - 6
       - 6
     drawn: false
-    text: Grapple
-    documentId: 0Qfj9Swv75b9bCUH
+    name: Grapple
     img: >-
       modules/wfrp4e-core/icons/equipment/miscellaneous_trappings/grappling-hook.png
     _id: rPSXL143QbHCDWqG
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.rPSXL143QbHCDWqG'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.gCRiirLG9h9yxKzp
     weight: 1
     range:
       - 7
       - 7
     drawn: false
-    text: Incendiary
-    documentId: gCRiirLG9h9yxKzp
+    name: Incendiary
     img: modules/wfrp4e-core/icons/equipment/weapons/incendiary.png
     _id: u4WTc6PeseJ0qAhZ
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.u4WTc6PeseJ0qAhZ'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.lN4K2kCeInZf6wIL
     weight: 1
     range:
       - 8
       - 8
     drawn: false
-    text: Large Bullet and Powder
-    documentId: lN4K2kCeInZf6wIL
+    name: Large Bullet and Powder
     img: modules/wfrp4e-core/icons/equipment/ammunition/bullet-and-powder.png
     _id: TMpSIR1rc7tExfY3
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.TMpSIR1rc7tExfY3'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.WVAWy4XCobfFdSeR
     weight: 1
     range:
       - 9
       - 9
     drawn: false
-    text: Paper Cartridge
-    documentId: WVAWy4XCobfFdSeR
+    name: Paper Cartridge
     img: modules/wfrp4e-core/icons/equipment/ammunition/bullet-and-powder.png
     _id: sjaoRIBWWDozvGTX
     flags: {}
     _key: '!tables.results!f86wQdMwQC3Fhq4S.sjaoRIBWWDozvGTX'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.RN5mc97zk1Bd7jRx
     weight: 1
     range:
       - 10
       - 10
     drawn: false
-    text: Improved Bullet and Powder
-    documentId: RN5mc97zk1Bd7jRx
+    name: Improved Bullet and Powder
     img: icons/weapons/ammunition/shot-round-lead.webp
     _id: S1D1fMLdfyWKMwNk
     flags: {}

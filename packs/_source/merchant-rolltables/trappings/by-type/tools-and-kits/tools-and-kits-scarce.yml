@@ -4,158 +4,146 @@ _id: wAAL6gqc4M2V2FJk
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.Ldf5kDBob8H0v6iV
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Abacus
-    documentId: Ldf5kDBob8H0v6iV
+    name: Abacus
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/abacus.png
     _id: QEd5ygkQ3z7NmLjl
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.QEd5ygkQ3z7NmLjl'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.hhImniNwHKmcC6FK
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Antitoxin Kit
-    documentId: hhImniNwHKmcC6FK
+    name: Antitoxin Kit
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/antitoxin-kit.png
     _id: mMvy5uDp07plpYLV
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.mMvy5uDp07plpYLV'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.yqQHzGAY57NjGDTd
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Compass
-    documentId: yqQHzGAY57NjGDTd
+    name: Compass
     img: systems/wfrp4e/icons/blank.png
     _id: G6mvLKUrJyeUorDN
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.G6mvLKUrJyeUorDN'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.gx451Vn2Ru3eKLIg
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Disguise Kit
-    documentId: gx451Vn2Ru3eKLIg
+    name: Disguise Kit
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/disguise-kit.png
     _id: nAaYoGxJ5Y4p4Xti
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.nAaYoGxJ5Y4p4Xti'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.8bxAt6ru3cCyGr6N
     weight: 1
     range:
       - 5
       - 5
     drawn: false
-    text: Ear Pick
-    documentId: 8bxAt6ru3cCyGr6N
+    name: Ear Pick
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/ear-pick.png
     _id: AlmdqAdgxHEJQ9H9
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.AlmdqAdgxHEJQ9H9'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.tzMoFhFAWUGaqhxq
     weight: 1
     range:
       - 6
       - 6
     drawn: false
-    text: Gavel
-    documentId: tzMoFhFAWUGaqhxq
+    name: Gavel
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/gavel.png
     _id: 8d7KECz3O67BSFXz
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.8d7KECz3O67BSFXz'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.oGzxLBKOwJ8C0q3E
     weight: 1
     range:
       - 7
       - 7
     drawn: false
-    text: Lock Picks
-    documentId: oGzxLBKOwJ8C0q3E
+    name: Lock Picks
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/lock-picks.png
     _id: bbGTUOnaal9y4Bba
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.bbGTUOnaal9y4Bba'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.zIf0i6DBqGlyQ5By
     weight: 1
     range:
       - 8
       - 8
     drawn: false
-    text: Manacles
-    documentId: zIf0i6DBqGlyQ5By
+    name: Manacles
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/manacles.png
     _id: XD4l1rGYMWRORgXD
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.XD4l1rGYMWRORgXD'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.3RttGMwfxEuxRLYu
     weight: 1
     range:
       - 9
       - 9
     drawn: false
-    text: Pick
-    documentId: 3RttGMwfxEuxRLYu
+    name: Pick
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/pick.png
     _id: OtxfzygEElhmDzbl
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.OtxfzygEElhmDzbl'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.QCgsQbeEvV4dPB2D
     weight: 1
     range:
       - 10
       - 10
     drawn: false
-    text: Stamp, engraved
-    documentId: QCgsQbeEvV4dPB2D
+    name: Stamp, engraved
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/stamp-engraved.png
     _id: 1anfurzF8lOg0PI9
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.1anfurzF8lOg0PI9'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.3OdiPr3vLqGiMeCB
     weight: 1
     range:
       - 11
       - 11
     drawn: false
-    text: Tweezers
-    documentId: 3OdiPr3vLqGiMeCB
+    name: Tweezers
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/tweezers.png
     _id: hdStYMjW9uAGNGIZ
     flags: {}
     _key: '!tables.results!wAAL6gqc4M2V2FJk.hdStYMjW9uAGNGIZ'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.6OmsMPtz0NzCwvzL
     weight: 1
     range:
       - 12
       - 12
     drawn: false
-    text: Writing Kit
-    documentId: 6OmsMPtz0NzCwvzL
+    name: Writing Kit
     img: modules/wfrp4e-core/icons/equipment/tools_and_kits/writing-kit.png
     _id: Fz3bAOLkrvE17Vtq
     flags: {}

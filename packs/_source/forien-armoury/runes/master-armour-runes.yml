@@ -261,13 +261,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -447,13 +448,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[0].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -551,6 +553,9 @@ effects:
         - label: Master Rune of Steel (Permanent)
           trigger: preTakeDamage
           script: >-
+            if (!args.weaponProperties?.flaws) return;
+
+
             let name =
             game.i18n.localize('Forien.Armoury.Runes.MasterRuneOfSteel.name');
 
@@ -665,6 +670,9 @@ effects:
         - label: Master Rune of Steel (Temporary)
           trigger: preTakeDamage
           script: >-
+            if (!args.weaponProperties?.flaws) return;
+
+
             let name =
             game.i18n.localize('Forien.Armoury.Runes.MasterRuneOfSteel.name');
 
@@ -691,13 +699,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone

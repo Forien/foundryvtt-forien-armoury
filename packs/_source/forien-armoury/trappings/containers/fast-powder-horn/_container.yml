@@ -112,7 +112,6 @@ effects:
               let ammoGroup = args.item.ammunitionGroup.value === "BPandEng";
 
               if (ammoGroup) {
-                console.log("aa", args);
                 if (args.item.ammo?.location?.value === this.item.id) {
                   args.item.system.flaws.value.forEach(flaw => {
                     if (flaw.name === "reload" && flaw.value > 1) flaw.value -= 1

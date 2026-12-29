@@ -243,13 +243,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -272,12 +273,12 @@ effects:
         priority: null
     disabled: false
     duration:
-      startTime: 1705551667
+      startTime: null
       seconds: 6
       combat: null
       rounds: null
       turns: null
-      startRound: 0
+      startRound: null
       startTurn: null
     description: >-
       <p>Can only be inscribed on a hammer. Allows the hammer to be thrown and
@@ -367,6 +368,7 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: 'this.effect.update({disabled: !this.effect.disabled});'
           async: false
       zone:
@@ -486,13 +488,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
         - label: Disable Master Rune of Flight
           trigger: rollWeaponTest
@@ -542,7 +545,7 @@ effects:
           script: |-
             if (args.item?._id === this.item?.id) {
                 let regex = /\d{1,3}/gm;
-                let damage = Number(regex.exec(args.item.system.damage.value)[0] || 0);
+                let damage = Number(regex.exec(args.item.system.damage.value)?.[0] || 0);
                 args.item.system.qualities.value.push({name: "impact"});
                 args.item.system.damage.value = args.item.system.damage.value.replace(damage, damage + 3);
             }
@@ -595,7 +598,7 @@ effects:
           script: >-
             let regex = /\d{1,3}/gm;
 
-            let damage = Number(regex.exec(args.item.system.damage.value)[0] ||
+            let damage = Number(regex.exec(args.item.system.damage.value)?.[0] ||
             0);
 
             args.item.system.qualities.value.push({name: "impact"});
@@ -649,7 +652,7 @@ effects:
           script: |-
             if (args.item?._id === this.item?.id) {
                 let regex = /\d{1,3}/gm;
-                let damage = Number(regex.exec(args.item.system.damage.value)[0] || 0);
+                let damage = Number(regex.exec(args.item.system.damage.value)?.[0] || 0);
                 args.item.system.qualities.value.push({name: "impact"});
                 args.item.system.damage.value = args.item.system.damage.value.replace(damage, damage + 3);
             }
@@ -702,7 +705,7 @@ effects:
           script: >-
             let regex = /\d{1,3}/gm;
 
-            let damage = Number(regex.exec(args.item.system.damage.value)[0] ||
+            let damage = Number(regex.exec(args.item.system.damage.value)?.[0] ||
             0);
 
             args.item.system.qualities.value.push({name: "impact"});
@@ -724,13 +727,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -910,13 +914,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[0].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -1112,13 +1117,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -1340,11 +1346,11 @@ effects:
           async: false
         - label: Activate Master Rune of Breaking
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
+            this.effect.update({"system.scriptData": scriptData, disabled:
             false});
           trigger: manual
           options:
@@ -1353,6 +1359,7 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           async: false
       zone:
         type: zone

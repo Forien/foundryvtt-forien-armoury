@@ -18,8 +18,8 @@
     }
   ],
   "compatibility": {
-    "minimum": "13",
-    "verified": "13.342"
+    "minimum": "14",
+    "verified": "14.369"
   },
   "relationships": {
     "systems": [
@@ -27,7 +27,7 @@
         "id": "wfrp4e",
         "type": "system",
         "compatibility": {
-          "minimum": "8.4.0"
+          "minimum": "10.0.0"
         }
       }
     ],

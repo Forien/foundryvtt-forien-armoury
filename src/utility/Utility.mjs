@@ -110,6 +110,19 @@ export default class Utility {
   }
 
   /**
+   * Returns localized names of all Lores the Spell belongs to
+   *
+   * @param {ItemWFRP4e} spell
+   *
+   * @return {string[]}
+   */
+  static getSpellLores(spell) {
+    const lores = (spell?.system.lore?.value ?? []).filter(lore => !!lore);
+
+    return lores.map(lore => game.wfrp4e.config.magicLores[lore] ?? lore);
+  }
+
+  /**
    * Converts a string representing a HTML containing a single top level node to ChildNode.
    *
    * @param {string} string

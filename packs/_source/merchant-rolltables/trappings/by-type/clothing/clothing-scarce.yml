@@ -4,81 +4,75 @@ _id: EqPLOrxIR3quFvzT
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.B5q8PZn43BMkvpdz
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Costume
-    documentId: B5q8PZn43BMkvpdz
+    name: Costume
     img: modules/wfrp4e-core/icons/equipment/clothing_and_accessories/costume.png
     _id: 2jIzPhVpAzWqcjU3
     flags: {}
     _key: '!tables.results!EqPLOrxIR3quFvzT.2jIzPhVpAzWqcjU3'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.7hRfHr1ZCUigByms
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Courtly Garb
-    documentId: 7hRfHr1ZCUigByms
+    name: Courtly Garb
     img: >-
       modules/wfrp4e-core/icons/equipment/clothing_and_accessories/courtly-garb.png
     _id: xkqo99HSN9YNM2Y2
     flags: {}
     _key: '!tables.results!EqPLOrxIR3quFvzT.xkqo99HSN9YNM2Y2'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.HXUQCiVOii3sNKGe
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Pins
-    documentId: HXUQCiVOii3sNKGe
+    name: Pins
     img: modules/wfrp4e-core/icons/equipment/clothing_and_accessories/pins.png
     _id: ARh4GaEuonpHfJX0
     flags: {}
     _key: '!tables.results!EqPLOrxIR3quFvzT.ARh4GaEuonpHfJX0'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.gdCHAYJjNXcjdxsX
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Sealskin
-    documentId: gdCHAYJjNXcjdxsX
+    name: Sealskin
     img: systems/wfrp4e/icons/blank.png
     _id: CRE5hWOyBEqWUfSF
     flags: {}
     _key: '!tables.results!EqPLOrxIR3quFvzT.CRE5hWOyBEqWUfSF'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.Ox4yptGb9pIxBxk5
     weight: 1
     range:
       - 5
       - 5
     drawn: false
-    text: Silk Underwear
-    documentId: Ox4yptGb9pIxBxk5
+    name: Silk Underwear
     img: systems/wfrp4e/icons/blank.png
     _id: OiTFTf2YLUyGgbwq
     flags: {}
     _key: '!tables.results!EqPLOrxIR3quFvzT.OiTFTf2YLUyGgbwq'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.CB6cxxqy5vXcV6gf
     weight: 1
     range:
       - 6
       - 6
     drawn: false
-    text: Uniform
-    documentId: CB6cxxqy5vXcV6gf
+    name: Uniform
     img: modules/wfrp4e-core/icons/equipment/clothing_and_accessories/uniform.png
     _id: OUbkLhKbgQ8NlK2e
     flags: {}

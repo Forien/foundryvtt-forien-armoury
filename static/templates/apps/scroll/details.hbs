@@ -14,8 +14,9 @@
                     </div>
                     {{#if spell.system}}
                         <div class="tags">
-                                    <span class="tag">{{localize "Lore"}}: {{lookup magicLores
-                                                                                    spell.system.lore.value}}</span>
+                            {{#if spellLores}}
+                                <span class="tag">{{localize "Lore"}}: {{spellLores}}</span>
+                            {{/if}}
                             <span class="tag">{{localize "CN"}}: {{spell.system.cn.value}}</span>
                             {{#if spell.system.ritual.value}}
                                 <span class="tag">{{localize "ITEM.Ritual"}}</span>

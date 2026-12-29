@@ -4,41 +4,38 @@ _id: KpefCK4r7TgYfO1w
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.DkyB96EbXiOEGTk0
     weight: 30
     range:
       - 1
       - 30
     drawn: false
-    text: Clothing Common
-    documentId: DkyB96EbXiOEGTk0
+    name: Clothing Common
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: o9eql90mXTDr29HH
     flags: {}
     _key: '!tables.results!KpefCK4r7TgYfO1w.o9eql90mXTDr29HH'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.oKh5ri3b16tcW47T
     weight: 5
     range:
       - 31
       - 35
     drawn: false
-    text: Clothing Rare
-    documentId: oKh5ri3b16tcW47T
+    name: Clothing Rare
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: jjtAQNu7D0RA1xUu
     flags: {}
     _key: '!tables.results!KpefCK4r7TgYfO1w.jjtAQNu7D0RA1xUu'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.EqPLOrxIR3quFvzT
     weight: 15
     range:
       - 36
       - 50
     drawn: false
-    text: Clothing Scarce
-    documentId: EqPLOrxIR3quFvzT
+    name: Clothing Scarce
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: VBNwECzCggrxXzcC
     flags: {}

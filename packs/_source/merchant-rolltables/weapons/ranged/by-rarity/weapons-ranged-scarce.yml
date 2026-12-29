@@ -4,106 +4,98 @@ _id: yP8BfDbhsxYobb9t
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.DQtxITVRh2pd8hxp
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Blunderbuss
-    documentId: DQtxITVRh2pd8hxp
+    name: Blunderbuss
     img: modules/wfrp4e-up-in-arms/assets/icons/blunderbuss.png
     _id: 46O2gWoeoCzluSbp
     flags: {}
     _key: '!tables.results!yP8BfDbhsxYobb9t.46O2gWoeoCzluSbp'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.M71CyisSXU0I7V1S
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Crossbow Pistol
-    documentId: M71CyisSXU0I7V1S
+    name: Crossbow Pistol
     img: modules/wfrp4e-core/icons/equipment/weapons/crossbow-pistol.png
     _id: sh1SACTGOuuFRCXD
     flags: {}
     _key: '!tables.results!yP8BfDbhsxYobb9t.sh1SACTGOuuFRCXD'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.ddXgrDWZXSM3nXaf
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Dart
-    documentId: ddXgrDWZXSM3nXaf
+    name: Dart
     img: modules/wfrp4e-core/icons/equipment/weapons/dart.png
     _id: 4nzMWUThbLovdjVp
     flags: {}
     _key: '!tables.results!yP8BfDbhsxYobb9t.4nzMWUThbLovdjVp'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.ivuGhpoG9e9fN3Ks
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Handgun
-    documentId: ivuGhpoG9e9fN3Ks
+    name: Handgun
     img: modules/wfrp4e-core/icons/equipment/weapons/handgun.png
     _id: 1x6GegjORhYZRwLm
     flags: {}
     _key: '!tables.results!yP8BfDbhsxYobb9t.1x6GegjORhYZRwLm'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.vI0oorwbZdlszudf
     weight: 1
     range:
       - 5
       - 5
     drawn: false
-    text: Incendiary
-    documentId: vI0oorwbZdlszudf
+    name: Incendiary
     img: modules/wfrp4e-core/icons/equipment/weapons/incendiary.png
     _id: d9r5QeGYTfaVVHWC
     flags: {}
     _key: '!tables.results!yP8BfDbhsxYobb9t.d9r5QeGYTfaVVHWC'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.q3dEaQLL3ZYCZtU4
     weight: 1
     range:
       - 6
       - 6
     drawn: false
-    text: Javelin
-    documentId: q3dEaQLL3ZYCZtU4
+    name: Javelin
     img: modules/wfrp4e-core/icons/equipment/weapons/javelin.png
     _id: WyYrzXgtDTAwAIlc
     flags: {}
     _key: '!tables.results!yP8BfDbhsxYobb9t.WyYrzXgtDTAwAIlc'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.RHkj94yUJp620xr1
     weight: 1
     range:
       - 7
       - 7
     drawn: false
-    text: Longbow
-    documentId: RHkj94yUJp620xr1
+    name: Longbow
     img: modules/wfrp4e-core/icons/equipment/weapons/longbow.png
     _id: 3wdJ1lskF7XzKjxg
     flags: {}
     _key: '!tables.results!yP8BfDbhsxYobb9t.3wdJ1lskF7XzKjxg'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.PnYGK5FPgEGM1Ck3
     weight: 1
     range:
       - 8
       - 8
     drawn: false
-    text: Pistol
-    documentId: PnYGK5FPgEGM1Ck3
+    name: Pistol
     img: modules/wfrp4e-core/icons/equipment/weapons/pistol.png
     _id: V1LUVu4olh8H3q4c
     flags: {}

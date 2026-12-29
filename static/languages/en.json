@@ -3,6 +3,7 @@
     "Armoury": {
       "Macros": {
         "MustControlActor": "Must control the character you want to use this macro for.",
+        "SelectSkill": "Roll skill with limited results",
         "AvailableSkills": "Select skill to roll with limited results",
         "SelectSpell": "Select spell to create ingredient",
         "Generate": "Generate",
@@ -10,6 +11,7 @@
         "Roll": "Roll",
         "IngredientFor": "Ingredient for",
         "AvailableSpells": "Available spells",
+        "NoSpellsForIngredient": "{actor} has no spells that use ingredients.",
         "NotAGM": "You must be a GM to use this macro!",
         "GenerateScrollLoading": "Loading Spells to generate a Magic Scroll…",
 
@@ -319,12 +321,18 @@
         "ConclusionCannot": "You can't complete your career yet.",
         "ConclusionCan": "Congratulations! You can complete your current career!",
         "ConclusionPotential": "You have „potential“ skills and/or talents, talk to your GM. They might count towards your career!",
-        "HasSpareExp": "You have {exp} spare experience you may spend!"
+        "HasSpareExp": "You have {exp} spare experience you may spend!",
+        "NoCharacter": "You have no character assigned!",
+        "NoPlayerCharacters": "No player has a character assigned!",
+        "NotACharacter": "{character} is not a player character and has no career to check.",
+        "NoCurrentCareer": "{character} has no current career.",
+        "CareerCompleted": "Current career of {character}, {career}, is already marked as completed."
       },
 
       "Effects": {
         "SelectTalent": "Select Talent to add",
         "AddTalent": "Add Talent",
+        "NoFightingStyle": "This character has no Fighting Style, so the matching Fighting Master talent could not be chosen.",
         "NotEnoughAdvances": "You do not have enough advances to run the \"{effect}\" effect! You have {advances}, but the effect requires {required}.",
         "NotEnoughAdvantage": "You do not have enough Advantage to spend on {name} action. You have {have} and need {need}.",
 
@@ -394,10 +402,12 @@
         "CastFromScroll": "Cast {spell} from scroll",
         "ScrollTest": "Scroll Reading Test",
         "DropHere": "Drop Spell here to attach it",
+        "Refresh": "Reload Spell's data",
 
         "NewScrollDefaultName": "Empty Magic Scroll",
 
         "MacroCantFind": "Could not find a Spell of „{lore}” Lore and maximum CN of {maxCN}.",
+        "MacroNoTables": "Random scroll tables (Lore and CN) from Winds of Magic were not found in this World.",
 
         "ChangeScrollNameTitle": "Update Scroll's name?",
         "ChangeScrollNameContent": "Update Scroll's name to „{name}”?",
@@ -405,6 +415,7 @@
 
         "ActorCanNotUse": "{actor} can't use the „{scroll}”. Either there are no scrolls left, or Actor does not know „Language ({language})”.",
         "ItemNotFound": "Something went wrong. Dropped Item was not found!",
+        "SpellNotFound": "Spell attached to this Scroll was not found!",
         "MustHaveSource": "Spell must have a source in, or originate from, World or Compendium in order to create a Scroll!",
         "NotASpell": "Only Spells can be inscribed on a Scroll!",
         "MustHaveLore": "Only Spells with Lore can be inscribed on a Scroll!"

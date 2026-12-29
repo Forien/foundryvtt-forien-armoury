@@ -4,15 +4,14 @@ _id: dAQfHHfjqHyXPADK
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.mTCkJbatTseLJ0QL
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Flamberge Zweihander
-    documentId: mTCkJbatTseLJ0QL
+    name: Flamberge Zweihander
     img: modules/wfrp4e-up-in-arms/assets/icons/zweihander1.png
     _id: z57V2mdyYvHLXHOi
     flags: {}

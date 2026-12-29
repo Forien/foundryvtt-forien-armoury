@@ -3,93 +3,86 @@ name: Armour Scarce
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.tIG1TGcmU2i4rgFh
     weight: 10
     range:
       - 1
       - 10
     drawn: false
-    text: Boiled Leather Breastplate
-    documentId: tIG1TGcmU2i4rgFh
+    name: Boiled Leather Breastplate
     img: modules/wfrp4e-core/icons/equipment/armour/boiled-leather-breastplate.png
     _id: yXpYZayx2B7u3Imh
     flags: {}
     _key: '!tables.results!Ss3dpB8pChQEL6rV.yXpYZayx2B7u3Imh'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.hWZ6H1jZ9jmte6yE
     weight: 10
     range:
       - 11
       - 20
     drawn: false
-    text: Breastplate
-    documentId: hWZ6H1jZ9jmte6yE
+    name: Breastplate
     img: icons/equipment/chest/breastplate-gorget-steel.webp
     _id: vFI471H6GyGJHCu2
     flags: {}
     _key: '!tables.results!Ss3dpB8pChQEL6rV.vFI471H6GyGJHCu2'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.VW2Sk5JPUrz7SLPH
     weight: 10
     range:
       - 21
       - 30
     drawn: false
-    text: Cuirass
-    documentId: VW2Sk5JPUrz7SLPH
+    name: Cuirass
     img: icons/equipment/chest/breastplate-collared-steel-grey.webp
     _id: hYlX28JBpI1dd6tU
     flags: {}
     _key: '!tables.results!Ss3dpB8pChQEL6rV.hYlX28JBpI1dd6tU'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.X1OPgLRUhnJhjufW
     weight: 10
     range:
       - 31
       - 40
     drawn: false
-    text: Long Gambeson
-    documentId: X1OPgLRUhnJhjufW
+    name: Long Gambeson
     img: modules/forien-armoury/icons/long-gambeson.png
     _id: POEKPUINz2NVTgqP
     flags: {}
     _key: '!tables.results!Ss3dpB8pChQEL6rV.POEKPUINz2NVTgqP'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.XWlkZVUhzO0CwaiJ
     weight: 10
     range:
       - 41
       - 50
     drawn: false
-    text: Mail Chausses
-    documentId: XWlkZVUhzO0CwaiJ
+    name: Mail Chausses
     img: modules/wfrp4e-core/icons/equipment/armour/mail-chausses.png
     _id: YYVbCu1V1pLZC5sz
     flags: {}
     _key: '!tables.results!Ss3dpB8pChQEL6rV.YYVbCu1V1pLZC5sz'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.4xV16ttsxCa311vl
     weight: 10
     range:
       - 51
       - 60
     drawn: false
-    text: Mail Coif
-    documentId: 4xV16ttsxCa311vl
+    name: Mail Coif
     img: modules/wfrp4e-core/icons/equipment/armour/mail-coif.png
     _id: EICTlVxk2DVw39j2
     flags: {}
     _key: '!tables.results!Ss3dpB8pChQEL6rV.EICTlVxk2DVw39j2'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.cJdfHOVbghTf4Eo0
     weight: 10
     range:
       - 61
       - 70
     drawn: false
-    text: Mail Shirt
-    documentId: cJdfHOVbghTf4Eo0
+    name: Mail Shirt
     img: modules/wfrp4e-core/icons/equipment/armour/mail-shirt.png
     _id: 8AIHN62RCEu1Fc19
     flags: {}

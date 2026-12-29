@@ -4,158 +4,146 @@ _id: g9nAK5VCHXFCHhzT
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.qim3Ad0ldTS9mXDj
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Bolas
-    documentId: qim3Ad0ldTS9mXDj
+    name: Bolas
     img: modules/wfrp4e-core/icons/equipment/weapons/bolas.png
     _id: Tn623G1NYXd11SqR
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.Tn623G1NYXd11SqR'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.X8WFQf0HB9yXKjdD
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: Bomb
-    documentId: X8WFQf0HB9yXKjdD
+    name: Bomb
     img: modules/wfrp4e-core/icons/equipment/weapons/bomb.png
     _id: 3jBnQX4MylRLzZdh
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.3jBnQX4MylRLzZdh'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.aQE698skxSqkrdmO
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Dwarf Crossbow
-    documentId: aQE698skxSqkrdmO
+    name: Dwarf Crossbow
     img: modules/wfrp4e-archives1/assets/icons/dwarf-crossbow.png
     _id: FDytfb50B2I9i165
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.FDytfb50B2I9i165'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.BIW1jibsj1mZTKq0
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Dwarf Handgun
-    documentId: BIW1jibsj1mZTKq0
+    name: Dwarf Handgun
     img: modules/wfrp4e-archives1/assets/icons/dwarf-handgun.png
     _id: kC9waDBxoLh0HIkZ
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.kC9waDBxoLh0HIkZ'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.yaQBcwPMyEyP7H2f
     weight: 1
     range:
       - 5
       - 5
     drawn: false
-    text: Dwarf Pistol
-    documentId: yaQBcwPMyEyP7H2f
+    name: Dwarf Pistol
     img: modules/wfrp4e-archives1/assets/icons/dwarf-pistol.png
     _id: WFgimo6rEKRZnivj
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.WFgimo6rEKRZnivj'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.K34pxV6XsxhoZRiQ
     weight: 1
     range:
       - 6
       - 6
     drawn: false
-    text: Heavy Crossbow
-    documentId: K34pxV6XsxhoZRiQ
+    name: Heavy Crossbow
     img: modules/wfrp4e-core/icons/equipment/weapons/heavy-crossbow.png
     _id: LPORdnBRBhM9nWMG
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.LPORdnBRBhM9nWMG'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.3pnK66EDBJXs5hai
     weight: 1
     range:
       - 7
       - 7
     drawn: false
-    text: Matchlock Blunderbuss
-    documentId: 3pnK66EDBJXs5hai
+    name: Matchlock Blunderbuss
     img: modules/wfrp4e-up-in-arms/assets/icons/blunderbuss.png
     _id: lvZs3I7BzSW8LaWy
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.lvZs3I7BzSW8LaWy'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.zcn4bYbkz5N4PZJv
     weight: 1
     range:
       - 8
       - 8
     drawn: false
-    text: Matchlock Handgun
-    documentId: zcn4bYbkz5N4PZJv
+    name: Matchlock Handgun
     img: modules/wfrp4e-core/icons/equipment/weapons/handgun-flaw.png
     _id: RlH90Ya79B1dSiX4
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.RlH90Ya79B1dSiX4'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.s0mBvaAbe6PLUPZb
     weight: 1
     range:
       - 9
       - 9
     drawn: false
-    text: Pepperbox
-    documentId: s0mBvaAbe6PLUPZb
+    name: Pepperbox
     img: systems/wfrp4e/icons/blank.png
     _id: pzG23pa6QECIGymD
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.pzG23pa6QECIGymD'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.pu2OkOWm15zEqWzz
     weight: 1
     range:
       - 10
       - 10
     drawn: false
-    text: Pistol
-    documentId: pu2OkOWm15zEqWzz
+    name: Pistol
     img: modules/wfrp4e-up-in-arms/assets/icons/pistol.png
     _id: g1iaavbefRkaq1vC
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.g1iaavbefRkaq1vC'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.vwvprQOKH9Rtti4b
     weight: 1
     range:
       - 11
       - 11
     drawn: false
-    text: Repeater Handgun
-    documentId: vwvprQOKH9Rtti4b
+    name: Repeater Handgun
     img: modules/wfrp4e-up-in-arms/assets/icons/repeater-handgun.png
     _id: xITtQ0fPRGnpdqpk
     flags: {}
     _key: '!tables.results!g9nAK5VCHXFCHhzT.xITtQ0fPRGnpdqpk'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.Neriv2FSubZWLTTq
     weight: 1
     range:
       - 12
       - 12
     drawn: false
-    text: Repeater Pistol
-    documentId: Neriv2FSubZWLTTq
+    name: Repeater Pistol
     img: modules/wfrp4e-up-in-arms/assets/icons/repeater-pistol.png
     _id: GqPv3wHgiodEhqwT
     flags: {}

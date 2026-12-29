@@ -4,54 +4,50 @@ _id: kNmv6o73tMmYzer2
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.YUwVdxuWAWiLp0CZ
     weight: 4
     range:
       - 1
       - 4
     drawn: false
-    text: Ammunition Blackpowder and Engineering
-    documentId: YUwVdxuWAWiLp0CZ
+    name: Ammunition Blackpowder and Engineering
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: JB2eyp7AaQKrhKai
     flags: {}
     _key: '!tables.results!kNmv6o73tMmYzer2.JB2eyp7AaQKrhKai'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.SPHK7kTHbQfB0AOE
     weight: 7
     range:
       - 5
       - 11
     drawn: false
-    text: Ammunition Bow
-    documentId: SPHK7kTHbQfB0AOE
+    name: Ammunition Bow
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: 4aqIKjNkQnWTg3oo
     flags: {}
     _key: '!tables.results!kNmv6o73tMmYzer2.4aqIKjNkQnWTg3oo'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.yhRuXuNa9QmVZaIF
     weight: 7
     range:
       - 12
       - 18
     drawn: false
-    text: Ammunition Crossbow
-    documentId: yhRuXuNa9QmVZaIF
+    name: Ammunition Crossbow
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: CToTMBSxvsbGBBzq
     flags: {}
     _key: '!tables.results!kNmv6o73tMmYzer2.CToTMBSxvsbGBBzq'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.WiECkYvbqPun3mV3
     weight: 8
     range:
       - 19
       - 26
     drawn: false
-    text: Ammunition Sling
-    documentId: WiECkYvbqPun3mV3
+    name: Ammunition Sling
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: 30V5IzSjo7D04DBp
     flags: {}

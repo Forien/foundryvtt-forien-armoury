@@ -4,80 +4,74 @@ _id: 6doUzn9m0jBvUuA3
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.qBqfo35CFyWAAAnX
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Blackbriar Javelin
-    documentId: qBqfo35CFyWAAAnX
+    name: Blackbriar Javelin
     img: modules/wfrp4e-archives1/assets/icons/blackbriar-javelin.png
     _id: Pow12c55F3lhtuKN
     flags: {}
     _key: '!tables.results!6doUzn9m0jBvUuA3.Pow12c55F3lhtuKN'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.qim3Ad0ldTS9mXDj
     weight: 5
     range:
       - 2
       - 6
     drawn: false
-    text: Bolas
-    documentId: qim3Ad0ldTS9mXDj
+    name: Bolas
     img: modules/wfrp4e-core/icons/equipment/weapons/bolas.png
     _id: s761RkUvPAVepHFN
     flags: {}
     _key: '!tables.results!6doUzn9m0jBvUuA3.s761RkUvPAVepHFN'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.q3dEaQLL3ZYCZtU4
     weight: 15
     range:
       - 7
       - 21
     drawn: false
-    text: Javelin
-    documentId: q3dEaQLL3ZYCZtU4
+    name: Javelin
     img: modules/wfrp4e-core/icons/equipment/weapons/javelin.png
     _id: oDX8C9JWKbpX0bj7
     flags: {}
     _key: '!tables.results!6doUzn9m0jBvUuA3.oDX8C9JWKbpX0bj7'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.ddXgrDWZXSM3nXaf
     weight: 15
     range:
       - 22
       - 36
     drawn: false
-    text: Dart
-    documentId: ddXgrDWZXSM3nXaf
+    name: Dart
     img: modules/wfrp4e-core/icons/equipment/weapons/dart.png
     _id: nIVEXJRS7DOeQkZB
     flags: {}
     _key: '!tables.results!6doUzn9m0jBvUuA3.nIVEXJRS7DOeQkZB'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.Xjwk84KnOKDaiZs1
     weight: 30
     range:
       - 37
       - 66
     drawn: false
-    text: Throwing Axe
-    documentId: Xjwk84KnOKDaiZs1
+    name: Throwing Axe
     img: modules/wfrp4e-core/icons/equipment/weapons/throwing-axe.png
     _id: aZweMnmYDGPX93S5
     flags: {}
     _key: '!tables.results!6doUzn9m0jBvUuA3.aZweMnmYDGPX93S5'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.bwyUJua7I9hNg9WS
     weight: 30
     range:
       - 67
       - 96
     drawn: false
-    text: Throwing Knife
-    documentId: bwyUJua7I9hNg9WS
+    name: Throwing Knife
     img: modules/wfrp4e-core/icons/equipment/weapons/throwing-knife.png
     _id: qldDLDPovZ8N4KOH
     flags: {}

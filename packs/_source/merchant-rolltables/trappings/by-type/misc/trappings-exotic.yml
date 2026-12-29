@@ -4,15 +4,14 @@ _id: RAtQKHJuwzetzLES
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.0ohrc7pJtVTo9IFk
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Wooden Teeth
-    documentId: 0ohrc7pJtVTo9IFk
+    name: Wooden Teeth
     img: modules/wfrp4e-core/icons/equipment/prosthetics/wooden-teeth.png
     _id: RsorGnM4ji2r9WGW
     flags: {}

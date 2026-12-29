@@ -387,15 +387,15 @@ effects:
             deleteEffect: false
           async: false
         - label: Target is Going All In
-          script: >-
-            game.modules.get("forien-armoury")?.api.helpers.styles.goingAllIn(args,
-            this);
-          trigger: targetPrefillDialog
+          script: ''
+          trigger: dialog
           options:
-            hideScript: ''
-            activateScript: ''
-            submissionScript: ''
-            targeter: false
+            hideScript: return !["weapon", "trait"].includes(args.type)
+            activateScript: return true
+            submissionScript: >-
+              game.modules.get("forien-armoury")?.api.helpers.styles.targetIsGoingAllIn(args,
+              this);
+            targeter: true
             deleteEffect: false
           async: false
       zone:

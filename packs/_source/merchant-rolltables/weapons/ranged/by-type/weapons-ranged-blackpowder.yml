@@ -4,184 +4,170 @@ _id: ktmExxHw7gpyGtEK
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.HblRPlASKOI73aOE
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Arquebus
-    documentId: HblRPlASKOI73aOE
+    name: Arquebus
     img: modules/wfrp4e-core/icons/equipment/weapons/handgun-fine.png
     _id: FkKAms5I8bbDW5zu
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.FkKAms5I8bbDW5zu'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.DQtxITVRh2pd8hxp
     weight: 15
     range:
       - 2
       - 16
     drawn: false
-    text: Blunderbuss
-    documentId: DQtxITVRh2pd8hxp
+    name: Blunderbuss
     img: modules/wfrp4e-up-in-arms/assets/icons/blunderbuss.png
     _id: 1DPfcEGtX1B0yqAq
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.1DPfcEGtX1B0yqAq'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.Ysoz4nQcEe9Vckv6
     weight: 1
     range:
       - 17
       - 17
     drawn: false
-    text: Double-barrelled Handgun
-    documentId: Ysoz4nQcEe9Vckv6
+    name: Double-barrelled Handgun
     img: modules/wfrp4e-core/icons/equipment/weapons/handgun.png
     _id: 7CqX7dtQMrsmcSG0
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.7CqX7dtQMrsmcSG0'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.BIW1jibsj1mZTKq0
     weight: 5
     range:
       - 18
       - 22
     drawn: false
-    text: Dwarf Handgun
-    documentId: BIW1jibsj1mZTKq0
+    name: Dwarf Handgun
     img: modules/wfrp4e-archives1/assets/icons/dwarf-handgun.png
     _id: fC1i5q39wwgxAWcr
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.fC1i5q39wwgxAWcr'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.yaQBcwPMyEyP7H2f
     weight: 5
     range:
       - 23
       - 27
     drawn: false
-    text: Dwarf Pistol
-    documentId: yaQBcwPMyEyP7H2f
+    name: Dwarf Pistol
     img: modules/wfrp4e-archives1/assets/icons/dwarf-pistol.png
     _id: z1IW4A735s3uv0Xn
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.z1IW4A735s3uv0Xn'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.jVXLYH6RexF1SUnP
     weight: 1
     range:
       - 28
       - 28
     drawn: false
-    text: Griffonsfoot Pistol
-    documentId: jVXLYH6RexF1SUnP
+    name: Griffonsfoot Pistol
     img: modules/wfrp4e-up-in-arms/assets/icons/griffonsfoot.png
     _id: FgUO4ROW6eQYW6ct
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.FgUO4ROW6eQYW6ct'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.umOvfObukES6LRvT
     weight: 1
     range:
       - 29
       - 29
     drawn: false
-    text: Gun Axe
-    documentId: umOvfObukES6LRvT
+    name: Gun Axe
     img: modules/wfrp4e-core/icons/equipment/weapons/great-axe-fine.png
     _id: nXsYV89KNuTVAVJZ
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.nXsYV89KNuTVAVJZ'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.UBqjWR96AHSKilMP
     weight: 1
     range:
       - 30
       - 30
     drawn: false
-    text: Gun Halberd
-    documentId: UBqjWR96AHSKilMP
+    name: Gun Halberd
     img: modules/wfrp4e-core/icons/equipment/weapons/halberd.png
     _id: VoC4bXBo83dQAj5b
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.VoC4bXBo83dQAj5b'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.ivuGhpoG9e9fN3Ks
     weight: 15
     range:
       - 31
       - 45
     drawn: false
-    text: Handgun
-    documentId: ivuGhpoG9e9fN3Ks
+    name: Handgun
     img: modules/wfrp4e-core/icons/equipment/weapons/handgun.png
     _id: oFOuPHyQOkcTNVnd
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.oFOuPHyQOkcTNVnd'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.PFUozVSLLO2MLjA1
     weight: 1
     range:
       - 46
       - 46
     drawn: false
-    text: Hochland Long Rifle
-    documentId: PFUozVSLLO2MLjA1
+    name: Hochland Long Rifle
     img: modules/wfrp4e-up-in-arms/assets/icons/hochland-long-rifle.png
     _id: fgstMpl1wZhPSmj9
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.fgstMpl1wZhPSmj9'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.3pnK66EDBJXs5hai
     weight: 5
     range:
       - 47
       - 51
     drawn: false
-    text: Matchlock Blunderbuss
-    documentId: 3pnK66EDBJXs5hai
+    name: Matchlock Blunderbuss
     img: modules/wfrp4e-up-in-arms/assets/icons/blunderbuss.png
     _id: AqE4iN6qcjvhwJRj
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.AqE4iN6qcjvhwJRj'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.zcn4bYbkz5N4PZJv
     weight: 5
     range:
       - 52
       - 56
     drawn: false
-    text: Matchlock Handgun
-    documentId: zcn4bYbkz5N4PZJv
+    name: Matchlock Handgun
     img: modules/wfrp4e-core/icons/equipment/weapons/handgun-flaw.png
     _id: hMEjbQWaf5GmTCb2
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.hMEjbQWaf5GmTCb2'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.pu2OkOWm15zEqWzz
     weight: 5
     range:
       - 57
       - 61
     drawn: false
-    text: Pistol
-    documentId: pu2OkOWm15zEqWzz
+    name: Pistol
     img: modules/wfrp4e-up-in-arms/assets/icons/pistol.png
     _id: fXCFbqc50yMGpH7g
     flags: {}
     _key: '!tables.results!ktmExxHw7gpyGtEK.fXCFbqc50yMGpH7g'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.d2LzU8hNCH97njsK
     weight: 1
     range:
       - 62
       - 62
     drawn: false
-    text: Mortar
-    documentId: d2LzU8hNCH97njsK
+    name: Mortar
     img: systems/wfrp4e/icons/blank.png
     _id: 0SbK2UQFYzEQgJsA
     flags: {}

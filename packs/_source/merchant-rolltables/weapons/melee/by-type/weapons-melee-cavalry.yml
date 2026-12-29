@@ -4,54 +4,50 @@ _id: yIcvwk4epdz6Rmg1
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.wZlAownYMsDtEDEj
     weight: 15
     range:
       - 1
       - 15
     drawn: false
-    text: Cavalry Hammer
-    documentId: wZlAownYMsDtEDEj
+    name: Cavalry Hammer
     img: modules/wfrp4e-up-in-arms/assets/icons/warhammer-basic.png
     _id: IQ9pO8f2xMzt6Lri
     flags: {}
     _key: '!tables.results!yIcvwk4epdz6Rmg1.IQ9pO8f2xMzt6Lri'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.0qCZUJSuLyReber6
     weight: 15
     range:
       - 16
       - 30
     drawn: false
-    text: Demi-Lance
-    documentId: 0qCZUJSuLyReber6
+    name: Demi-Lance
     img: modules/wfrp4e-up-in-arms/assets/icons/lance.png
     _id: HjpD6W818pvI9nEs
     flags: {}
     _key: '!tables.results!yIcvwk4epdz6Rmg1.HjpD6W818pvI9nEs'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.efk3W6z1CMAA8NrB
     weight: 15
     range:
       - 31
       - 45
     drawn: false
-    text: Lance
-    documentId: efk3W6z1CMAA8NrB
+    name: Lance
     img: modules/wfrp4e-up-in-arms/assets/icons/lance.png
     _id: mtSpG7voZPt2UpdU
     flags: {}
     _key: '!tables.results!yIcvwk4epdz6Rmg1.mtSpG7voZPt2UpdU'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.TizGrV1DZgCr6zJE
     weight: 15
     range:
       - 46
       - 60
     drawn: false
-    text: Sabre
-    documentId: TizGrV1DZgCr6zJE
+    name: Sabre
     img: modules/wfrp4e-up-in-arms/assets/icons/sword2.png
     _id: XufGXrZvioEV4EV0
     flags: {}

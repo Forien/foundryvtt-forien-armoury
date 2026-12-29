@@ -354,13 +354,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            this.effect.update({"flags.wfrp4e.scriptData": scriptData, disabled:
-            false});
+            this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone
@@ -1086,13 +1087,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[1].trigger = "";
 
-            await this.effect.update({"flags.wfrp4e.scriptData": scriptData,
-            disabled: false});
+            await this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
 
             await this.item.system.toggleEquip();
 
@@ -1278,13 +1280,14 @@ effects:
             submissionScript: ''
             targeter: false
             deleteEffect: false
+            runIfDisabled: true
           script: >-
-            const scriptData = this.effect.flags.wfrp4e.scriptData;
+            const scriptData = this.effect.toObject().system.scriptData;
 
             scriptData[0].trigger = "";
 
-            await this.effect.update({"flags.wfrp4e.scriptData": scriptData,
-            disabled: false});
+            await this.effect.update({"system.scriptData": scriptData, start:
+            this.effect.constructor.getEffectStart(), disabled: false});
           async: false
       zone:
         type: zone

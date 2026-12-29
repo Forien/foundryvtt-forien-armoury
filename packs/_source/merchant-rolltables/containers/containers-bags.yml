@@ -4,67 +4,62 @@ _id: 9akb7ZJ2HPYaNzuU
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.kJziKlct30lfAiYA
     weight: 5
     range:
       - 1
       - 5
     drawn: false
-    text: Backpack
-    documentId: kJziKlct30lfAiYA
+    name: Backpack
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/backpack.png
     _id: fjMDPNXG14pkBz6h
     flags: {}
     _key: '!tables.results!9akb7ZJ2HPYaNzuU.fjMDPNXG14pkBz6h'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.a9ns2EksvvtdUvn4
     weight: 1
     range:
       - 6
       - 6
     drawn: false
-    text: Potion Bag
-    documentId: a9ns2EksvvtdUvn4
+    name: Potion Bag
     img: icons/containers/bags/case-embossed-leather-tan.webp
     _id: 3DxNQtljGvYmn3Hz
     flags: {}
     _key: '!tables.results!9akb7ZJ2HPYaNzuU.3DxNQtljGvYmn3Hz'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.RHqux3m4dgJoDkqG
     weight: 10
     range:
       - 7
       - 16
     drawn: false
-    text: Sack
-    documentId: RHqux3m4dgJoDkqG
+    name: Sack
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/sack-large.png
     _id: klL4EZNnr1A1sJ8N
     flags: {}
     _key: '!tables.results!9akb7ZJ2HPYaNzuU.klL4EZNnr1A1sJ8N'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.2znfMGBp5GOQ12M0
     weight: 10
     range:
       - 17
       - 26
     drawn: false
-    text: Sack, Large
-    documentId: 2znfMGBp5GOQ12M0
+    name: Sack, Large
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/sack-large.png
     _id: U4qU167U4nxd1lYQ
     flags: {}
     _key: '!tables.results!9akb7ZJ2HPYaNzuU.U4qU167U4nxd1lYQ'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.bImtd1QDrQWp53Ua
     weight: 8
     range:
       - 27
       - 34
     drawn: false
-    text: Sling Bag
-    documentId: bImtd1QDrQWp53Ua
+    name: Sling Bag
     img: modules/wfrp4e-core/icons/equipment/packs_and_containers/sling-bag.png
     _id: WtLru5oviyieyoRz
     flags: {}

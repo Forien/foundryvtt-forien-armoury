@@ -12,15 +12,16 @@ export default class ItemRepair extends ForienBaseModule {
   };
 
   bindHooks() {
-    Hooks.on("renderChatLog", this.#setChatListeners.bind(this));
+    Hooks.on("renderChatMessageHTML", this.#setMessageListeners.bind(this));
   }
 
   /**
-   * @param log
-   * @param html
+   * @param {ChatMessageWFRP4e} message
+   * @param {HTMLElement} html
    */
-  #setChatListeners(log, html) {
-    html.addEventListener("click", this.#onRepairItem.bind(this));
+  #setMessageListeners(message, html) {
+    if (html.querySelector(".forien-repair-item"))
+      html.addEventListener("click", this.#onRepairItem.bind(this));
   }
 
   /**
@@ -41,14 +42,12 @@ export default class ItemRepair extends ForienBaseModule {
     }
 
     await item.actor.updateEmbeddedDocuments("Item", [itemData]);
-
-    return true;
   }
 
   /**
-   * Repairs Armour Item based on provided data
+   * Repairs Weapon or Trapping Item based on provided data
    *
-   * @param {ItemWFRP4e} item Weapon Item to Repair
+   * @param {ItemWFRP4e} item Item to Repair
    * @param {{item: string, price: string, repair: number}} data
    */
   async #repairWeaponItem(item, data) {
@@ -56,8 +55,6 @@ export default class ItemRepair extends ForienBaseModule {
     itemData.system.damageToItem.value -= data.repair;
 
     await item.actor.updateEmbeddedDocuments("Item", [itemData]);
-
-    return true;
   }
 
   /**
@@ -82,24 +79,22 @@ export default class ItemRepair extends ForienBaseModule {
     if (!item?.actor?.isOwner)
       return Utility.notify(game.i18n.localize("Forien.Armoury.ItemRepair.MustControlActor"), {type: "error"});
 
-    let repaired;
+    // `payCommand` refuses to pay nothing, which is a cost of repairing the cheapest items
+    if (paid && data.price !== this.#getMoneyStringFromD(0, true)) {
+      let money = game.wfrp4e.market.payCommand(data.price, item.actor, {suppressMessage: true});
+      if (!money)
+        return;
+
+      game.wfrp4e.audio.PlayContextAudio({item: {type: "money"}, action: "lose"});
+      await item.actor.updateEmbeddedDocuments("Item", money);
+    }
 
     if (data.armour && data.armour === "true")
-      repaired = await this.#repairArmourItem(item, data);
+      await this.#repairArmourItem(item, data);
     else
-      repaired = await this.#repairWeaponItem(item, data);
+      await this.#repairWeaponItem(item, data);
 
-    if (repaired) {
-      if (paid) {
-        let money = game.wfrp4e.market.payCommand(data.price, item.actor, {suppressMessage: true});
-        if (!money)
-          return;
-
-        game.wfrp4e.audio.PlayContextAudio({item: {type: "money"}, action: "lose"});
-        await item.actor.updateEmbeddedDocuments("Item", money);
-      }
-      Utility.notify(game.i18n.format("Forien.Armoury.ItemRepair.Repaired", {name: item.name, repaired: data.repair}));
-    }
+    Utility.notify(game.i18n.format("Forien.Armoury.ItemRepair.Repaired", {name: item.name, repaired: data.repair}));
 
     if (data.msg)
       return this.checkInventoryForDamage(item.actor, {paid: paid, chatMessageId: data.msg});
@@ -142,15 +137,15 @@ export default class ItemRepair extends ForienBaseModule {
     money.bp = Math.trunc(amount);
 
     if (money.gc > 0)
-      string += `${money.gc} GC `;
+      string += `${money.gc} ${game.i18n.localize("MARKET.Abbrev.GC")} `;
 
     if (money.ss > 0)
-      string += `${money.ss} SS `;
+      string += `${money.ss} ${game.i18n.localize("MARKET.Abbrev.SS")} `;
 
-    if (money.bp > 0)
-      string += `${money.bp} BP`;
+    if (money.bp > 0 || string === "")
+      string += `${money.bp} ${game.i18n.localize("MARKET.Abbrev.BP")}`;
 
-    return string;
+    return string.trim();
   }
 
   /**

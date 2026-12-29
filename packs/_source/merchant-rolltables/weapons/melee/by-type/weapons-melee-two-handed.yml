@@ -4,106 +4,98 @@ _id: x9yE8Z7dhxO16OR9
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.mqw3beNHRdw7qih5
     weight: 15
     range:
       - 1
       - 15
     drawn: false
-    text: Bastard Sword
-    documentId: mqw3beNHRdw7qih5
+    name: Bastard Sword
     img: modules/wfrp4e-up-in-arms/assets/icons/bastard-sword.png
     _id: c5T5iUTunVNoEEfO
     flags: {}
     _key: '!tables.results!x9yE8Z7dhxO16OR9.c5T5iUTunVNoEEfO'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.mTCkJbatTseLJ0QL
     weight: 1
     range:
       - 16
       - 16
     drawn: false
-    text: Flamberge Zweihander
-    documentId: mTCkJbatTseLJ0QL
+    name: Flamberge Zweihander
     img: modules/wfrp4e-up-in-arms/assets/icons/zweihander1.png
     _id: K9vbG2UDQn8yze9J
     flags: {}
     _key: '!tables.results!x9yE8Z7dhxO16OR9.K9vbG2UDQn8yze9J'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.jAy9klfNkrQuL1Ru
     weight: 30
     range:
       - 17
       - 46
     drawn: false
-    text: Great Axe
-    documentId: jAy9klfNkrQuL1Ru
+    name: Great Axe
     img: modules/wfrp4e-core/icons/equipment/weapons/great-axe.png
     _id: nvFiLJmXaMbTZJds
     flags: {}
     _key: '!tables.results!x9yE8Z7dhxO16OR9.nvFiLJmXaMbTZJds'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.EDYwxeZKY90zq2Nx
     weight: 30
     range:
       - 47
       - 76
     drawn: false
-    text: Pick
-    documentId: EDYwxeZKY90zq2Nx
+    name: Pick
     img: modules/wfrp4e-core/icons/equipment/weapons/pick.png
     _id: rvO0lbWzvGl0qQw2
     flags: {}
     _key: '!tables.results!x9yE8Z7dhxO16OR9.rvO0lbWzvGl0qQw2'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.ws5f2yvbXpHZSPob
     weight: 15
     range:
       - 77
       - 91
     drawn: false
-    text: Pickaxe
-    documentId: ws5f2yvbXpHZSPob
+    name: Pickaxe
     img: icons/weapons/axes/pickaxe-gray.webp
     _id: 14JDxmQ3lPUk3E25
     flags: {}
     _key: '!tables.results!x9yE8Z7dhxO16OR9.14JDxmQ3lPUk3E25'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.9chPZw59vJ4dKjaC
     weight: 1
     range:
       - 92
       - 92
     drawn: false
-    text: Warhammer
-    documentId: 9chPZw59vJ4dKjaC
+    name: Warhammer
     img: modules/wfrp4e-up-in-arms/assets/icons/warhammer.png
     _id: YO2u9cm2zEsEWNMS
     flags: {}
     _key: '!tables.results!x9yE8Z7dhxO16OR9.YO2u9cm2zEsEWNMS'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.7cVsB1Ss3cXMySl5
     weight: 30
     range:
       - 93
       - 122
     drawn: false
-    text: Slayer's Axe
-    documentId: 7cVsB1Ss3cXMySl5
+    name: Slayer's Axe
     img: modules/wfrp4e-archives1/assets/icons/slayers-axe.png
     _id: OgcBWTvgSlwy6IxB
     flags: {}
     _key: '!tables.results!x9yE8Z7dhxO16OR9.OgcBWTvgSlwy6IxB'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.YRcG9dzmzLvdEKPc
     weight: 15
     range:
       - 123
       - 137
     drawn: false
-    text: Zweihander
-    documentId: YRcG9dzmzLvdEKPc
+    name: Zweihander
     img: modules/wfrp4e-up-in-arms/assets/icons/zweihander1.png
     _id: dE3IwJ0EMkzYRsjs
     flags: {}

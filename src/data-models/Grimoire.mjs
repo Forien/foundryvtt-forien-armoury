@@ -45,11 +45,12 @@ export default class GrimoireModel extends PropertiesMixin(EquippableItemModel) 
   async loadSpells() {
     const spells = [];
     for (let spell of this.spells) {
-      const spellItem = await fromUuid(spell.uuid);
-      if (!spellItem || spellItem.type !== "spell") continue;
+      const source = await fromUuid(spell.uuid);
+      if (!source || source.type !== "spell") continue;
 
+      const spellItem = source.clone({name: spell.name || source.name}, {keepId: true});
       spellItem.grimoireCN = spellItem.system.cn.value * 2;
-      spellItem.name = spell.name || spellItem.name;
+      spellItem.grimoireLores = Utility.getSpellLores(spellItem).join(", ");
 
       spells.push(spellItem);
     }
@@ -76,7 +77,7 @@ export default class GrimoireModel extends PropertiesMixin(EquippableItemModel) 
 
     const spells = this.spells;
     spells.push({
-      label: item.name,
+      name: item.name,
       uuid: item.uuid,
     });
 
@@ -177,10 +178,8 @@ export default class GrimoireModel extends PropertiesMixin(EquippableItemModel) 
       for (let spell of await this.loadSpells()) {
         data.properties.push(`<a class="grimoire-spell-link" data-uuid="${spell.uuid}">${spell.name}</a>`);
 
-        const lore = game.wfrp4e.config.magicLores[spell.system?.lore?.value] ?? null;
-        const loreLabel = game.i18n.format("Forien.Armoury.Scrolls.LoreOf", {lore});
-        if (lore)
-          lores.add(loreLabel);
+        for (const lore of Utility.getSpellLores(spell))
+          lores.add(game.i18n.format("Forien.Armoury.Scrolls.LoreOf", {lore}));
       }
 
       for (let lore of lores)
@@ -205,21 +204,22 @@ export default class GrimoireModel extends PropertiesMixin(EquippableItemModel) 
 
     for (const spell of spells) {
       const item = await fromUuid(spell.uuid);
-      if (!item || actor.itemTypes.spell.find(s => s.name === spell.name || s.flags.core?.sourceId === spell.uuid))
+      if (!item) continue;
+
+      const name = spell.name || item.name;
+      if (actor.itemTypes.spell.some(s => s.name === name || s._stats.compendiumSource === spell.uuid))
         continue;
 
       if (
         !Utility.getSetting(settings.grimoires.transferWithoutLore)
-        && !this.doesActorKnowLore(item.system?.lore?.value)
+        && !item.system.lore?.value.some(lore => this.doesActorKnowLore(lore))
       ) continue;
 
       const data = item.toObject();
-
-      if (spell.name)
-        data.name = spell.name;
+      data.name = name;
 
       foundry.utils.setProperty(data, `flags.${constants.moduleId}.${flags.grimoires.source}`, this.parent.id);
-      foundry.utils.setProperty(data, "flags.core.sourceId", spell.uuid);
+      foundry.utils.setProperty(data, "_stats.compendiumSource", spell.uuid);
 
       items.push(data);
     }
@@ -280,8 +280,10 @@ export default class GrimoireModel extends PropertiesMixin(EquippableItemModel) 
     if (this.hideSpells) return;
 
     for (let spell of await this.loadSpells()) {
-      const lore = game.wfrp4e.config.magicLores[spell.system?.lore?.value] ?? null;
-      const loreLabel = game.i18n.format("Forien.Armoury.Scrolls.LoreOf", {lore});
+      const lore = spell.grimoireLores;
+      const loreLabel = lore
+        ? game.i18n.format("Forien.Armoury.Scrolls.LoreOf", {lore})
+        : game.i18n.localize("NAME.ArcaneMagic");
 
       if (lores.has(lore)) {
         lores.get(lore).spells.push(spell.link);

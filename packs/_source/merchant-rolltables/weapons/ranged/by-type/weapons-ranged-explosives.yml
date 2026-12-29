@@ -4,41 +4,38 @@ _id: 0uz6Av9prMPCWCAQ
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.X8WFQf0HB9yXKjdD
     weight: 5
     range:
       - 1
       - 5
     drawn: false
-    text: Bomb
-    documentId: X8WFQf0HB9yXKjdD
+    name: Bomb
     img: modules/wfrp4e-core/icons/equipment/weapons/bomb.png
     _id: 9C28sJgg4dnp3AAp
     flags: {}
     _key: '!tables.results!0uz6Av9prMPCWCAQ.9C28sJgg4dnp3AAp'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.nyUbN0JaeXNQUbUT
     weight: 1
     range:
       - 6
       - 6
     drawn: false
-    text: Cinderblast Bomb
-    documentId: nyUbN0JaeXNQUbUT
+    name: Cinderblast Bomb
     img: modules/wfrp4e-archives1/assets/icons/cinderblast-bomb.png
     _id: ZdheHaj7deTIU8m2
     flags: {}
     _key: '!tables.results!0uz6Av9prMPCWCAQ.ZdheHaj7deTIU8m2'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.vI0oorwbZdlszudf
     weight: 15
     range:
       - 7
       - 21
     drawn: false
-    text: Incendiary
-    documentId: vI0oorwbZdlszudf
+    name: Incendiary
     img: modules/wfrp4e-core/icons/equipment/weapons/incendiary.png
     _id: 4F6JIAM38s6Ljbja
     flags: {}

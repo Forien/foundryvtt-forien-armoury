@@ -4,54 +4,50 @@ _id: ahQ9wn45iBNWvAb4
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.j2rN0bLGn7OJ2YKN
     weight: 30
     range:
       - 1
       - 30
     drawn: false
-    text: Ammunition Common
-    documentId: j2rN0bLGn7OJ2YKN
+    name: Ammunition Common
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: GbZco1mU2MeiO2nB
     flags: {}
     _key: '!tables.results!ahQ9wn45iBNWvAb4.GbZco1mU2MeiO2nB'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.f86wQdMwQC3Fhq4S
     weight: 15
     range:
       - 31
       - 45
     drawn: false
-    text: Ammunition Scarce
-    documentId: f86wQdMwQC3Fhq4S
+    name: Ammunition Scarce
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: awcgXhenrzahE13q
     flags: {}
     _key: '!tables.results!ahQ9wn45iBNWvAb4.awcgXhenrzahE13q'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.OTB4IeQNtPfhT2Qb
     weight: 5
     range:
       - 46
       - 50
     drawn: false
-    text: Ammunition Rare
-    documentId: OTB4IeQNtPfhT2Qb
+    name: Ammunition Rare
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: A6alm48VeM4shpBz
     flags: {}
     _key: '!tables.results!ahQ9wn45iBNWvAb4.A6alm48VeM4shpBz'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.bAhlsrgiWq99rTju
     weight: 1
     range:
       - 51
       - 51
     drawn: false
-    text: Ammunition Exotic
-    documentId: bAhlsrgiWq99rTju
+    name: Ammunition Exotic
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: nDwBhYlgD3jj0e1i
     flags: {}

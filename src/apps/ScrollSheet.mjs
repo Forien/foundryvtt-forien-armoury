@@ -31,7 +31,7 @@ export default class ScrollSheet extends BaseWFRP4eItemSheet {
     const context = await super._prepareContext(options);
 
     context.spell = await fromUuid(this.item.system.spellUuid);
-    context.magicLores = game.wfrp4e.config.magicLores;
+    context.spellLores = Utility.getSpellLores(context.spell).join(", ");
 
     return context;
   }
@@ -62,10 +62,9 @@ export default class ScrollSheet extends BaseWFRP4eItemSheet {
 
     // If dragged a Spell from Actor, retrieve the original World/Compendium Spell
     if (item.parent instanceof Actor) {
-      const sourceUuid = item.flags.core.sourceId;
-      let sourceItem = await fromUuid(sourceUuid);
+      const sourceItem = await fromUuid(item._stats.compendiumSource);
 
-      if (!sourceItem || item.uuid === item.flags.core.sourceId)
+      if (!sourceItem || item.uuid === sourceItem.uuid)
         return Utility.notify(game.i18n.localize("Forien.Armoury.Scrolls.MustHaveSource"), {type: "warning"});
 
       item = sourceItem;
@@ -74,7 +73,7 @@ export default class ScrollSheet extends BaseWFRP4eItemSheet {
     if (item.type !== "spell")
       return Utility.notify(game.i18n.localize("Forien.Armoury.Scrolls.NotASpell"), {type: "warning"});
 
-    if (!item.system.lore?.value)
+    if (!Utility.getSpellLores(item).length)
       return Utility.notify(game.i18n.localize("Forien.Armoury.Scrolls.MustHaveLore"), {type: "warning"});
 
     return this.item.update({"system.spellUuid": item.uuid}).then(() => this.render());

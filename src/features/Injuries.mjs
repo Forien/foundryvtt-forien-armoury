@@ -132,7 +132,7 @@ export default class Injuries extends ForienBaseModule {
    */
   #getLastProgress(injury) {
     let lastProgress = injury.getFlag(constants.moduleId, flags.injuries.lastProgress);
-    if (lastProgress)
+    if (Number.isInteger(lastProgress))
       return {lastProgress, saved: true};
 
     return {lastProgress: game.time.worldTime, saved: false};

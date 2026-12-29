@@ -4,55 +4,51 @@ _id: PjU4kouaMcBciake
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.JX4Qy1qVog3PZBvA
     weight: 1
     range:
       - 1
       - 1
     drawn: false
-    text: Davrich Lamp
-    documentId: JX4Qy1qVog3PZBvA
+    name: Davrich Lamp
     img: >-
       modules/wfrp4e-core/icons/equipment/miscellaneous_trappings/davrich-lamp.png
     _id: 7fDKbrHS4Wc5GqC3
     flags: {}
     _key: '!tables.results!PjU4kouaMcBciake.7fDKbrHS4Wc5GqC3'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.wVL0ugPXCBLGzdNm
     weight: 1
     range:
       - 2
       - 2
     drawn: false
-    text: False Eye
-    documentId: wVL0ugPXCBLGzdNm
+    name: False Eye
     img: modules/wfrp4e-core/icons/equipment/prosthetics/false-eye.png
     _id: 7DifDdN99KMYAfHD
     flags: {}
     _key: '!tables.results!PjU4kouaMcBciake.7DifDdN99KMYAfHD'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.y28P2G0NEVZvMzS5
     weight: 1
     range:
       - 3
       - 3
     drawn: false
-    text: Hunting Dog
-    documentId: y28P2G0NEVZvMzS5
+    name: Hunting Dog
     img: modules/wfrp4e-core/icons/equipment/animals_and_vehicles/hunting-dog.png
     _id: hAC0ydigK9hlauON
     flags: {}
     _key: '!tables.results!PjU4kouaMcBciake.hAC0ydigK9hlauON'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.GGIp6i3pbvnkp9VW
     weight: 1
     range:
       - 4
       - 4
     drawn: false
-    text: Ostrich Feather
-    documentId: GGIp6i3pbvnkp9VW
+    name: Ostrich Feather
     img: systems/wfrp4e/icons/blank.png
     _id: MEM9oF63egX6FBiS
     flags: {}

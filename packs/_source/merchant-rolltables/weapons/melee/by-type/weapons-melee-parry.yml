@@ -4,106 +4,98 @@ _id: 8HxsHxZgPSeKvt6o
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.2elmPYTaMSQ1J4JJ
     weight: 30
     range:
       - 1
       - 30
     drawn: false
-    text: Cloak
-    documentId: 2elmPYTaMSQ1J4JJ
+    name: Cloak
     img: modules/wfrp4e-core/icons/equipment/clothing_and_accessories/cloak.png
     _id: Q0Cc8QOT7rtdbGqV
     flags: {}
     _key: '!tables.results!8HxsHxZgPSeKvt6o.Q0Cc8QOT7rtdbGqV'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.mY6RyN2rn7h6uaeB
     weight: 5
     range:
       - 31
       - 35
     drawn: false
-    text: Main Gauche
-    documentId: mY6RyN2rn7h6uaeB
+    name: Main Gauche
     img: modules/wfrp4e-core/icons/equipment/weapons/main-gauche.png
     _id: zdKqc6V9l2hL1wl7
     flags: {}
     _key: '!tables.results!8HxsHxZgPSeKvt6o.zdKqc6V9l2hL1wl7'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.25ADcz6sayrk2264
     weight: 15
     range:
       - 36
       - 50
     drawn: false
-    text: Swordbreaker
-    documentId: 25ADcz6sayrk2264
+    name: Swordbreaker
     img: modules/wfrp4e-up-in-arms/assets/icons/swordbreaker.png
     _id: Wl3ffMYkmgdOW77A
     flags: {}
     _key: '!tables.results!8HxsHxZgPSeKvt6o.Wl3ffMYkmgdOW77A'
-  - type: pack
-    documentCollection: wfrp4e-up-in-arms.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-up-in-arms.items.Item.H0YxLOodgGKBTQck
     weight: 5
     range:
       - 51
       - 55
     drawn: false
-    text: Weighted Net
-    documentId: H0YxLOodgGKBTQck
+    name: Weighted Net
     img: modules/wfrp4e-core/icons/equipment/weapons/net.png
     _id: XXOYiGTGddzMe4pw
     flags: {}
     _key: '!tables.results!8HxsHxZgPSeKvt6o.XXOYiGTGddzMe4pw'
-  - type: pack
-    documentCollection: wfrp4e-archives1.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-archives1.items.Item.aJpSeHl6kNp1DD1y
     weight: 30
     range:
       - 56
       - 60
     drawn: false
-    text: Iron Skillet
-    documentId: aJpSeHl6kNp1DD1y
+    name: Iron Skillet
     img: modules/wfrp4e-archives1/assets/icons/iron-skillet.png
     _id: cZ4oq7BWi2uFBNFc
     flags: {}
     _key: '!tables.results!8HxsHxZgPSeKvt6o.cZ4oq7BWi2uFBNFc'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.8nJ9R8tbhW42VGhr
     weight: 30
     range:
       - 61
       - 90
     drawn: false
-    text: Shield
-    documentId: 8nJ9R8tbhW42VGhr
+    name: Shield
     img: modules/wfrp4e-core/icons/equipment/weapons/shield.png
     _id: lOeWUlFEJrF3IrDt
     flags: {}
     _key: '!tables.results!8HxsHxZgPSeKvt6o.lOeWUlFEJrF3IrDt'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.J9sVeK9nbQLFyUMU
     weight: 30
     range:
       - 91
       - 120
     drawn: false
-    text: Shield (Buckler)
-    documentId: J9sVeK9nbQLFyUMU
+    name: Shield (Buckler)
     img: modules/wfrp4e-core/icons/equipment/weapons/shield-buckler.png
     _id: cCiAvdVqFsIw94J4
     flags: {}
     _key: '!tables.results!8HxsHxZgPSeKvt6o.cCiAvdVqFsIw94J4'
-  - type: pack
-    documentCollection: wfrp4e-core.items
+  - type: document
+    documentUuid: Compendium.wfrp4e-core.items.Item.CYkA9Ax6BN7eiTvf
     weight: 30
     range:
       - 121
       - 150
     drawn: false
-    text: Shield (Large)
-    documentId: CYkA9Ax6BN7eiTvf
+    name: Shield (Large)
     img: modules/wfrp4e-core/icons/equipment/weapons/shield-large.png
     _id: uNeX3nbqeA3QK5Uy
     flags: {}

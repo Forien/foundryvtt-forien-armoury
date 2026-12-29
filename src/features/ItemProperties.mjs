@@ -102,6 +102,8 @@ export default class ItemProperties extends ForienBaseModule {
     } = args;
 
     debug("[ItemProperties] onApplyDamage arguments:", args);
+    if (!opposedTest) return;
+
     this.#checkForSlashing(opposedTest, AP, modifiers, actor, extraMessages);
     this.#checkForIncendiary(opposedTest, actor, extraMessages);
     this.#checkForBlinding(opposedTest, actor, extraMessages);

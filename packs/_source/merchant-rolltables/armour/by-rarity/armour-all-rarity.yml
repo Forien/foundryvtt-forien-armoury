@@ -3,41 +3,38 @@ name: Armour All (rarity)
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.R7GDdlzGIyNxLVv3
     weight: 30
     range:
       - 1
       - 30
     drawn: false
-    text: Armour Common
-    documentId: R7GDdlzGIyNxLVv3
+    name: Armour Common
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: z1uVg382BJAvi0YT
     flags: {}
     _key: '!tables.results!sjC8xI4TBt5XRlPi.z1uVg382BJAvi0YT'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.oRK9BbljpQOB4zgt
     weight: 15
     range:
       - 31
       - 45
     drawn: false
-    text: Armour Rare
-    documentId: oRK9BbljpQOB4zgt
+    name: Armour Rare
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: qO0zetPXiH8aVvRm
     flags: {}
     _key: '!tables.results!sjC8xI4TBt5XRlPi.qO0zetPXiH8aVvRm'
-  - type: pack
-    documentCollection: forien-armoury.merchant-rolltables
+  - type: document
+    documentUuid: Compendium.forien-armoury.merchant-rolltables.RollTable.Ss3dpB8pChQEL6rV
     weight: 5
     range:
       - 46
       - 50
     drawn: false
-    text: Armour Scarce
-    documentId: Ss3dpB8pChQEL6rV
+    name: Armour Scarce
     img: systems/wfrp4e/ui/buttons/d10.webp
     _id: at75fV24v5lNLgMQ
     flags: {}

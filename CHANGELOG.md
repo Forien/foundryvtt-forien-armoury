@@ -1,6 +1,51 @@
 # Changelog
 
 
+## v5.X.X
+
+### v5.0.0
+* Verified for v14.369, set minimum compatibility at v14 and WFRP4e 10.0.0
+* Updated scripts of Runes, Fighting Styles and Symptoms to the current Active Effect data
+  * Runes and Fighting Styles on existing Actors and Items need to be replaced with new ones from Compendium
+* Fixed Temporary Runes:
+  * Runes that start as disabled could not be activated
+  * Items were not damaged after the Rune was used. They are now also damaged when duration of the Rune ends
+  * Name of the Item could receive `(damaged)` more than once
+* Fixed Rune of Fire, Rune of Fracture and Master Rune of Balance throwing errors
+* Fixed Rune of Iron and Master Rune of Steel blocking all Damage that did not come from an attack
+* Fixed Master Rune of Flight not being possible to enable again after disabling it
+* Fixed Master Rune of Skalf Blackhammer throwing an error for Weapons without a Damage number
+* Fixed Steelstorm and Evadecraft Fighting Styles
+* Fixed Ironshield Fighting Style not adding Melee (Parry) to Careers that become current later
+* Fixed Vertigo, Scarring, Rashes, Taint, Purblind, Wasting and Dementia Symptoms having no effect
+* Fixed difficulty of Magical Endurance and Taint Tests being ignored
+* Fixed Magical Endurance not being spent when the Endurance Test window was closed
+* Fixed Automated Disease/Injury Progression and Magical Endurance regeneration:
+  * They did not work with negative World Time ([#58](https://github.com/Forien/foundryvtt-forien-armoury/issues/58))
+  * Part of the time was lost when World Time changed by something else than full hours or days
+  * Long time skips used the unit of incubation for duration of the Disease
+* Fixed Magic Scrolls:
+  * Link to cast the Spell was missing from the Scroll's summary, and link to the Spell did not work
+  * Error was thrown after every cast
+  * Prompt to change the name was shown to every User
+* Fixed Grimoires adding Spells that Actor already knows
+* Fixed dragging Spells from Actors to Scrolls and Grimoires
+* Fixed Spells without a Lore being accepted by Scrolls and Grimoires
+* Fixed `Generate Random Scroll`, `Generate Ingredient for Spell` and Cantrip Macros not finding any Spells
+* Fixed `Item Browser` Macro
+  * This change requires re-importing the Macro from Compendium
+* `Check Career` Macros now show a message when a Character was skipped, for example because the Career is completed ([#56](https://github.com/Forien/foundryvtt-forien-armoury/issues/56))
+* Career summary of Characters without explicit ownership is no longer sent as a public message
+* Fixed Item Repair:
+  * Buttons did not work in chat notifications
+  * Items were repaired even if the Character did not have enough money
+* Fixed RollTables losing links to Items from modules that are not active
+* Updated import of Merchant RollTables for Item Piles integration to the current RollTable data
+* Fixed text in the window asking for money of unlinked Tokens
+* Fixed error when Combat was deleted before the Combat Fatigue Test was rolled
+* Added missing English texts
+
+
 ## v4.X.X
 
 ### v4.0.4

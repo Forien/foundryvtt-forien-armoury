@@ -4,41 +4,38 @@ _id: xH15xfRhQlyZRXjY
 img: systems/wfrp4e/ui/buttons/d10.webp
 description: ''
 results:
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.3HO7sk5rX9jQ6vYl
     weight: 15
     range:
       - 1
       - 15
     drawn: false
-    text: Standard Quiver
-    documentId: 3HO7sk5rX9jQ6vYl
+    name: Standard Quiver
     img: icons/containers/ammunition/arrows-quiver-simple-brown.webp
     _id: FkAAM5t3GShH2IRB
     flags: {}
     _key: '!tables.results!xH15xfRhQlyZRXjY.FkAAM5t3GShH2IRB'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.gg1pfuy1Tk8hPoVl
     weight: 20
     range:
       - 16
       - 35
     drawn: false
-    text: Hunter's Quiver
-    documentId: gg1pfuy1Tk8hPoVl
+    name: Hunter's Quiver
     img: icons/containers/ammunition/arrows-quiver-brown-grey.webp
     _id: WlcwEsBhVzqKFoZd
     flags: {}
     _key: '!tables.results!xH15xfRhQlyZRXjY.WlcwEsBhVzqKFoZd'
-  - type: pack
-    documentCollection: forien-armoury.forien-armoury
+  - type: document
+    documentUuid: Compendium.forien-armoury.forien-armoury.Item.ZfHEQs76E08LeAU7
     weight: 5
     range:
       - 36
       - 40
     drawn: false
-    text: Archer's Quiver
-    documentId: ZfHEQs76E08LeAU7
+    name: Archer's Quiver
     img: icons/containers/ammunition/arrows-quiver-black.webp
     _id: BGEIvp9EmlhGgTfQ
     flags: {}
