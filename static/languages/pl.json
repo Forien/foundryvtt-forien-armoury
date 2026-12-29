@@ -1,41 +1,111 @@
-{
+﻿{
   "Forien": {
     "Armoury": {
       "Macros": {
-        "MustControlActor": "Musisz być kontrolować Aktora, dla którego chcesz uruchomić ten skrypt.",
+        "MustControlActor": "Musisz kontrolować Aktora, dla którego chcesz uruchomić ten skrypt.",
+        "AvailableSkills": "Wybierz umiejętność do rzutu z ograniczonymi wynikami",
         "SelectSpell": "Wybierz zaklęcie, dla którego stworzyć składniki",
         "Generate": "Stwórz",
         "Cancel": "Przerwij",
+        "Roll": "Rzuć",
         "IngredientFor": "Magiczny składnik dla ",
-        "AvailableSpells": "Dostępne zaklęcia"
+        "AvailableSpells": "Dostępne zaklęcia",
+        "NotAGM": "Musisz być MG, aby użyć tego makra!",
+        "GenerateScrollLoading": "Ładowanie Zaklęć do wygenerowania Magicznego Zwoju...",
+
+        "Cant": {
+          "UseWomChannelling": "Aby używać Sztuczek, zasady Splatania Magii z WoM muszą być włączone w Ustawieniach!",
+          "NotEnoughSL": "{actor} nie ma wystarczająco splecionych punktów PS dla Tradycji {lore}, aby użyć Sztuczki {macro}! Posiada {SL} z {requiredSL} wymaganych.",
+          "SLCost": "Koszt PS",
+          "LoreOf": "Sztuczka Tradycji {lore}",
+          "ChannelledSlChanged": "Splecione PS zmieniono z {old} na {new}"
+        },
+
+        "Lockpick": {
+          "DialogTitle": "Stwórz Rozszerzony Test Otwierania Zamków",
+          "SLNaN": "PS musi być liczbą!",
+          "DifficultyEmpty": "Trudność nie może być pusta!"
+        },
+
+        "CheckStatus": {
+          "NoActorsFound": "Nie znaleziono aktorów w podanych Folderach",
+
+          "MessageHeader": "Podsumowanie statusu postaci",
+          "Name": "Imię",
+          "Career": "Profesja",
+          "Points": "Punkty",
+          "FortunePointsShort": "PS",
+          "FatePointsShort": "PP",
+          "ResolvePointsShort": "PD",
+          "ResiliencePointsShort": "PB",
+          "Experience": "Doświadczenie",
+          "ExperienceLeft": "Pozostało",
+          "ExperienceTotal": "Razem"
+        },
+
+        "AwardXP": {
+          "DialogTitle": "Przyznaj PD Drużynie",
+          "Amount": "Ilość",
+          "Reason": "Powód",
+          "Award": "Przyznaj",
+
+          "XPNaN": "PD musi być liczbą!",
+          "ReasonEmpty": "Powód nie może być pusty!"
+        }
       },
-      
+
+      "Actors": {
+        "InputMoneyFormula": "Wprowadź formułę rzutu dla losowych pieniędzy (w miedziaczkach)",
+        "ShouldRollTokenTitle": "Losować {name}?",
+        "ShouldRollTokenContent": "Losować Cechy, Umiejętności i Talenty dla {name} w oparciu o rasę {species}?"
+      },
+
+      "CombatFatigue": {
+        "CombatFatigueTest": " - Zmęczenie Bojowe",
+        "CombatFatigueTestFailure": "Zmęczony! Następny Test zostanie wykonany po BW Turach.",
+        "CombatFatigueTestSuccess": "Powstrzymano Zmęczenie! Następny Test zostanie wykonany po BW + PS Turach.",
+        "CombatFatigueToolTip": "Zmęczenie Bojowe - Rundy do Testu Wytrzymałości",
+        "CombatPassOutToollTip": "Zmęczenie Bojowe - Rundy do Utraty Przytomności"
+      },
+
+      "CastingFatigue": {
+        "MagicalEnduranceTest": " - Zmęczenie Rzucaniem Zaklęć",
+        "TestFailure": "{character} otrzymał(a) <b>1 Stan Zmęczenia</b>.",
+        "TestSuccess": "{character} na razie odparto Zmęczenie...",
+        "MagicalEndurance": "Magiczna Wytrzymałość",
+        "Regen": "Regeneracja",
+        "PerHourShort": "/ godz"
+      },
+
       "ItemRepair": {
-        "MustControlActor": "Musisz być właścicieleme Aktora, którego przedmioty naprawiasz.",
-        "Repaired": "Naprawiono przedmiot: {name}. Usunięte punkty uszkodzeń: {repaired}.",
+        "MustControlActor": "Musisz kontrolować Aktora, którego przedmioty naprawiasz.",
+        "Repaired": "Naprawiono przedmiot: {name}. Usunięto {repaired} punktów uszkodzeń.",
         "Free": "Darmowa",
+
+        "NoActorSelected": "Musisz wybrać aktora dla funkcji Naprawy Przedmiotów!",
+        "NoItemsToRepair": "Nie masz uszkodzonych przedmiotów, które możesz naprawić.",
 
         "ArmourPlural": "Pancerze",
         "Weapons": "Bronie",
         "Trappings": "Ekwipunek",
 
-        "WeaponIsMangled": "Broń jest niesamowicie zniszczona i nie nadaje się do naprawy. Od tej chwili jest traktowana jako <em>Broń Improwizowana</em>",
-        "ItemIsMangled": "Przedmiot jest niesamowicie zniszczony i nie nadaje się do naprawy.",
+        "WeaponIsMangled": "Broń jest niesamowicie zniszczona i nie nadaje się do naprawy. Od tej chwili jest traktowana jako <em>Broń Improwizowana</em> i nie może być normalnie naprawiona.",
+        "ItemIsMangled": "Ten przedmiot jest niesamowicie zniszczony i nie może być normalnie naprawiony.",
 
-        "ArmourReceivedDamageTotal": "Przedmiot: {name} otrzymał punkty uszkodzeń w liczbie: <strong>{damage}</strong> na wszystkich swoich lokacjach.",
-        "ItemReceivedDamageOutOfMax": "Przedmiot: {name} otrzymał punkty uszkodzeń w liczbie: <strong>{damage}</strong> z maksymalnej wytrzymałości w liczbie: <strong>{maxDamage}</strong>.",
-        "RepairingWillCostPerDamageAndTotal": "Naprawa przedmiotu będzie kosztować {perDamage} za punkt uszkodzeń, łącznie: <strong>{total}</strong>.",
-        "DamageReceived": "Punkty Uszkodzeń",
+        "ArmourReceivedDamageTotal": "{name} otrzymał <strong>{damage} punktów uszkodzeń</strong> na wszystkich swoich lokacjach.",
+        "ItemReceivedDamageOutOfMax": "{name} otrzymał <strong>{damage} punktów uszkodzeń</strong> z maksymalnych <strong>{maxDamage}</strong>, które może wytrzymać.",
+        "RepairingWillCostPerDamageAndTotal": "Naprawa tego przedmiotu będzie kosztować {perDamage} za punkt uszkodzeń, łącznie <strong>{total}</strong>.",
+        "DamageReceived": "Otrzymane uszkodzenia",
 
-        "Repair1Damage": "Napraw 1 Punkt Uszkodzeń",
-        "RepairAllDamage": "Napraw Wszystkie Punkty Uszkodzeń",
+        "Repair1Damage": "Napraw 1 uszkodzenie",
+        "RepairAllDamage": "Napraw wszystkie uszkodzenia",
 
         "Button": {
           "PayAndRepair": "Zapłać i Napraw",
           "Repair": "Napraw",
-          "RepairAll": "Napraw Całość",
-          "DamageSingular": "Punkt Uszkodzeń",
-          "AllDamage": "Wszystkie Punkty Uszkodzeń"
+          "RepairAll": "Napraw Wszystko",
+          "DamageSingular": "Uszkodzenie",
+          "AllDamage": "Wszystkie Uszkodzenia"
         }
       },
 
@@ -45,23 +115,23 @@
           "Temporary": "tymczasowa"
         },
 
-        "RemovedEffectTemporaryRuneDisabled": "Usunięto efekt \"{effectName}\" z Aktora \"{actorName}\" oraz Przedmiotu \"${itemName}\". To była tymczasowa Runa, która wygasła. {itemDamaged}",
+        "RemovedEffectTemporaryRuneDisabled": "Usunięto efekt '{effectName}' z Aktora '{actorName}' oraz Przedmiotu '{itemName}'. To była tymczasowa Runa, która wygasła.",
         "Weapon": "Broń",
         "Item": "Przedmiot",
-        "Received1Damage": "Otrzymano 1 Punkt Uszkodzeń",
-        "AndGotUnequipped": "oraz konieczne było jego schowanie do ekwipunku.",
-        "ItsNowImprovisedWeapon": "Od teraz traktowane jest jako Broń Improwizowana",
-        "ItemGotDamaged": "Przedmiot otrzymał Punkt Uszkodzeń",
+        "Received1Damage": "otrzymano 1 Punkt Uszkodzeń",
+        "AndGotUnequipped": "i został schowany przez to do ekwipunku",
+        "ItsNowImprovisedWeapon": "jest teraz traktowany jako Broń Improwizowana",
+        "ItemGotDamaged": "Przedmiot otrzymał Uszkodzenie",
 
-        "ArmourCouldNotBeDamagedMore": "Pancerz nie może przyjąć więcej Punktów Uszkodzeń.",
-        "ArmourReceived1DamageOnLocation": "Pancerz otrzymał 1 Punkt Uszkodzeń na lokacji: {locationName}",
+        "ArmourCouldNotBeDamagedMore": "Pancerz nie mógł otrzymać więcej uszkodzeń",
+        "ArmourReceived1DamageOnLocation": "Pancerz otrzymał 1 Punkt Uszkodzeń na lokacji {locationName}",
 
         "ItemDamagedInName": "uszkodzony",
 
         "EffectOf": "Efekt",
 
-        "MustSelectATarget": "Musisz wybrać cel dla: {rune}.",
-        "TargetNotInRange": "Wybrany cel nie jest w zasięgu: {rune}. cel musi być w odległości {range} metrów",
+        "MustSelectATarget": "Musisz wybrać cel dla {rune}.",
+        "TargetNotInRange": "Wybrany cel nie jest w zasięgu dla {rune}. Musi być w odległości {range} metrów.",
 
 
         "RuneOfCleaving": {
@@ -70,7 +140,7 @@
         },
         "RuneOfFate": {
           "name": "Runa Przeznaczenia",
-          "effect": "zignorowano wszystkie nadchodzące obrażenia, bo żywotność spadłaby do 0."
+          "effect": "zignorowano wszystkie nadchodzące Obrażenia, bo Żywotność spadłaby do 0."
         },
         "RuneOfFire": {
           "name": "Runa Ognia",
@@ -78,67 +148,67 @@
         },
         "RuneOfFury": {
           "name": "Runa Furii",
-          "effect": "Możesz wydać Przewagę lub niewykorzystany Ruch do wykonania dodatkowego Ataku."
+          "effect": "możesz wydać Przewagę lub niewykorzystany Ruch, aby wykonać dodatkowy atak."
         },
         "RuneOfGrudges": {
           "name": "Runa Uraz",
-          "effect": "Podczas <em>pierwszej Rundy Starcia</em>, wybierz jednego przeciwnika jako Cel tej Runy. Do końca Starcia <strong>możesz jednorazowo przerzucać wszystkie testy wymierzone w ten Cel</strong>.",
-          "description": "Postać dzierżąca broń z wygrawerowaną Runą Uraz może podczas <em>pierwszej Rundy Starcia</em> wybrać jednego przeciwnika jako Cel tej Runy. Do końca Starcia <strong>możesz jednorazowo przerzucać wszystkie testy ataku zainicjowane tą bronią i wymierzone w wybrany Cel</strong>."
+          "effect": "Podczas <em>pierwszej Rundy Starcia</em>, wyznacz wroga jako Cel tej Runy. Do końca Starcia <strong>możesz przerzucać wszystkie nieudane ataki przeciwko Celowi</strong>.",
+         "description": "Postać dzierżąca broń z wygrawerowaną Runą Uraz może podczas <em>pierwszej Rundy Starcia</em> wyznaczyć wroga jako Cel tej Runy. Do końca Starcia <strong>możesz przerzucać wszystkie nieudane ataki przeciwko Celowi</strong>."
         },
         "RuneOfTheFurnace": {
           "name": "Runa Paleniska",
-          "effect": "Igonrujesz Stany @Condition[Podpalenie]{Podpalenia}."
+          "effect": "zignorowano Stan Podpalenia."
         },
         "RuneOfLuck": {
           "name": "Runa Szczęścia",
-          "effect": "Kiedy przedmiot jest w użyciu, otrzymujesz 1 poziom Talentu Szczęście."
+          "effect": "Gdy ten Przedmiot jest wyposażony, otrzymujesz 1 poziom Talentu {luck}."
         },
         "RuneOfLuckTemporary": {
           "name": "Runa Szczęścia (Tymczasowa)",
-          "effect": "Możesz aktywować tę Runę jako alternatywę dla wydania Punktu Szczęścia.",
-          "effectActivated": "Runa została aktywowana i możesz ją wykorzystać tak jakbyś używał Punktu Szczęścia.",
-          "checkPrompt": "Szczegóły znajdziesz tu: {journal} ."
+          "effect": "Możesz aktywować tę Runę jako alternatywę lub odpowiednik użycia punktu Szczęścia.",
+          "effectActivated": "Runa została aktywowana, otrzymujesz jeden z efektów punktu Szczęścia.",
+          "checkPrompt": "Sprawdź {journal} po szczegóły."
         },
         "RuneOfIron": {
           "name": "Runa Żelaza",
-          "effect": "Zmniejsza wszystkie otrzymane obrażenia o 1, nawet te, które ignorują pancerz."
+          "effect": "Zmniejsza wszystkie otrzymane Obrażenia o 1, nawet jeśli ignorują PP."
         },
         "RuneOfMight": {
           "name": "Runa Potęgi",
-          "effect": "Bonus Siły ulega podwojeniu podczas testów przeciwko wrogom o Bonusie Wytrzymałości 5 lub więcej."
+          "effect": "BS podwojone przeciwko wrogom z BW równą lub wyższą niż 5."
         },
         "RuneOfResistance": {
           "name": "Runa Odporności",
-          "effect": "Za każdym razem, gdy masz otrzymać obrażenia ingorujące Pancerz i Wytrzymałość, możesz wykonać Test Wytrzymałości z modyfikatorem -5 za każdy punkt obrażeń. W przypadku udanego testu, nie otrzymujesz żadnych obrażeń."
+          "effect": "Jeśli masz otrzymać obrażenia z ataku lub efektu, który ignoruje PP i BW, możesz wykonać Test Wytrzymałości z modyfikatorem -5 za każdą Ranę, którą masz otrzym. Jeśli się powiedzie, nie otrzymujesz Ran."
         },
         "RuneOfSpeed": {
           "name": "Runa Szybkości",
-          "effect": "Postać dzierżąca broń z wygrawerowaną Runą Szybkości dodaje +1d10 do swojej inicjatywy podczas Starcia."
+          "effect": "Postać dzierżąca broń z wygrawerowaną Runą Szybkości dodaje +1k10 do swojego Wyniku Inicjatywy podczas Starcia."
         },
         "RuneOfSpellbreaking": {
           "name": "Runa Rozproszenia",
-          "effect": "Użyj w celu natychmiastowego zakończenia aktywnego zaklęcia w zasięgu 12 metrów. Dodatkowo, jeśli jesteś Kowalem Run, możesz zamiast tego użyć Runy aby rozproszyć dowolne rzucane właśnie zaklęcie z modyfikatorem +20. Użycie tej Runy wymaga Akcji."
+          "effect": "Użyj, aby natychmiast zakończyć dowolne trwałe zaklęcie w odległości 12 metrów. Dodatkowo, jeśli jesteś Kowalem Run, możesz zamiast tego spróbować Rozproszyć dowolne nadchodzące zaklęcie i otrzymujesz modyfikator +20 do tej próby. Aktywacja tej runy wymaga Akcji."
         },
         "RuneOfSpelleating": {
           "name": "Runa Pochłaniania Magii",
-          "effect": "Użyj w celu natychmiastowego zakończenia aktywnego zaklęcia w zasięgu 12 metrów. Dodatkowo, jeśli jesteś Kowalem Run, możesz zamiast tego użyć Runy aby rozproszyć dowolne rzucane właśnie zaklęcie z modyfikatorem +20. Jeśli ci się powiedzie, mag, który rzucił zaklęcie nie może go użyć przez następne 24 godziny. Użycie tej Runy wymaga Akcji."
+          "effect": "Użyj, aby natychmiast zakończyć dowolne trwałe zaklęcie w odległości 12 metrów. Dodatkowo, jeśli jesteś Kowalem Run, możesz zamiast tego spróbować Rozproszyć dowolne nadchodzące zaklęcie i otrzymujesz modyfikator +20 do tej próby. Jeśli ci się powiedzie, przeciwny czarodziej nie może użyć tego zaklęcia ponownie w ciągu następnych 24 godzin. Aktywacja tej runy wymaga Akcji."
         },
 
         "MasterRuneOfBreaking": {
           "name": "Mistrzowska Runa Zniszczenia",
-          "effect": "Możesz wykonać Przeciwstawny Test Siły. Jeśli wygrasz, broń twojego przeciwnika ulega zniszczeniu."
+          "effect": "możesz wykonać Przeciwstawny Test Siły przeciwko swojemu przeciwnikowi. Jeśli wygrasz, broń twojego przeciwnika się łamie."
         },
         "MasterRuneOfDismay": {
           "name": "Mistrzowska Runa Przerażenia",
-          "effect": "Wszyscy przeciwnicy w zasięgu 48 metrów muszą wykonać Test Siły Woli albo otrzymują stan @Condition[Oszołomienie]. Użycie tej Runy wymaga Akcji i może być użyta tylko raz podczas Starciar."
+          "effect": "Wszyscy wrogowie w odległości 24 metrów od użytkownika muszą wykonać Test Siły Woli lub otrzymują stan @Condition[Oszołomienie]{Oszołomienia}. Aktywacja wymaga Akcji, może być użyta tylko raz na Starcie."
         },
         "MasterRuneOfSpite": {
           "name": "Mistrzowska Runa Zjadliwości",
-          "effect": "Zmniejsza wszystkie otrzymane obrażenia o 2, nawet te, które ignorują pancerz."
+          "effect": "Zmniejsza wszystkie otrzymane Obrażenia o 2, nawet jeśli ignorują PP."
         },
         "MasterRuneOfSteel": {
           "name": "Mistrzowska Runa Stali",
-          "effect": "Niemagiczne bronie otrzymują cechę Tępa podczas ataku wymierzonego w noszącego ten Pancerz."
+          "effect": "Niemagiczne bronie otrzymują wadę Tępa podczas uderzania noszącego ten Pancerz."
         }
       },
 
@@ -147,48 +217,285 @@
 
         "Tutor": {
           "Name": "Opiekun",
-          "Effect": "podniesiono PP o różnicę rozmiarów podczas ataku przez większego przeciwnika ({num})."
+          "Effect": "zwiększono PP gdy został trafiony przez większego wroga o wartość proporcjonalną do różnicy w rozmiarze ({num})."
         }
       },
 
       "Arrows": {
-        "applySlashing.Enable": "Włącz cechę Tnący",
-        "applySlashing.EnableHint": "Włącz cechę Tnący, która będzie zadawać 1 Stan Krwawienia, w przypadku gdy broń trafia w miejsce niechronione przez conajmniej 2 PP",
+        "applySlashing.Enable": "Włącz zasady dla cechy Siekący",
+        "applySlashing.EnableHint": "Jeśli włączone, udane trafienia bronią Siekącą w miejsce chronione przez nie więcej niż 1 PP automatycznie dodadzą stan Krwawienia",
 
-        "SlashingApplied": "Lokacja {hitLocation} nie jest chroniona conajmniej 2 PP. Nałożono Stan Krwawienie. <br>{bleedAmtOld} -&gt; {bleedAmt}",
-        "ChatArrowsRecovered": "{name} odnalazł(a) <strong>{qty}</strong> sztuk „{ammoName}” zdatnych do ponownego wykorzystania.",
-
+        "SlashingApplied": "Lokacja trafienia {hitLocation} jest chroniona przez nie więcej niż 1 PP, nakładanie stanu Krwawienia. <br>{bleedAmtOld} -&gt; {bleedAmt}",
+        "ChatArrowsRecovered": "{name} znalazł(a) i odzyskał(a) <strong>{qty}</strong> {ammoName}, które mogą być ponownie użyte.",
 
         "recovered": "Odzyskano {type}",
-        "recoveredFuture": "Odzyskasz {type} po zakończeniu Starcia",
+        "recoveredFuture": "{type} zostanie odzyskany po zakończeniu starcia",
         "Arrow": "Strzałę",
         "Bolt": "Bełt",
         "Bullet": "Pocisk",
 
-        "Properties.Slashing.Label": "Tnący",
-        "Properties.Recoverable.Label": "Odzyskiwalny",
-        "Properties.Unrecoverable.Label": "Nieodzyskiwalny",
-        "Properties.Sturdy.Label": "Solidny",
-        "Properties.Frail.Label": "Kruchy",
-        "Properties.HardToFind.Label": "Trudny do odnalezienia",
+        "Properties": {
+          "Blinding": {
+            "Label": "Oślepiający",
+            "Description": "Jeśli trafienie bronią jest udane i jednostkowa kość rzutu ({die}) wynosi mniej lub równo wartości cechy Oślepiający ({rating}), to przeciwnik otrzymuje {rating} stanów @Condition[Oślepienie]{Oślepienia}.",
+            "Message": "Użyto broni Oślepiającej! <strong>Otrzymano {rating} stanów Oślepienia.</strong>"
+          },
+          "Incendiary": {
+            "Label": "Zapalający",
+            "Description": "Jeśli trafienie bronią jest udane i jednostkowa kość rzutu ({die}) wynosi mniej lub równo wartości cechy Zapalający ({rating}), to przeciwnik otrzymuje stan @Condition[Podpalenie]{Podpalenia}.",
+            "Message": "Użyto broni Zapalającej i jednostkowa kość ({die}) wypadła mniej lub równo {rating}! <strong>Otrzymano stan Podpalenia.</strong>"
+          },
+          "Slashing": {
+            "Label": "Siekący",
+            "Description": "Broń z cechą Siekący będzie zadawać 1 Stan Krwawienia, w przypadku gdy trafia w miejsce chronione przez nie więcej niż wartość Siekania ({rating}) PP.",
+            "Message": "Lokacja {location} jest chroniona przez tylko {ap} Punktów Pancerza, za mało aby chronić przed Siekącym {rating}. <strong>Otrzymano stan Krwawienia.</strong>"
+          },
+          "Poisonous": {
+            "Label": "Trujący",
+            "Description": "Jeśli PS dla testu broni jest większy lub równy wartości cechy Trujący ({rating}), przeciwnik otrzymuje stan @Condition[Zatrucie]{Zatrucia}.",
+            "Message": "Test Broni Atakującego osiągnął {sl} PS, co jest większe lub równe wartości Trującego ({rating}). <strong>Otrzymano stan Zatrucia.</strong>"
+          },
+          "Recoverable": {
+            "Label": "Odzyskiwalny",
+            "Description": "Pocisk może być odzyskany nawet jeśli jego grupa amunicji normalnie nie może być odzyskiwana. <br/><em>(wymaga włączenia funkcji w ustawieniach)</em>"
+          },
+          "Unrecoverable": {
+            "Label": "Nieodzyskiwalny",
+            "Description": "Pocisk zawsze ulega zniszczeniu i nigdy nie może być odzyskany."
+          },
+          "Sturdy": {
+            "Label": "Solidny",
+            "Description": "Pocisk jest wytrzymały i łatwiej go odzyskać.<br/><b>Zasady procentowe</b>: rzuca podwójnie, wybiera niższy<br/><b>Zasady Sukcesu/Porażki</b>: neguje warunki Sukcesu/Porażki<br/><b>Inne zasady:</b> jeśli nie odzyskano, rzuć na Procentowe.<br/><em>(wymaga włączenia funkcji w ustawieniach)</em>"
+          },
+          "Frail": {
+            "Label": "Kruchy",
+            "Description": "Pocisk jest bardzo kruchy i łatwo się łamie, przez co trudniej go odzyskać.<br/><b>Zasady procentowe</b>: rzuca podwójnie, wybiera wyższy<br/><b>Inne zasady:</b> jeśli nie odzyskano, rzuć na Procentowe<br/><em>(wymaga włączenia funkcji w ustawieniach)</em>"
+          },
+          "HardToFind": {
+            "Label": "Trudny do odnalezienia",
+            "Description": "Pocisk jest bardzo trudny do znalezienia nawet w sprzyjających warunkach. Jeśli miał zostać odzyskany, rzuć ponownie na jego odzyskanie z modyfikatorem –10."
+          }
+        }
+      },
 
-        "Properties.Slashing.Description": "Broń z cechą Tnący będzie zadawać 1 Stan Krwawienia, w przypadku gdy trafia w miejsce niechronione przez conajmniej 2 PP.",
-        "Properties.Recoverable.Description": "Amunicja może być odzyskana nawet wtedy, jeśli normalnie zasady nie pozwalają na odzyskiwanie tego typu amunicji. <br/><em>(wymaga włączenia funkcji w ustawieniach)</em>",
-        "Properties.Unrecoverable.Description": "Amunicja zawsze się niszczy po wystrzeleniu i nie może być nigdy odzyskana.",
-        "Properties.Sturdy.Description": "Pocisk jest wytrzymały, więc łatwiej go odzyskać.<br/><b>Szansa</b>: rzuć dwa razy, wybierz niższy<br/><b>Zasady Sukcesu/Porażni</b>: neguje warunki Sukcesu/Porażki<br/><b>Inne zasady:</b> jeśli nie odzyskano, rzuć na Szansę.<br/><em>(wymaga włączenia funkcji w ustawieniach)</em>",
-        "Properties.Frail.Description": "Pocisk jest słaby i łatwo się psuje, przez co trudniej go odzyskać.<br/><b>Szansa</b>: rzuć dwa razy, wybierz wyższy<br/><b>Inne zasady:</b> jeśli odzyskano, rzuć na Szansę<br/><em>(wymaga włączenia funkcji w ustawieniach)</em>",
-        "Properties.HardToFind.Description": "Pocisk jest bardzo trudny do znalezienia nawet w sprzyjających warunkach. Jeśli miał zostać odzyskany, rzuć ponownie na jego odzyskanie zmodyfikatorem –10."
+      "Grimoires": {
+        "Grimoires": "Grimuary",
+        "Grimoire": "Grimuar",
+        "Spells": "Zaklęcia",
+        "DropHere": "Upuść tutaj Zaklęcia, aby dodać je do Grimuara",
+        "RemoveSpells": "Usuń wszystkie Zaklęcia z Grimuara",
+        "GenerateDescription": "Wygeneruj opis Grimuara",
+        "WrittenIn": "napisany w {language}",
+        "ReadWriteTalent": "Czytanie/Pisanie",
+        "ArcaneMagicTalent": "Magia Tajemna ({lore})",
+        "GrimoireSummary": "Ten Grimuar {written} zawiera {list}.",
+        "LoreSummary": "{num} zaklęć z <strong>{lore}</strong>",
+        "And": "i"
+      },
+
+      "Skills": {
+        "Runecraft": "Rzemiosło Runiczne"
+      },
+
+      "CheckCareer": {
+        "CurrentCareer": "Twoja obecna profesja to <strong>{currentCareer}</strong>.",
+        "CurrentCareerLevel": "Jest to profesja <strong>Poziomu {careerLevel}</strong>, więc wymagana liczba awansów to <strong>{requiredAdvances}</strong>.",
+        "CheckBelow": "Sprawdź poniżej, czy kupiłeś wystarczającą liczbę awansów, aby ukończyć swoją profesję!",
+        "Characteristics": "Cechy",
+        "YouHaveCharacteristics": "Masz <strong>{done} z {total}</strong> wymaganych cech.",
+        "YouHaveEnoughAdvances": "Masz <em>wystarczająco</em> awansów, aby ukończyć swoją profesję!",
+        "Skills": "Umiejętności",
+        "YouHaveSkills": "Masz <strong>{done} z 8</strong> wymaganych umiejętności.",
+        "Potential": {
+          "PreLink":"Masz również",
+          "InLink": "{count} innych",
+          "InLinkTypeSkills": "umiejętności",
+          "InLinkTypeTalents": "talentów",
+          "PostLink": "które potencjalnie mogą być częścią twojej profesji."
+        },
+        "Talents": "Talenty",
+        "YouHaveTalents": "Kupiłeś <strong>{done}</strong> talentów profesji.",
+        "ConclusionCannot": "Nie możesz jeszcze ukończyć swojej profesji.",
+        "ConclusionCan": "Gratulacje! Możesz ukończyć swoją obecną profesję!",
+        "ConclusionPotential": "Masz 'potencjalne' umiejętności i/lub talenty, porozmawiaj ze swoim MG. One mogą liczyć się do twojej profesji!",
+        "HasSpareExp": "Masz {exp} wolnego doświadczenia, które możesz wydać!"
+      },
+
+      "Effects": {
+        "SelectTalent": "Wybierz Talent do dodania",
+        "AddTalent": "Dodaj Talent",
+        "NotEnoughAdvances": "Nie masz wystarczającej liczby awansów, aby uruchomić efekt '{effect}'! Masz {advances}, ale efekt wymaga {required}.",
+        "NotEnoughAdvantage": "Nie masz wystarczającej Przewagi, aby wydać na akcję {name}. Masz {have}, a potrzebujesz {need}.",
+
+        "Steelstorm": {
+          "Assault": {
+            "Name": "Szturm",
+            "Description": "{character} wydaje 2 Przewagi, aby wykonać Akcję Dodatkową z dowolną wartością Inicjatywy"
+          },
+          "AllIn": {
+            "Name": "Na całość",
+            "Effect": "Możesz przerzucić wszystkie nieudane testy.",
+            "Description": "Jeśli zostaniesz trafiony, otrzymujesz podwójne obrażenia i tracisz całą Przewagę."
+          }
+        },
+
+        "Ironshield": {
+          "Bracing": {
+            "Name": "Przygotowanie",
+            "Effect": "Przygotowany przeciwko nadchodzącym atakom, otrzymujesz +1 PP za każdy punkt Przewagi. Możesz się poruszać tylko z prędkością Spaceru i nie możesz wykonywać Akcji.",
+            "Reminder": "{character} jest <b>Przygotowany</b> przeciwko nadchodzącym atakom i może poruszać się tylko z prędkością Spaceru i nie może wykonywać Akcji."
+          },
+          "Riposte": {
+            "Name": "Riposta",
+            "Effect": "Możesz wydać Przewagę i wykonać Atak Okazyjny przeciwko atakującemu.",
+            "Description": "{character} wydał(a) Przewagę aby Ripostować!"
+          }
+        },
+
+        "Evadecraft": {
+          "Disengage": {
+            "Name": "Wycofanie",
+            "Description": "{character} może, raz na Starcie, bezpiecznie się Wycofać bez wydawania Przewagi."
+          },
+          "LuckyEvadecraft": {
+            "Name": "Szczęśliwe Uniki",
+            "Description": "Atakujący zdobył trafienie krytyczne! {character} może wydać Punkt Szczęścia, aby zmusić Atakującego do ponownego rzutu na atak."
+          },
+          "ShrewdTrickery": {
+            "Name": "Podstępna Sztuczka",
+            "Description": "{character} może wykonać zdolność <b>Sztuczka</b> z modyfikatorem +10. Wygranie o 4 SW lub więcej przyzna 2 Przewagi zamiast 1."
+          },
+          "Mastery": {
+            "Name": "Mistrzostwo",
+            "Effect": "Otrzymujesz +1 SW do wszystkich Testów Obrony.",
+            "Description": "{character} otrzymuje +1 SW do wszystkich Testów Obrony."
+          }
+        }
+      },
+
+      "WorldTimeObserver": {
+        "NotAFunction": "Przekazany argument `callable` nie jest Funkcją",
+        "NotAnInteger": "Przekazany argument `{arg}` nie jest Liczbą Całkowitą lub ma nieprawidłową wartość",
+        "NotAnObject": "Przekazany argument `args` nie jest Obiektem",
+        "LoopError": "Jakimś cudem, niemożliwe się wydarzyło. Pętla generowania ID osiągnęła górny limit prób. Sprawdź konsolę (F12) po szczegóły.",
+        "CallbackError": "Wystąpił błąd podczas wykonywania Callbacku. Sprawdź konsolę (F12) po szczegóły."
+      },
+
+      "Scrolls": {
+        "MagicScroll": "Magiczny Zwój",
+        "MagicScrolls": "Magiczne Zwoje",
+        "Scroll": "Zwój",
+        "Scrolls": "Zwoje",
+        "LoreOf": "Tradycja {lore}",
+        "ScrollOf": "Zwój {spell}",
+        "CastFromScroll": "Rzuć {spell} ze zwoju",
+        "ScrollTest": "Test Czytania Zwoju",
+        "DropHere": "Upuść tutaj Zaklęcie, aby je dołączyć",
+
+        "NewScrollDefaultName": "Pusty Magiczny Zwój",
+
+        "MacroCantFind": "Nie można znaleźć Zaklęcia z Tradycji '{lore}' i maksymalnym PS {maxCN}.",
+
+        "ChangeScrollNameTitle": "Zaktualizować nazwę Zwoju?",
+        "ChangeScrollNameContent": "Zaktualizować nazwę Zwoju na '{name}'?",
+        "ChangeScrollDescription": "To również zastąpi Opis Zwoju!",
+
+        "ActorCanNotUse": "{actor} nie może użyć '{scroll}'. Albo nie ma już zwojów, albo Aktor nie zna 'Język ({language})'.",
+        "ItemNotFound": "Coś poszło nie tak. Upuszczony Przedmiot nie został znaleziony!",
+        "MustHaveSource": "Zaklęcie musi mieć źródło w Świecie lub Kompendium, aby stworzyć Zwój!",
+        "NotASpell": "Tylko Zaklęcia mogą być zapisane na Zwoju!",
+        "MustHaveLore": "Tylko Zaklęcia z Tradycją mogą być zapisane na Zwoju!"
+      },
+
+      "Symptoms": {
+        "Vertigo": {
+          "Name": "Zawroty głowy",
+          "Description": "Masz problemy z utrzymaniem równowagi i odczuwasz wrażenie wirowania. Wszystkie <b>Testy Broni</b>, a także Testy oparte na <b>Zwinności</b>, <b>Zręczności</b> lub <b>Inteligencji</b> otrzymują karę <b>-2 SW</b> podczas zawrotów głowy.",
+          "Treatment": "Nie ma dostępnego leczenia Zawrotów głowy, ten objaw kończy się, gdy zakończy się jego przyczyna."
+        },
+        "Scarring": {
+          "Name": "Bliznowacenie",
+          "Description": "Zostałeś okropnie zeszpecony przez swoją próbę i Twój wygląd niepokoi lub budzi odrazę u innych. W rezultacie otrzymujesz karę <b>-10</b> do wszystkich <b>Testów Ogłady</b>.",
+          "Treatment": "Bliznowacenie jest zazwyczaj trwałe, z wyjątkiem specjalnej magii."
+        },
+        "Rashes": {
+          "Name": "Wysypki",
+          "Description": "Masz liczne czerwone, swędzące wysypki. W rezultacie Twój wygląd jest lekko zniekształcony i tracisz część swojej zręczności podczas drapania i wiercenia się. Otrzymujesz modyfikator <b>-5</b> do swoich Cech <b>Zręczność</b> i <b>Ogłada</b>.",
+          "Treatment": "W zależności od choroby, niektóre zioła i mieszanki alchemiczne mogą złagodzić wysypki. Oczywiście dostępnych jest również wiele fałszywych lekarstw, które nic nie robią, a zakupione leczenie ma 10% szans na bycie szarlatanerią. Leczenia kosztują od 10 miedziaczków wzwyż, w zależności od statusu kupującego i reputacji sprzedawcy. Każdy z <b>Profesja (Aptekarz)</b> lub <b>Profesja (Alchemik)</b> z dostępem do odpowiednich składników (kosztujących 5 miedziaczków) może stworzyć wystarczającą maść, która, stosowana codziennie, może złagodzić objawy na tydzień."
+        },
+        "Taint": {
+          "Name": "Skażenie",
+          "Description": "Ta choroba jest skażona mocami Chaosu i wpływa na samą duszę cierpiącej ofiary. Jeśli ofiara nie zda <b>Wymagającego (+0) Testu Wytrzymałości</b>, cierpi 1 punkt @UUID[JournalEntry.NS3YGlJQxwTggjRX.JournalEntryPage.115GzWrmkD4viyy5]{Zepsucia}.",
+          "Treatment": "Nie ma leczenia na Skażenie.",
+          "Failure": "{character} otrzymuje 1 punkt Zepsucia"
+        },
+        "Purblind": {
+          "Name": "Częściowa ślepota",
+          "Description": "Twoje oczy zostały dotknięte, powodując, że puchną i sączą się ropą, krwią lub innymi płynami. Jesteś oślepiony w stopniu opartym na tym, jak poważne to jest. Otrzymujesz karę <b>-10</b> do wszystkich atrybutów i testów umiejętności opartych na wzroku, w tym ataków. Ta kara wzrasta do <b>-20</b> dla Umiarkowanego i <b>-30</b> dla Poważnego poziomu dolegliwości.",
+          "Treatment": "Ten objaw trwa, dopóki nie zostanie rozwiązane jego źródło. Zimne okłady z mieszanką ziół leczniczych mogą być stosowane na oczy, aby pomóc złagodzić część ciśnienia, ale nie pomoże to w utracie wzroku."
+        },
+        "Wasting": {
+          "Name": "Wychudzenie",
+          "Description": "Ta choroba zaatakowała i zanikiła Twoje mięśnie i więzadła. W miarę postępu choroby stopniowo wychudzasz się i otrzymujesz karę <b>-10</b> do swoich Cech <b>Siła</b>, <b>Zwinność</b>, <b>Wytrzymałość</b> i <b>Zręczność</b>, a także do wszystkich <b>Testów Broni</b>. Ta kara wzrasta do <b>-20</b> dla Umiarkowanego i <b>-30</b> dla Poważnego. Każda ofiara, której <b>Wytrzymałość</b> zostanie zredukowana do 0, ostatecznie umiera z powodu choroby, gdy przebiega swój kurs.",
+          "Treatment": "Wychudzenie może być wyleczone tylko poprzez zajęcie się podstawową chorobą. Podmiot, który jest pod opieką i dobrze odżywiony powyżej swojego normalnego spożycia (Wymagający wydatek statusu <b>2 Poziomów Pozycji</b> wyższy niż Twoja profesja) może wykonywać cotygodniowy <b>Trudny (-10) Test Wytrzymałości</b>, aby tymczasowo zmniejszyć efekt o <b>10</b> na tydzień."
+        },
+        "Dementia": {
+          "Name": "Demencja",
+          "Description": "Choroba wpłynęła na Twoje zdolności poznawcze. Twoja zdolność do jasnego myślenia, rozumowania lub zapamiętywania jest negatywnie dotknięta i otrzymujesz karę <b>-20</b> do swojej <b>Inteligencji</b> i <b>-15</b> do swojej <b>Inicjatywy</b>.",
+          "Treatment": "Nie ma znanego leczenia na Demencję i trwa przez czas trwania choroby wpływającej na Twoją zdolność myślenia."
+        }
       },
 
       "Settings": {
+        "MenuName": "Ustawienia Zbrojowni",
+        "MenuLabel": "Ustawienia",
+        "MenuHint": "Otwórz dedykowane okno, które pokaże wszystkie ustawienia podzielone na intuicyjne zakładki",
+
+        "Tabs": {
+          "Main": "Różne",
+          "Actor": "Aktorzy",
+          "ArrowReclamation": "Odzyskiwanie Amunicji",
+          "CombatFatigue": "Zmęczenie Bojowe",
+          "CastingFatigue": "Zmęczenie Rzucaniem Zaklęć",
+          "Scrolls": "Zwoje",
+          "Grimoires": "Grimuary",
+          "Integrations": "Integracje"
+        },
+
+        "Actor": {
+          "Enable":  "Losować Tokeny przy tworzeniu?",
+          "EnableHint": "Gdy włączone, moduł będzie losować Cechy Tokena, a także umiejętności i talenty rasy. <br/><b>Działa tylko z niepowiązanymi Tokenami.</b>",
+          "Mode":  "Tryb Rzutu",
+          "ModeHint": "Wybierz, czy losowanie powinno następować zawsze, czy MG powinien być pytany za każdym razem dla każdego Tokena",
+          "RollMoney":  "Losuj pieniądze Tokena",
+          "RollMoneyHint": "Gdy włączone, moduł będzie losować początkowe pieniądze Tokena. Przydatne przy używaniu modułów takich jak <a href='https://foundryvtt.com/packages/item-piles' target='_blank'><b>Item Piles</b></a>.",
+          "DefaultMoney":  "Domyślna Formuła Pieniędzy",
+          "DefaultMoneyHint":  "Ustaw domyślną formułę pieniędzy dla każdej rasy. Musi być prawidłową formułą rzutu. Wynik jest traktowany jako miedzaczki. <br/>Przykład: 2d10 da 2-20 miedzaczków.",
+          "Always": "Zawsze",
+          "Never": "Nigdy",
+          "Ask": "Pytaj za każdym razem"
+        },
+
         "Runes": {
           "Enable": "Uszkodzenia Przedmiotów od Run",
-          "EnableHint": "Zaznacz, aby Przedmiot otrzymywał Punkt Uszkodzeń gdy Tymczasowa Runa zostaje zużyta."
+          "EnableHint": "Jeśli włączone, Przedmioty otrzymają Punkt Uszkodzeń, gdy Tymczasowa Runa wyryta na nich zostanie wyłączona/użyta."
+        },
+
+        "Diseases": {
+          "AutoProgress": "Automatyczne Postępy Chorób",
+          "AutoProgressHint": "Jeśli włączone, Choroby będą automatycznie postępować zgodnie z ich czasem inkubacji i trwania.",
+          "AutoProgressNoWorldTime": "WorldTime nie został ustawiony. Proszę aktywować i skonfigurować moduł śledzenia czasu (na przykład Simple Calendar) przed włączeniem Automatycznych Postępów Chorób."
+        },
+
+        "Injuries": {
+          "AutoProgress": "Automatyczne Postępy Urazów",
+          "AutoProgressHint": "Jeśli włączone, Urazy będą automatycznie postępować zgodnie z ich czasem leczenia.",
+          "AutoProgressNoWorldTime": "WorldTime nie został ustawiony. Proszę aktywować i skonfigurować moduł śledzenia czasu (na przykład Simple Calendar) przed włączeniem Automatycznych Postępów Urazów."
         },
 
         "ArrowReclamation": {
           "Enable": "Włącz odzyskiwanie amunicji",
-          "EnableHint": "Włącz odzyskiwanie amunicji podczas testu na atak zasięgowy podczas walki (nie działa bez aktywanego Starcia). Amunicja wystrzelona podczas Starcia zostanie przywrócona po jego zakończeniu.",
+          "EnableHint": "Włącz odzyskiwanie amunicji podczas testu ataku zasięgowego podczas walki (nie działa bez aktywnego Starcia). Amunicja wystrzelona podczas Starcia zostanie przywrócona po jego zakończeniu.",
 
           "EnableArrows": "Pozwól odzyskiwać Strzały",
           "EnableArrowsHint": "Zaznacz, aby gracze mogli odzyskiwać amunicję do Łuku",
@@ -210,8 +517,129 @@
           "PercentageNoCritRule": "Osobny rzut na szansę odzyskania z pominięciem Krytyków",
 
           "Percentage": "Docelowa Szansa",
-          "PercentageHint": "Ustaw \"Szansę\" procentową dla rzutu wymaganego przez niektóre Zasady. Rzut się powiedzie, jeśli na k100 wypadnie mniej lub tyle samo, ile wynosi Docelowa Szansa"
+          "PercentageHint": "Ustaw docelowy procent dla rzutu z pewnymi Zasadami. Rzut powiedzie się, jeśli k100 wypadnie mniej lub równo Docelowej"
+        },
+
+        "CombatFatigue": {
+          "Enable": "Włącz Zmęczenie Bojowe",
+          "EnableHint": "Jeśli włączone, po określonej liczbie tur moduł będzie automatycznie wykonywać Test Wytrzymałości dla aktywnego tokena i dodawać stan Zmęczenia w przypadku niepowodzenia.",
+          "EnableNPC": "Zmęczenie Bojowe dla NPC",
+          "EnableNPCHint": "Czy NPC powinni stosować zasady Zmęczenia Bojowego (jeśli włączone)?",
+          "EnableCorePassOut": "Włącz Utratę Przytomności (Podstawowe Zasady)",
+          "EnableCorePassOutHint": "Włącz to, aby zautomatyzować utratę przytomności postaci zgodnie z zasadami z podręcznika podstawowego na stronie 172. Wyłącz jeśli grasz na zestawie zasad Up in Arms."
+        },
+
+        "CastingFatigue": {
+          "FortifiedMindTalent": "Ufortyfikowany Umysł",
+          "Enable": "Włącz Zmęczenie Rzucaniem Zaklęć",
+          "EnableHint": "Jeśli włączone, po każdym Teście Rzucania Zaklęć, moduł będzie wykonywać Test Magicznej Wytrzymałości i dodawać stan Zmęczenia w przypadku niepowodzenia.",
+          "CostOfChanneling": "Koszt Splatania",
+          "CostOfChannelingHint": "Ile ME jest wydane podczas próby Splatania?",
+          "NegativeMEPerStep": "ME za Krok Trudności",
+          "NegativeMEPerStepHint": "Ile dodatkowego ME jest wydane za każdy krok trudności w formule Splatania?",
+          "UseBaseCN": "Użyj bazowej CN?",
+          "UseBaseCNHint": "Czy używać tylko bazowej CN zamiast mnożnika trudności?",
+          "MaxME": "Formuła maksymalnego ME",
+          "MaxMEHint": "Formuła do obliczenia maksymalnego ME dla bohatera",
+          "TBtimesWPB": "BW × BSW",
+          "TBplusWPB": "BW + BSW",
+          "TBplus2WPB": "BW + 2×BSW",
+          "AutoRegen": "Automatyzuj Regenerację?",
+          "AutoRegenHint": "Czy automatycznie regenerować ME według zasad?",
+          "AutoRegenNoWorldTime": "WorldTime nie został ustawiony. Proszę aktywować i skonfigurować moduł śledzenia czasu (na przykład Simple Calendar) przed włączeniem Automatycznej Regeneracji."
+        },
+
+        "Scrolls": {
+          "AllowOvercasting": "Pozwól na Przekanałaowanie",
+          "AllowOvercastingHint": "Czy zaklęcia rzucane ze Zwojów powinny móc być przekanałowane?",
+          "AllowOvercastingMagick": "Tylko z Językiem (Magia)",
+          "Always": "Zawsze",
+          "Never": "Nigdy",
+
+          "DifficultyMagick": "Trudność Magii",
+          "DifficultyMagickHint": "Jaka powinna być domyślna trudność dla Zwojów napisanych w Języku (Magia)?",
+
+          "Difficulty": "Trudność Zaklęcia",
+          "DifficultyHint": "Jaka powinna być domyślna trudność dla Zwojów napisanych w innym Języku niż Magia?",
+
+          "OwnCategory": "Własna Grupa Ekwipunku",
+          "OwnCategoryHint": "Czy Zwoje powinny pojawiać się w ekwipunku jako własna, oddzielna grupa? Jeśli nie, będą dołączone do Książek i Dokumentów. <em>(ustawienie po stronie klienta)</em>",
+
+          "MagicalEndurance": "Koszt Magicznej Wytrzymałości",
+          "MagicalEnduranceHint": "Ile ME powinno kosztować użycie Zwojów? Wymaga włączenia funkcji Zmęczenia Rzucania. Ustaw na 0, aby wyłączyć.",
+
+          "UpdateName": "Zaktualizuj Nazwę Zwoju",
+          "UpdateNameHint": "Czy nazwa Zwoju powinna być automatycznie aktualizowana za każdym razem, gdy nowe Zaklęcie jest dołączone do Zwoju?",
+          "Ask": "Pytaj",
+
+          "ReplaceDescription": "Zamień Opis Zwoju?",
+          "ReplaceDescriptionHint": "Czy Opis Zwoju powinien być również aktualizowany wraz z Nazwą?",
+
+          "DefaultEncumbrance": "Domyślny Ciężar",
+          "DefaultEncumbranceHint": "Wybierz jaki domyślny Ciężar powinny mieć przedmioty Magicznego Zwoju. Pamiętaj, że Ciężar reprezentuje zarówno wagę jak i objętość.",
+
+          "DefaultAvailability": "Domyślna Dostępność",
+          "DefaultAvailabilityHint": "Wybierz jaką domyślną Dostępność powinny mieć przedmioty Magicznego Zwoju."
+        },
+
+        "Grimoires": {
+          "RequireEquipped": "Wymaga Wyposażenia",
+          "RequireEquippedHint": "Czy zaklęcia z Grimuarów powinny być transferowane do Aktora i dostępne do Rzucania tylko wtedy, gdy Grimuar jest wyposażony? Jeśli nie, zaklęcia są transferowane, gdy Grimuar jest dodawany do Aktora.",
+
+          "TransferWithoutLore": "Transfer Bez Wiedzy",
+          "TransferWithoutLoreHint": "Czy zaklęcia z Grimuarów powinny być transferowane nawet jeśli Aktor nie zna odpowiedniego Talentu \"Magia Tajemna (Wiedza)\"?",
+
+          "RequireReadWrite": "Wymaga Czytania/Pisania",
+          "RequireReadWriteHint": "Ukrywa zaklęcia z Grimuarów i zapobiega ich transferowi, jeśli postać nie umie czytać.",
+
+          "HideSpellsWithoutLanguage": "Ukryj Zaklęcia Bez Języka",
+          "HideSpellsWithoutLanguageHint": "Ukrywa zaklęcia z Grimuarów i zapobiega ich transferowi, jeśli postać nie zna języka, w którym napisany jest Grimuar.",
+
+          "OwnCategory": "Własna Grupa Ekwipunku",
+          "OwnCategoryHint": "Czy Grimuary powinny pojawiać się w ekwipunku jako własna, oddzielna grupa? Jeśli nie, będą dołączone do Książek i Dokumentów. <em>(ustawienie po stronie klienta)</em>",
+
+          "DefaultEncumbrance": "Domyślny Ciężar",
+          "DefaultEncumbranceHint": "Wybierz jaki domyślny Ciężar powinny mieć przedmioty Grimuara. Pamiętaj, że Ciężar reprezentuje zarówno wagę jak i objętość.",
+
+          "DefaultAvailability": "Domyślna Dostępność",
+          "DefaultAvailabilityHint": "Wybierz jaką domyślną Dostępność powinny mieć przedmioty Grimuara."
+        },
+
+        "ATL": {
+          "ResetPresets": "Zresetuj Presety ATL",
+          "ResetPresetsHint": "Gdy zaznaczone, ten moduł ustawi presety ATL tak, aby były bardziej zgodne z zasadami WFRP i aby działały z przedmiotami Światło z Kompendium Forien's Armoury"
+        },
+
+        "ItemPiles": {
+          "SetCurrencies": "Ustaw Waluty Item Pile",
+          "SetCurrenciesHint": "Gdy zaznaczone, ten moduł ustawi waluty Item Pile na użycie wszystkich niestandardowych monet dostarczonych z Forien's Armoury. Jednak nie sugeruje się używania wszystkich 10 monet razem jako domyślne.",
+          "RolltablesImport": "Reimportuj Tabele Rolowania Handlarzy",
+          "RolltablesImportHint": "Gdy zaznaczone, system zaimportuje ponownie wszystkie Tabele Rolowania Handlarzy dla integracji z Item Piles. UWAGA: to wyczyści całą zawartość folderu 'Merchant Rolltables'!"
+        },
+
+        "Properties": {
+          "Enabled": "Włącz Dodatkowe Właściwości",
+          "EnabledHint": "Czy Zbrojownia powinna dodawać dodatkowe właściwości, takie jak Zapalający, Oślepiający, Trujący itp.?"
+        },
+
+        "Promo": {
+          "Promo1": "Cześć! Jestem Forien, autorem tego modułu. Przyjmij moją wdzięczność za zainstalowanie i używanie mojej Zbrojowni, bardzo dużo to dla mnie znaczy. Mam nadzieję, że cieszysz się wszystkimi funkcjami i zawartością, którą ten moduł zapewnia i że wzbogaca Twoją grę!",
+          "Promo2": "Jeśli masz jakieś sugestie lub prośby, możesz się ze mną skontaktować na Discord'zie, lub zgłosić Problem na GitHub'bie. Linki znajdują się poniżej.",
+          "Promo3": "Jeśli lubisz ten moduł i chciałbyś wspomóc jego rozwój, rozważ zostanie opiekunem Patreon lub daj napiwek przez Ko-Fi.",
+          "ModuleOn": "Moduł na",
+          "FVTTWebsite": "Strona internetowa Foundry VTT",
+          "ProjectOn": "Projekt na",
+          "Github": "GitHub",
+          "CheckOtherModules": "Sprawdź moje inne moduły na",
+          "MyFVTTProfile": "moim profilu Foundry VTT"
         }
+      }
+    },
+
+    "Settings": {
+      "Debug": {
+        "Enable": "Debugowanie",
+        "EnableHint": "Włącz wyjście debugowania konsoli (strona klienta)"
       }
     }
   }
